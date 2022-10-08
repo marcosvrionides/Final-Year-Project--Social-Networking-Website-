@@ -9,6 +9,20 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+const bodyParser = require("body-parser")
+
+// body parser middleware setup
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json());
+
+// home route that returns an object when fetched
+app.get("/home", (req, res) => {
+  res.json({
+    name: "Marcos",
+    age: 22
+  })
+})
+
 //Start the server
 app.listen(9000, ()=>{
   console.log('Server is up and running...')

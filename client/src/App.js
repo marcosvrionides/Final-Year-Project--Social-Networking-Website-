@@ -1,11 +1,10 @@
 import React from "react";
-import TodoList from "./TodoList";
+import GetData from "./GetData";
 
 function App() {
   return (
     <>
-      <TodoList />
-      <input type="text" />
+      <GetData />
     </>
   );
 }
