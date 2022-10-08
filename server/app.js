@@ -10,7 +10,7 @@ var usersRouter = require('./routes/users');
 var app = express();
 
 //Start the server
-app.listen(3000, ()=>{
+app.listen(9000, ()=>{
   console.log('Server is up and running...')
 })
 
