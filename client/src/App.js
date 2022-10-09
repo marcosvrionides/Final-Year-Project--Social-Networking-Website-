@@ -1,10 +1,14 @@
 import React from "react";
+import { Routes, Route, Link } from "react-router-dom";
 import GetData from "./GetData";
 
 function App() {
   return (
     <>
-      <GetData />
+      <Routes>
+        <Route path="/" element={<div>home</div>} />
+        <Route path="Marcos" element={<GetData />} />
+      </Routes>
     </>
   );
 }

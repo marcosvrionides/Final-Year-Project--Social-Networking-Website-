@@ -5,7 +5,7 @@ function GetData() {
   const [data, setData] = useState({})
 
   useEffect(() => {
-    fetch("/home")
+    fetch("/Marcos")
     .then(res => res.json())
     .then(data => setData(data))
   }, [])
