@@ -1,14 +1,19 @@
 import React from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import GetData from "./GetData";
-import Navbar from "./Navbar";
-import "bootstrap/dist/css/bootstrap.min.css";
+import Navigationbar from "./Navigationbar";
+import Post from "./Post/Post.js"
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Navbar />} />
+        <Route path="/" element={
+          <>
+            <Navigationbar />
+            <Post />
+          </>
+        } />
         <Route path="Marcos" element={<GetData />} />
       </Routes>
     </>
