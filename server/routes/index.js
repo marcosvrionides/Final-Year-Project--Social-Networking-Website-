@@ -1,4 +1,5 @@
 var express = require('express');
+const database = require('../firebase')
 var router = express.Router();
 
 /* GET home page. */
@@ -7,7 +8,8 @@ router.get('/', function(req, res, next) {
 });
 
 // route that returns an object when fetched
-router.get("/Marcos", (req, res) => {
+router.get("/marcos", (req, res) => {
+  database.ref("test1").set("another test")
   res.json({
     name: "Marcos",
     age: 22

@@ -10,8 +10,12 @@ function App() {
       <Routes>
         <Route path="/" element={
           <>
-            <Navigationbar />
-            <Post />
+            {/*Header*/
+            <Navigationbar />}
+            {/*Feed*/
+            <Post />}
+            {/*Left sidebar*/}
+            {/*Right sidebar*/}
           </>
         } />
         <Route path="Marcos" element={<GetData />} />
