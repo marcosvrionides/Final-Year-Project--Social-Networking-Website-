@@ -1,6 +1,7 @@
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
-import './Post.css';
+import LikeButton from './LikeButton';
+import React from "react"
 
 function Post() {
     return (
@@ -11,13 +12,13 @@ function Post() {
                 transform: 'translate(-50%, -50%)'
             }
         }>
-            <Card.Img variant="top" src="holder.js/100px180" alt="Post image" />
             <Card.Body>
+                <Card.Img variant="top" src="holder.js/100px180" alt="Post image" /><Button>:</Button>
                 <Card.Title>Post title</Card.Title>
                 <Card.Text>
                     Post caption
                 </Card.Text>
-                <Button variant="primary">Add reaction</Button>
+                <LikeButton />
             </Card.Body>
         </Card>
     );

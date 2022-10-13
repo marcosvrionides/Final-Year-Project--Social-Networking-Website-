@@ -1,14 +1,16 @@
 import React from "react";
 import { Routes, Route, Link } from "react-router-dom";
+import Login from "./LoginScreen/Login";
 import GetData from "./GetData";
-import Navigationbar from "./Navigationbar";
-import Post from "./Post/Post.js"
+import Navigationbar from "./NavigationBar/NavigationBar.js";
+import Post from "./Post.js"
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={
+        <Route path="/" element={<Login />} />
+        <Route path="home" element={
           <>
             {/*Header*/
             <Navigationbar />}

@@ -2,6 +2,7 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
+import './NavigationBar.css';
 
 function Navigationbar() {
   return (
@@ -24,6 +25,7 @@ function Navigationbar() {
                 Separated link
               </NavDropdown.Item>
             </NavDropdown>
+            <Nav.Link href="account" className='right-aligned'>Account</Nav.Link>
           </Nav>
         </Navbar.Collapse>
       </Container>

@@ -16,4 +16,10 @@ router.get("/marcos", (req, res) => {
   })
 })
 
+router.get("/reactLike", (req, res) => {
+
+  database.ref("reaction").set("0")
+
+})
+
 module.exports = router;
