@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import "./Login.css"
-
+import  { Navigate } from 'react-router-dom'
 
 const Login = () => {
   const [name, setName] = useState("");
@@ -16,7 +16,16 @@ const Login = () => {
         email: email,
         password: password
       })
-    });
+    })
+    .then((response) => response.json())
+      .then((json) => {
+        console.log(json)
+        if (!json.Login) {
+          return <Navigate replace to="/login" />; //doesnt work
+        } else {
+          return <Navigate replace to="/home" />; //doesnt work
+        }
+      });
   };
 
   let [authMode, setAuthMode] = useState("signin")
