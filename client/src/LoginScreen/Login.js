@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import "./Login.css"
-import  { Navigate } from 'react-router-dom'
+import  { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const [name, setName] = useState("");
@@ -20,10 +20,11 @@ const Login = () => {
     .then((response) => response.json())
       .then((json) => {
         console.log(json)
+        //needs work
         if (!json.Login) {
-          return <Navigate replace to="/login" />; //doesnt work
+          console.log("redirecting to login")
         } else {
-          return <Navigate replace to="/home" />; //doesnt work
+          console.log("redirecting to home")
         }
       });
   };
