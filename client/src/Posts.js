@@ -1,9 +1,20 @@
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import LikeButton from './LikeButton';
-import React from "react"
+import React, {useState, useEffect} from "react"
 
-function Post() {
+function Posts() {
+    const [title, setTitle] = useState({})
+    const [content, setContent] = useState({})
+
+    useEffect(() => {
+        fetch("/home")
+            .then(res => res.json())
+            .then(json => {
+                console.log(json)
+            })
+    }, [])
+
     return (
         <Card style={
             {
@@ -24,4 +35,4 @@ function Post() {
     );
 }
 
-export default Post;
+export default Posts;

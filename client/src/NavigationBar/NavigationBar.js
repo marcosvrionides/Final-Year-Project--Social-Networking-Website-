@@ -13,7 +13,6 @@ function Navigationbar() {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
             <Nav.Link href="home">Home</Nav.Link>
-            <Nav.Link href="link">Link</Nav.Link>
             <NavDropdown title="Dropdown" id="basic-nav-dropdown">
               <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
               <NavDropdown.Item href="#action/3.2">
@@ -25,7 +24,10 @@ function Navigationbar() {
                 Separated link
               </NavDropdown.Item>
             </NavDropdown>
-            <Nav.Link href="account" className='right-aligned'>Account</Nav.Link>
+            <div className='right-aligned'>
+            <Nav.Link href="newpost">New Post</Nav.Link>
+            <Nav.Link href="account">Account</Nav.Link>
+            </div>
           </Nav>
         </Navbar.Collapse>
       </Container>

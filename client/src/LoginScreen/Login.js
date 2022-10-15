@@ -1,6 +1,5 @@
 import React, { useState } from "react"
 import "./Login.css"
-import  { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const [name, setName] = useState("");
@@ -9,15 +8,15 @@ const Login = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    fetch("/login" , {
+    fetch("/login", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: email,
         password: password
       })
     })
-    .then((response) => response.json())
+      .then((response) => response.json())
       .then((json) => {
         console.log(json)
         //needs work
@@ -37,7 +36,7 @@ const Login = () => {
   if (authMode === "signin") {
     return (
       <div className="Auth-form-container">
-        <form className="Auth-form" onSubmit = {handleLogin}>
+        <form className="Auth-form" onSubmit={handleLogin}>
           <div className="Auth-form-content">
             <h3 className="Auth-form-title">Sign In</h3>
             <div className="text-center">
