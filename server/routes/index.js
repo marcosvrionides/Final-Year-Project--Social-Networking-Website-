@@ -1,5 +1,4 @@
 var express = require('express');
-const { ref } = require('../firebase');
 const database = require('../firebase')
 var router = express.Router();
 
@@ -35,14 +34,15 @@ router.post('/newPost', async function (req, res) {
       email: req.body.email
     })
 })
-
+/*
 // get posts from database
 router.get('/home', async function (req, res) {
-  database.ref('/posts').on('value', (snapshot) => {
-    res.send(snapshot.val())
+  database.ref('/posts').on('child_added', (snapshot, prevChildKey) => {
+    const newPost = snapshot.val()
+    res.send({"title":newPost.title, "content":newPost.content, "email":newPost.email})
   })
 })
-
+*/
 // route that returns an object when fetched
 router.get("/marcos", (req, res) => {
   database.ref("test1").set("another test")

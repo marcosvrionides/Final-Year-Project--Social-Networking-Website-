@@ -3,7 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Login from "./LoginScreen/Login";
 import NewPost from "./newPost";
 import Navigationbar from "./NavigationBar/NavigationBar.js";
-import Posts from "./Posts.js"
+import Feed from "./Feed.js"
 
 function App() {
   return (
@@ -16,7 +16,7 @@ function App() {
             {/*Header*/
             <Navigationbar />}
             {/*Feed*/
-            <Posts />}
+            <Feed />}
             {/*Left sidebar*/}
             {/*Right sidebar*/}
           </>
