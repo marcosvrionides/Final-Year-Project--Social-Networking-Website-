@@ -25,11 +25,20 @@ function newPost() {
 
     return (
         <>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit}
+                align='center'
+                style={{
+                    textAlign: "left",
+                    margin: "auto",
+                    width: "50%",
+                    border: "3px solid black",
+                    padding: "10px"
+                }}>
                 <label>Post title: <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /> </label>
                 <label>Post Content: <input type="text" value={content} onChange={(e) => setContent(e.target.value)} /> </label>
                 <input type="submit" />
             </form>
+            <br></br>
         </>
     )
 }

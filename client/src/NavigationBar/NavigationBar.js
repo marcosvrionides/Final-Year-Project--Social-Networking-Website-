@@ -25,7 +25,6 @@ function Navigationbar() {
               </NavDropdown.Item>
             </NavDropdown>
             <div className='right-aligned'>
-            <Nav.Link href="newpost">New Post</Nav.Link>
             <Nav.Link href="account">Account</Nav.Link>
             </div>
           </Nav>

@@ -1,6 +1,3 @@
-import Button from 'react-bootstrap/Button';
-import Card from 'react-bootstrap/Card';
-import CardGroup from 'react-bootstrap/CardGroup';
 import LikeButton from './LikeButton';
 import React, { useState, useEffect } from "react"
 import database from './firebase';
@@ -26,24 +23,33 @@ function Feed() {
     }
 
     return (
-        <div>
+        <>
             {feedPosts.map((AllPosts, index) => {
                 return (
-                    <div>
-                        <h1>{AllPosts[0]}</h1>
-                        <h2>{AllPosts[2]}</h2>
-                        <p>
-                            {AllPosts[1]}
-                        </p>
-                        <LikeButton />
-                    <br></br>
-                    <br></br>
-                    <br></br>
-                    </div>
-
+                    <>
+                        <div key={AllPosts.email + index}
+                            align='center'
+                            style={{
+                                textAlign: "left",
+                                margin: "auto",
+                                width: "50%",
+                                border: "3px solid black",
+                                padding: "10px"
+                            }}>
+                            <div >
+                                <h3>{AllPosts[0]}</h3>
+                                <p>{AllPosts[2]}</p>
+                                <h2>
+                                    {AllPosts[1]}
+                                </h2>
+                                <LikeButton />
+                            </div>
+                        </div>
+                        <br></br>
+                    </>
                 )
             })}
-        </div>
+        </>
     );
 }
 

@@ -15,10 +15,13 @@ function App() {
           <>
             {/*Header*/
             <Navigationbar />}
-            {/*Feed*/
-            <Feed />}
-            {/*Left sidebar*/}
-            {/*Right sidebar*/}
+            {/*Home page*/}
+              {/*New post*/
+              <NewPost />}
+              {/*Feed*/
+              <Feed />}
+              {/*Left sidebar*/}
+              {/*Right sidebar*/}
           </>
         } />
       </Routes>
