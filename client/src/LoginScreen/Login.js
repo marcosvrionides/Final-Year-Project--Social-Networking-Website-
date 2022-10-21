@@ -2,11 +2,15 @@ import React, { useState } from "react"
 import "./Login.css"
 
 const Login = () => {
-  const [name, setName] = useState("");
+  let [authMode, setAuthMode] = useState("signin")
+  const changeAuthMode = () => {
+    setAuthMode(authMode === "signin" ? "signup" : "signin")
+  }
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e) => {
+  function handleLogin(e) {
     e.preventDefault();
     fetch("/login", {
       method: "POST",
@@ -19,18 +23,27 @@ const Login = () => {
       .then((response) => response.json())
       .then((json) => {
         console.log(json)
-        //needs work
         if (!json.Login) {
           console.log("redirecting to login")
-        } else {
-          console.log("redirecting to home")
         }
       });
   };
 
-  let [authMode, setAuthMode] = useState("signin")
-  const changeAuthMode = () => {
-    setAuthMode(authMode === "signin" ? "signup" : "signin")
+  const [fullName, setFullName] = useState("");
+  const [newEmail, setNewEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
+  function handleRegister(e) {
+    e.preventDefault();
+    fetch('/register', {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: newEmail,
+        full_name: fullName,
+        password: newPassword
+      })
+    })
   }
 
   if (authMode === "signin") {
@@ -76,54 +89,58 @@ const Login = () => {
       </div>
     )
   }
-
-  return (
-    <div className="Auth-form-container">
-      <form className="Auth-form">
-        <div className="Auth-form-content">
-          <h3 className="Auth-form-title">Sign In</h3>
-          <div className="text-center">
-            Already registered?{" "}
-            <span className="link-primary" onClick={changeAuthMode}>
-              Sign In
-            </span>
+  if (authMode === "signup") {
+    return (
+      <div className="Auth-form-container">
+        <form className="Auth-form" onSubmit={handleRegister}>
+          <div className="Auth-form-content">
+            <h3 className="Auth-form-title">Register</h3>
+            <div className="text-center">
+              Already registered?{" "}
+              <span className="link-primary" onClick={changeAuthMode}>
+                Sign In
+              </span>
+            </div>
+            <div className="form-group mt-3">
+              <label>Full Name</label>
+              <input
+                type="name"
+                className="form-control mt-1"
+                placeholder="e.g Jane Doe"
+                onChange={(e) => setFullName(e.target.value)}
+              />
+            </div>
+            <div className="form-group mt-3">
+              <label>Email address</label>
+              <input
+                type="email"
+                className="form-control mt-1"
+                placeholder="Email Address"
+                onChange={(e) => setNewEmail(e.target.value)}
+              />
+            </div>
+            <div className="form-group mt-3">
+              <label>Password</label>
+              <input
+                type="password"
+                className="form-control mt-1"
+                placeholder="Password"
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+            </div>
+            <div className="d-grid gap-2 mt-3">
+              <button type="submit" className="btn btn-primary">
+                Submit
+              </button>
+            </div>
+            <p className="text-center mt-2">
+              Forgot <a href="#">password?</a>
+            </p>
           </div>
-          <div className="form-group mt-3">
-            <label>Full Name</label>
-            <input
-              type="email"
-              className="form-control mt-1"
-              placeholder="e.g Jane Doe"
-            />
-          </div>
-          <div className="form-group mt-3">
-            <label>Email address</label>
-            <input
-              type="email"
-              className="form-control mt-1"
-              placeholder="Email Address"
-            />
-          </div>
-          <div className="form-group mt-3">
-            <label>Password</label>
-            <input
-              type="password"
-              className="form-control mt-1"
-              placeholder="Password"
-            />
-          </div>
-          <div className="d-grid gap-2 mt-3">
-            <button type="submit" className="btn btn-primary">
-              Submit
-            </button>
-          </div>
-          <p className="text-center mt-2">
-            Forgot <a href="#">password?</a>
-          </p>
-        </div>
-      </form>
-    </div>
-  )
+        </form>
+      </div>
+    )
+  }
 }
 
-export default Login
+  export default Login
