@@ -28,8 +28,8 @@ function communitiesSideBar() {
                 style={{
                     border: "3px solid black"
                 }}>
-                <form><input type="text" value="search..."></input></form>
-                <form><input type="text" value="+ Create a new community"></input></form>
+                <form><input type="text" placeholder="search..."></input></form>
+                <form><input type="text" placeholder="+ Create a new community"></input></form>
 
             </div>
             {communitiesList.map((AllCommunities, index) => {

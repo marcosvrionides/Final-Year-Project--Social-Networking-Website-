@@ -15,7 +15,7 @@ router.post('/login', async function (req, res) {
     snapshot.forEach(function (childSnapshot) {
       if (childSnapshot.val().email === req.body.email) {
         if (childSnapshot.val().password === req.body.password) {
-          console.log("login", childSnapshot.val().username)
+          console.log("login ", childSnapshot.val().username)
           res.send({ login: true })
         } else {
           console.log("authentication error")
@@ -23,6 +23,28 @@ router.post('/login', async function (req, res) {
       }
     })
   });
+})
+
+/* handle register */
+router.post('/register', function (req, res) {
+  const ref = database.ref('/users')
+  ref.on('value', (snapshot) => {
+    let alreadyRegistered = false
+    snapshot.forEach(function (childSnapshot) {
+      if (childSnapshot.val().email === req.body.email) {
+        alreadyRegistered = true
+        res.end()
+      }
+    })
+    if (!alreadyRegistered) {
+      ref.push({
+        email: req.body.email,
+        full_name: req.body.full_name,
+        password: req.body.password
+      })
+      res.end()
+    }
+  })
 })
 
 /* Handle new posts */
@@ -33,23 +55,6 @@ router.post('/newPost', async function (req, res) {
       title: req.body.title,
       email: req.body.email
     })
-})
-/*
-// get posts from database
-router.get('/home', async function (req, res) {
-  database.ref('/posts').on('child_added', (snapshot, prevChildKey) => {
-    const newPost = snapshot.val()
-    res.send({"title":newPost.title, "content":newPost.content, "email":newPost.email})
-  })
-})
-*/
-// route that returns an object when fetched
-router.get("/marcos", (req, res) => {
-  database.ref("test1").set("another test")
-  res.json({
-    name: "Marcos",
-    age: 22
-  })
 })
 
 router.get("/reactLike", (req, res) => {
