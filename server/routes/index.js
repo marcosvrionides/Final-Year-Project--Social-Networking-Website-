@@ -15,10 +15,9 @@ router.post('/login', async function (req, res) {
     snapshot.forEach(function (childSnapshot) {
       if (childSnapshot.val().email === req.body.email) {
         if (childSnapshot.val().password === req.body.password) {
-          console.log("login ", childSnapshot.val().username)
           res.send({ login: true })
         } else {
-          console.log("authentication error")
+          res.send({ login: false })
         }
       }
     })

@@ -1,14 +1,20 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from "react-router-dom";
-import App from './App.js';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
+import App from './App.js';
+import Login from "./LoginScreen/Login"
+import Home from "./Home.js"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <BrowserRouter>
     <React.StrictMode>
-      <App />
+    <Routes>
+        <Route index element={<App />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/home" element={ <Home />} />
+      </Routes>
     </React.StrictMode>
   </BrowserRouter>
 );

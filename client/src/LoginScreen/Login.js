@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import {useNavigate} from 'react-router-dom'
 import "./Login.css"
 
 const Login = () => {
@@ -7,6 +8,7 @@ const Login = () => {
     setAuthMode(authMode === "signin" ? "signup" : "signin")
   }
 
+  const navigate = useNavigate()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -22,9 +24,9 @@ const Login = () => {
     })
       .then((response) => response.json())
       .then((json) => {
-        console.log(json)
-        if (!json.Login) {
-          console.log("redirecting to login")
+        if (json.login) {
+          localStorage.setItem("authenticated", true);
+          navigate("/home");
         }
       });
   };
