@@ -10,7 +10,7 @@ function Feed() {
 
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
-            var newChild = [data.val().title, data.val().content, data.val().email]
+            var newChild = [data.val().title, data.val().content, data.val().email, data.val().community]
             setPosts((posts) => [...posts, newChild])
         })
     }, []);
@@ -37,8 +37,8 @@ function Feed() {
                                 padding: "10px"
                             }}>
                             <div >
+                                <p>{AllPosts[3]} / {AllPosts[2]}</p>
                                 <h3>{AllPosts[0]}</h3>
-                                <p>{AllPosts[2]}</p>
                                 <h2>
                                     {AllPosts[1]}
                                 </h2>

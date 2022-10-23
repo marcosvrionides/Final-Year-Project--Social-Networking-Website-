@@ -5,12 +5,14 @@ import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "
 
 function communitiesSideBar() {
     const db = getDatabase();
-    const communitiesRef = ref(db, '/communities');
+    const postsRef = ref(db, '/posts');
     const [communities, setCommunities] = useState([]);
 
     useEffect(() => {
-        onChildAdded(communitiesRef, (data) => {
-            setCommunities((communities) => [...communities, data.key])
+        onChildAdded(postsRef, (data) => {
+            if (data.val().community !== "") {
+                setCommunities((communities) => [...communities, data.val().community])
+            }
         })
     }, []);
 
@@ -20,7 +22,17 @@ function communitiesSideBar() {
             communitiesList = [communities[i], ...communitiesList]
         }
     }
-    console.log(communitiesList)
+
+    var noDuplicatesCommunitiesList = [];
+    var index = 0;
+    for (let i = 0; i < communitiesList.length; i++) {
+        if (noDuplicatesCommunitiesList.includes(communitiesList[i])) {
+            console.log("duplicate community: ", communitiesList[i])
+        } else {
+            noDuplicatesCommunitiesList[index] = communitiesList[i]
+            index++;
+        }
+    }
 
     return (
         <>
@@ -29,10 +41,9 @@ function communitiesSideBar() {
                     border: "3px solid black"
                 }}>
                 <form><input type="text" placeholder="search..."></input></form>
-                <form><input type="text" placeholder="+ Create a new community"></input></form>
 
             </div>
-            {communitiesList.map((AllCommunities, index) => {
+            {noDuplicatesCommunitiesList.map((AllCommunities, index) => {
                 return (
                     <>
                         <div key={index}

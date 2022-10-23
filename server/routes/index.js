@@ -52,7 +52,8 @@ router.post('/newPost', async function (req, res) {
     {
       content: req.body.content,
       title: req.body.title,
-      email: req.body.email
+      email: req.body.email,
+      community: req.body.community
     })
 })
 
