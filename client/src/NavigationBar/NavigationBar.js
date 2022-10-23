@@ -3,6 +3,12 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import './NavigationBar.css';
+import { Navigate } from "react-router-dom";
+
+const Logout = () => {
+  localStorage.setItem("authenticated", false);
+  window.location.reload(false);
+}
 
 function Navigationbar() {
   return (
@@ -18,7 +24,7 @@ function Navigationbar() {
               <NavDropdown.Item href="#action/3.2">
                 Another action
               </NavDropdown.Item>
-              <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
+              <NavDropdown.Item>Log Out</NavDropdown.Item>
               <NavDropdown.Divider />
               <NavDropdown.Item href="#action/3.4">
                 Separated link

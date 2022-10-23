@@ -9,10 +9,8 @@ import StickyBox from "react-sticky-box"
 import CommunitiesSideBar from "./communitiesSideBar.js"
 
 function Home() {
-    const authenticated = localStorage.getItem("authenticated");
-    if (!authenticated) {
-        return <Navigate replace to="/login" />
-    } else {
+    var authenticated = localStorage.getItem("authenticated");
+    if (authenticated) {
         return (
             <>
                 {/*Header*/
@@ -34,6 +32,9 @@ function Home() {
                 </div>
             </>
         );
+    } else {
+        return <Navigate replace to="/login" />
+        
     }
 }
 
