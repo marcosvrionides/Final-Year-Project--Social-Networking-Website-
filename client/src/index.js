@@ -14,6 +14,7 @@ root.render(
         <Route index element={<App />} />
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={ <Home />} />
+        <Route path="/home/:community" element={ <Home />} />
       </Routes>
     </React.StrictMode>
   </BrowserRouter>

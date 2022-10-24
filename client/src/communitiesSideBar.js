@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect } from "react";
 import database from './firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 
 
-function communitiesSideBar() {
+const communitiesSideBar = () => {
     const db = getDatabase();
     const postsRef = ref(db, '/posts');
     const [communities, setCommunities] = useState([]);
@@ -27,7 +27,6 @@ function communitiesSideBar() {
     var index = 0;
     for (let i = 0; i < communitiesList.length; i++) {
         if (noDuplicatesCommunitiesList.includes(communitiesList[i])) {
-            console.log("duplicate community: ", communitiesList[i])
         } else {
             noDuplicatesCommunitiesList[index] = communitiesList[i]
             index++;
@@ -44,6 +43,7 @@ function communitiesSideBar() {
 
             </div>
             {noDuplicatesCommunitiesList.map((AllCommunities, index) => {
+                const url = "/home/".concat(AllCommunities);
                 return (
                     <>
                         <div key={index}
@@ -53,9 +53,7 @@ function communitiesSideBar() {
                                 border: "3px solid black",
                                 padding: "10px"
                             }}>
-                            <div >
-                                {AllCommunities}
-                            </div>
+                            <a href={url}>{AllCommunities}</a>
                         </div>
                     </>
                 )

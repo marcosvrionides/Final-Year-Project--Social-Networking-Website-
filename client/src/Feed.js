@@ -2,16 +2,21 @@ import LikeButton from './LikeButton';
 import React, { useState, useEffect } from "react"
 import database from './firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import { useParams } from 'react-router-dom';
 
 function Feed() {
     const db = getDatabase();
     const postsRef = ref(db, '/posts');
     const [posts, setPosts] = useState([]);
+    const urlparams = useParams();
+    console.log(urlparams.community)
 
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
-            var newChild = [data.val().title, data.val().content, data.val().email, data.val().community]
-            setPosts((posts) => [...posts, newChild])
+            if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
+                var newChild = [data.val().title, data.val().content, data.val().email, data.val().community]
+                setPosts((posts) => [...posts, newChild])
+            }
         })
     }, []);
 
