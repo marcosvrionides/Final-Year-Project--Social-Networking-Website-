@@ -9,7 +9,6 @@ function Feed() {
     const postsRef = ref(db, '/posts');
     const [posts, setPosts] = useState([]);
     const urlparams = useParams();
-    console.log(urlparams.community)
 
     useEffect(() => {
         onChildAdded(postsRef, (data) => {

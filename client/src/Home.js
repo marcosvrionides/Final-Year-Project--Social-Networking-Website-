@@ -16,7 +16,11 @@ function Home() {
                 {/*Header*/
                     <StickyBox> <Navigationbar /> </StickyBox>}
                 {/*Home page*/}
-                <div style={{ display: "flex", alignItems: "flex-start" }}>
+                <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    padding: "1%"
+                    }}>
                     {/*Left sidebar*/
                         <StickyBox offsetTop={50}> <CommunitiesSideBar /> </StickyBox>
                     }

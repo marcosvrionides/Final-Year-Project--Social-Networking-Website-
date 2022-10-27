@@ -39,22 +39,22 @@ const communitiesSideBar = () => {
                 style={{
                     border: "3px solid black"
                 }}>
-                <form><input type="text" placeholder="search..."></input></form>
+                <input type="text" placeholder="search..."></input>
 
             </div>
             {noDuplicatesCommunitiesList.map((AllCommunities, index) => {
                 const url = "/home/".concat(AllCommunities);
                 return (
                     <>
-                        <div key={index}
+                        <ul key={index}
                             style={{
                                 textAlign: "left",
                                 margin: "auto",
                                 border: "3px solid black",
                                 padding: "10px"
                             }}>
-                            <a href={url}>{AllCommunities}</a>
-                        </div>
+                            <li><a href={url}>{AllCommunities}</a></li>
+                        </ul>
                     </>
                 )
             })}
