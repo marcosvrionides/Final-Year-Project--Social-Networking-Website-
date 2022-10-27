@@ -13,7 +13,7 @@ function newPost() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                email: "vrionides2000@gmail.com",
+                email: localStorage.getItem("user"),
                 title: title,
                 content: content,
                 community: community

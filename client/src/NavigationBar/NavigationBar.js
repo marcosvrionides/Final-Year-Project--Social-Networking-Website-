@@ -14,7 +14,7 @@ function Navigationbar() {
   return (
     <Navbar bg="light" expand="lg">
       <Container>
-        <Navbar.Brand href="/home">STUDENT BOARDS</Navbar.Brand>
+        <Navbar.Brand href="/home">StudentsThoughts.com</Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
@@ -31,7 +31,8 @@ function Navigationbar() {
               </NavDropdown.Item>
             </NavDropdown>
             <div className='right-aligned'>
-            <Nav.Link href="account">Account</Nav.Link>
+            <Nav.Link href="account">Welcome, {localStorage.getItem("user")}</Nav.Link>
+            {console.log(localStorage.getItem("user"))}
             </div>
           </Nav>
         </Navbar.Collapse>

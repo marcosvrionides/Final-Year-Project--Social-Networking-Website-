@@ -26,6 +26,7 @@ const Login = () => {
       .then((json) => {
         if (json.login) {
           localStorage.setItem("authenticated", true);
+          localStorage.setItem("user", email);
           navigate("/home");
         }
       });
