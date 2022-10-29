@@ -46,18 +46,17 @@ const communitiesSideBar = () => {
                 const url = "/home/".concat(AllCommunities);
                 return (
                     <>
-                        <ul key={index}
-                            style={{
+                        <ul style={{
                                 textAlign: "left",
                                 margin: "auto",
                                 border: "3px solid black",
                                 padding: "10px"
                             }}>
-                            <li><a href={url}>{AllCommunities}</a></li>
+                            <a key={index} href={url}>{AllCommunities}</a>
                         </ul>
                     </>
                 )
-            })}
+            })};
         </>
     )
 }

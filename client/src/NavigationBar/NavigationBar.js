@@ -32,7 +32,6 @@ function Navigationbar() {
             </NavDropdown>
             <div className='right-aligned'>
             <Nav.Link href="account">Welcome, {localStorage.getItem("user")}</Nav.Link>
-            {console.log(localStorage.getItem("user"))}
             </div>
           </Nav>
         </Navbar.Collapse>

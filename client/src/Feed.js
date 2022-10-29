@@ -31,7 +31,7 @@ function Feed() {
             {feedPosts.map((AllPosts, index) => {
                 return (
                     <>
-                        <div key={AllPosts.email + index}
+                        <div
                             align='center'
                             style={{
                                 textAlign: "left",
@@ -40,7 +40,7 @@ function Feed() {
                                 border: "3px solid black",
                                 padding: "10px"
                             }}>
-                            <div >
+                            <div key={index}>
                                 <p>{AllPosts[3]} / {AllPosts[2]}</p>
                                 <h3>{AllPosts[0]}</h3>
                                 <h2>
