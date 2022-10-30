@@ -16,47 +16,49 @@ const communitiesSideBar = () => {
         })
     }, []);
 
-    var communitiesList = []
+    var noDuplicatesCommunities = [];
+    var index = 0;
     for (let i = 0; i < communities.length; i++) {
-        if (i % 2) {
-            communitiesList = [communities[i], ...communitiesList]
+        if (noDuplicatesCommunities.includes(communities[i])) {
+        } else {
+            noDuplicatesCommunities[index] = communities[i]
+            index++;
         }
     }
-
-    var noDuplicatesCommunitiesList = [];
-    var index = 0;
-    for (let i = 0; i < communitiesList.length; i++) {
-        if (noDuplicatesCommunitiesList.includes(communitiesList[i])) {
-        } else {
-            noDuplicatesCommunitiesList[index] = communitiesList[i]
-            index++;
+    
+    var searchedCommunities = [];
+    const [cleanedSearchedCommunities, setCleanedSearchedCommunities] = useState([]);
+    const searchCommunities = (e) => {
+        searchedCommunities = [];
+        for (let i = 0; i < noDuplicatesCommunities.length; i++) {
+            if (noDuplicatesCommunities[i].toLowerCase().includes(e.target.value)) {
+                searchedCommunities = [...searchedCommunities, noDuplicatesCommunities[i]]
+            }
+        }
+        setCleanedSearchedCommunities([]);
+        for (let i = 0; i < searchedCommunities.length; i++) {
+            setCleanedSearchedCommunities((cleanedSearchedCommunities) => [searchedCommunities[i], ...cleanedSearchedCommunities])
         }
     }
 
     return (
         <>
-            <div
-                style={{
-                    border: "3px solid black"
-                }}>
-                <input type="text" placeholder="search..."></input>
-
-            </div>
-            {noDuplicatesCommunitiesList.map((AllCommunities, index) => {
+            <input name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input>
+            {cleanedSearchedCommunities.map((AllCommunities, index) => {
                 const url = "/home/".concat(AllCommunities);
                 return (
                     <>
                         <ul style={{
-                                textAlign: "left",
-                                margin: "auto",
-                                border: "3px solid black",
-                                padding: "10px"
-                            }}>
+                            textAlign: "left",
+                            margin: "auto",
+                            border: "3px solid black",
+                            padding: "10px"
+                        }}>
                             <a key={index} href={url}>{AllCommunities}</a>
                         </ul>
                     </>
                 )
-            })};
+            })}
         </>
     )
 }
