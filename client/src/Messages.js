@@ -17,7 +17,7 @@ function Messages() {
   const searchUsers = (e) => {
     searchedUsers = [];
     for (let i = 0; i < users.length; i++) {
-      if (users[i].toLowerCase().includes(e.target.value)) {
+      if (users[i].toLowerCase().includes((e.target.value).toLowerCase())) {
         searchedUsers = [...searchedUsers, users[i]]
       }
     }
@@ -30,10 +30,17 @@ function Messages() {
   }
   return (
     <>
-      <input placeholder="Search..." onChange={searchUsers} />
-      <ul>
+      <input placeholder="Search users..." onChange={searchUsers} />
+      <ul style={{
+        textAlign: "left",
+        margin: "auto",
+        border: "3px solid black",
+        padding: "10px"
+      }}>
         {cleanedSearchedUsers.map((item, index) => (
-          <li key={index}>{item}</li>
+          <>
+          <a key={index} onClick={console.log(item)}>{item}</a><br></br>
+          </>
         ))}
       </ul>
     </>

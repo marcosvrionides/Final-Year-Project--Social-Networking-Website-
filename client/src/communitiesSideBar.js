@@ -31,7 +31,7 @@ const communitiesSideBar = () => {
     const searchCommunities = (e) => {
         searchedCommunities = [];
         for (let i = 0; i < noDuplicatesCommunities.length; i++) {
-            if (noDuplicatesCommunities[i].toLowerCase().includes(e.target.value)) {
+            if (noDuplicatesCommunities[i].toLowerCase().includes((e.target.value).toLowerCase())) {
                 searchedCommunities = [...searchedCommunities, noDuplicatesCommunities[i]]
             }
         }
