@@ -1,10 +1,9 @@
 import React from 'react'
-import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import NewPost from "./newPost"
 import Navigationbar from "./NavigationBar/NavigationBar.js"
 import Feed from "./Feed.js"
-import Messages from "./Messages.js"
+import ChatList from "./MessagesSidebar/ChatList.js"
 import StickyBox from "react-sticky-box"
 import CommunitiesSideBar from "./communitiesSideBar.js"
 
@@ -40,7 +39,7 @@ function Home() {
                     </div>
                     {
                         /*Right sidebar*/
-                        <StickyBox offsetTop={80}> <Messages /> </StickyBox>
+                        <StickyBox offsetTop={80}> <ChatList /> </StickyBox>
                     }
                 </div>
             </>

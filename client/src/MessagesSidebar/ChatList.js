@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from "react"
-import database from './firebase';
+import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import Messages from "./Messages.js";
 
-function Messages() {
+function ChatList() {
   const db = getDatabase();
   const usersRef = ref(db, '/users');
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
     onChildAdded(usersRef, (data) => {
-      setUsers((users) => [...users, data.val().full_name]);
+      setUsers((users) => [...users, data.val().email]);
     })
   }, []);
   var searchedUsers = [];
@@ -28,6 +29,14 @@ function Messages() {
       }
     }
   }
+
+  const [email, setEmail] = useState();
+  const [showChat, setShowChat] = useState(false);
+  const handleClick = (chatWith) => {
+    setShowChat(current => !current);
+    setEmail(chatWith.item);
+  }
+
   return (
     <>
       <input placeholder="Search users..." onChange={searchUsers} />
@@ -39,12 +48,13 @@ function Messages() {
       }}>
         {cleanedSearchedUsers.map((item, index) => (
           <>
-          <a key={index} onClick={console.log(item)}>{item}</a><br></br>
+          <button key={index} onClick={() => handleClick({item})}>{item}</button><br />
           </>
         ))}
       </ul>
+      {showChat && <Messages email={email} />}
     </>
   )
 }
 
-export default Messages
+export default ChatList

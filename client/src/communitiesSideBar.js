@@ -19,8 +19,7 @@ const communitiesSideBar = () => {
     var noDuplicatesCommunities = [];
     var index = 0;
     for (let i = 0; i < communities.length; i++) {
-        if (noDuplicatesCommunities.includes(communities[i])) {
-        } else {
+        if (!noDuplicatesCommunities.includes(communities[i])) {
             noDuplicatesCommunities[index] = communities[i]
             index++;
         }

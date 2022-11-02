@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import App from './App.js';
-import Login from "./LoginScreen/Login"
+import Login from "./LoginScreen/Login.js"
 import Home from "./Home.js"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
