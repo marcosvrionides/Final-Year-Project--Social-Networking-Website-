@@ -59,6 +59,17 @@ router.post('/newPost', async function (req, res) {
   );
 });
 
+/* Handle new messages */
+router.post('/sendMessage', async function (req, res) {
+  database.ref("/messages").push(
+    {
+      from: req.body.from,
+      to: req.body.to,
+      message: req.body.message
+    }
+  );
+});
+
 /* Get a chat's messages */
 router.get('/getMessages', (req, res) => {
   const ref = database.ref('/messages');
