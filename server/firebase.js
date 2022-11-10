@@ -1,11 +1,12 @@
 var admin = require("firebase-admin");
 
-var serviceAccount = require("./final-year-project-8dba4-firebase-adminsdk-o1cu3-e7952a8520.json");
+var serviceAccount = require("./studentsthoughtsfyp-firebase-adminsdk-iholh-12526172dc.json");
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
-  databaseURL: "https://final-year-project-8dba4-default-rtdb.europe-west1.firebasedatabase.app"
+  databaseURL: "https://studentsthoughtsfyp-default-rtdb.europe-west1.firebasedatabase.app"
 });
+
 
 const database = admin.database();
 
