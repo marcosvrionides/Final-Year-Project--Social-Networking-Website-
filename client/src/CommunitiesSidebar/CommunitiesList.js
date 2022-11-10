@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import database from './firebase';
+import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 
+function CommunitiesList() {
 
-const communitiesSideBar = () => {
     const db = getDatabase();
     const postsRef = ref(db, '/posts');
     const [communities, setCommunities] = useState([]);
@@ -24,26 +24,10 @@ const communitiesSideBar = () => {
             index++;
         }
     }
-    
-    var searchedCommunities = [];
-    const [cleanedSearchedCommunities, setCleanedSearchedCommunities] = useState([]);
-    const searchCommunities = (e) => {
-        searchedCommunities = [];
-        for (let i = 0; i < noDuplicatesCommunities.length; i++) {
-            if (noDuplicatesCommunities[i].toLowerCase().includes((e.target.value).toLowerCase())) {
-                searchedCommunities = [...searchedCommunities, noDuplicatesCommunities[i]]
-            }
-        }
-        setCleanedSearchedCommunities([]);
-        for (let i = 0; i < searchedCommunities.length; i++) {
-            setCleanedSearchedCommunities((cleanedSearchedCommunities) => [searchedCommunities[i], ...cleanedSearchedCommunities])
-        }
-    }
 
     return (
         <>
-            <input name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input>
-            {cleanedSearchedCommunities.map((AllCommunities, index) => {
+        {noDuplicatesCommunities.map((AllCommunities, index) => {
                 const url = "/home/".concat(AllCommunities);
                 return (
                     <>
@@ -62,4 +46,4 @@ const communitiesSideBar = () => {
     )
 }
 
-export default communitiesSideBar
+export default CommunitiesList

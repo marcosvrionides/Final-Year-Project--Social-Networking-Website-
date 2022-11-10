@@ -5,7 +5,7 @@ import Navigationbar from "./NavigationBar/NavigationBar.js"
 import Feed from "./Feed.js"
 import UserList from "./MessagesSidebar/UserList.js"
 import StickyBox from "react-sticky-box"
-import CommunitiesSideBar from "./communitiesSideBar.js"
+import CommunitiesSideBar from "./CommunitiesSidebar/communitiesSideBar.js"
 
 function Home() {
     var authenticated = localStorage.getItem("authenticated");
