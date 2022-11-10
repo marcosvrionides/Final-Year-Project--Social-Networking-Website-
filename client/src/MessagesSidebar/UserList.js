@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react"
 import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import Messages from "./Messages.js";
+import MyChats from "./MyChats";
 
 function ChatList() {
   const db = getDatabase();
@@ -13,9 +14,12 @@ function ChatList() {
       setUsers((users) => [...users, data.val().email]);
     })
   }, []);
+  
   var searchedUsers = [];
   const [cleanedSearchedUsers, setCleanedSearchedUsers] = useState([]);
+  const [showMyChats, setShowMyChats] = useState(true);
   const searchUsers = (e) => {
+    setShowMyChats(false);
     searchedUsers = [];
     for (let i = 0; i < users.length; i++) {
       if (users[i].toLowerCase().includes((e.target.value).toLowerCase())) {
@@ -46,6 +50,7 @@ function ChatList() {
         border: "3px solid black",
         padding: "10px"
       }}>
+        {showMyChats && <MyChats />}
         {cleanedSearchedUsers.map((item, index) => (
           <>
           <button key={index} onClick={() => handleClick({item})}>{item}</button><br />
