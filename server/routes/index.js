@@ -86,12 +86,21 @@ router.get('/getMessages', (req, res) => {
   res.send(messages);
 });
 
-/* Remove Like */
+/* Set like */
 router.post('/setLike', (req, res) => {
-  const ref = database.ref('/likes/'.concat(req.body.postID).concat("/").concat(req.body.userID));
-  ref.set({
+  const likesRef = database.ref('/likes/'.concat(req.body.postID).concat("/").concat(req.body.userID));
+  likesRef.set({
     like: req.body.like
   });
+
+  const postRef = database.ref('/posts/'.concat(req.body.postID).concat("/likes"));
+  postRef.transaction((currentLikes) => {
+    if (req.body.like) {
+      return currentLikes + 1;
+    } else {
+      return currentLikes - 1;
+    }
+  })
   res.send(200);
 })
 
