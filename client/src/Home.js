@@ -25,9 +25,11 @@ function Home() {
                 }}>
                     {
                         /*Left sidebar*/
+                        <div style={{flexGrow: "1"}}>
                         <StickyBox offsetTop={80}> <CommunitiesSideBar /> </StickyBox>
+                        </div>
                     }
-                    <div>
+                    <div style={{flexGrow: "5", marginLeft: "10%", marginRight: "10%"}}>
                         {
                             /*New post*/
                             <StickyBox offsetTop={80}> <NewPost /> </StickyBox>
@@ -39,7 +41,9 @@ function Home() {
                     </div>
                     {
                         /*Right sidebar*/
+                        <div style={{flexGrow: "1"}}>
                         <StickyBox offsetTop={80}> <UserList /> </StickyBox>
+                        </div>
                     }
                 </div>
             </>

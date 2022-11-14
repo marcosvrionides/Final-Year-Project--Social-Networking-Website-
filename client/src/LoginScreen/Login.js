@@ -27,6 +27,8 @@ const Login = () => {
         if (json.login) {
           localStorage.setItem("authenticated", true);
           localStorage.setItem("user", email);
+          console.log(json.userID)
+          localStorage.setItem("userID", json.userID);
           navigate("/home");
         }
       });
@@ -46,7 +48,7 @@ const Login = () => {
         full_name: fullName,
         password: newPassword
       })
-    })
+    });
   }
 
   if (authMode === "signin") {

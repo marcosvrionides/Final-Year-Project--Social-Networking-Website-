@@ -27,21 +27,16 @@ function CommunitiesList() {
 
     return (
         <>
-        {noDuplicatesCommunities.map((AllCommunities, index) => {
-                const url = "/home/".concat(AllCommunities);
-                return (
-                    <>
-                        <ul style={{
-                            textAlign: "left",
-                            margin: "auto",
-                            border: "3px solid black",
-                            padding: "10px"
-                        }}>
-                            <a key={index} href={url}>{AllCommunities}</a>
-                        </ul>
-                    </>
-                )
-            })}
+            <ul>
+                {noDuplicatesCommunities.map((AllCommunities, index) => {
+                    const url = "/home/".concat(AllCommunities);
+                    return (
+                        <>
+                        <li><a key={index} href={url}>{AllCommunities}</a></li>
+                        </>
+                    )
+                })}
+            </ul>
         </>
     )
 }

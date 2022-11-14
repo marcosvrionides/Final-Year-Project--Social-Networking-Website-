@@ -25,7 +25,7 @@ const communitiesSideBar = () => {
             index++;
         }
     }
-    
+
     var searchedCommunities = [];
     const [showAllCommunities, setShowAllCommunities] = useState(true);
     const [cleanedSearchedCommunities, setCleanedSearchedCommunities] = useState([]);
@@ -45,23 +45,18 @@ const communitiesSideBar = () => {
 
     return (
         <>
-            <input name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input>
+            <input name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input> <br />
             {showAllCommunities && <CommunitiesList />}
-            {cleanedSearchedCommunities.map((AllCommunities, index) => {
-                const url = "/home/".concat(AllCommunities);
-                return (
-                    <>
-                        <ul style={{
-                            textAlign: "left",
-                            margin: "auto",
-                            border: "3px solid black",
-                            padding: "10px"
-                        }}>
-                            <a key={index} href={url}>{AllCommunities}</a>
-                        </ul>
-                    </>
-                )
-            })}
+            <ul>
+                {cleanedSearchedCommunities.map((AllCommunities, index) => {
+                    const url = "/home/".concat(AllCommunities);
+                    return (
+                        <>
+                            <li><a key={index} href={url}>{AllCommunities}</a></li>
+                        </>
+                    )
+                })}
+            </ul>
         </>
     )
 }

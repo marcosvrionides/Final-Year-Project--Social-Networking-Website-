@@ -1,21 +1,41 @@
 import React, { useState } from 'react';
+import database from './firebase';
+import { getDatabase, ref, child, set, get } from "firebase/database";
 
-const LikeButton = () => {
-  const [like, setLike] = useState(0);
+const LikeButton = (props) => {
+  const [likes, setLikes] = useState(props.likes);
   const [isClicked, setIsClicked] = useState(false);
 
   const handleClick = () => {
     if (isClicked) {
-      setLike(like - 1);
+      fetch("/setLike", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userID: localStorage.getItem("userID"),
+          postID: props.postID,
+          like: false
+        })
+      })
+        .then(setLikes(likes - 1));
     } else {
-      setLike(like + 1);
+      fetch("/setLike", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userID: localStorage.getItem("userID"),
+          postID: props.postID,
+          like: true
+        })
+      })
+        .then(setLikes(likes + 1));
     }
     setIsClicked(!isClicked);
   };
 
   return (
-    <button className={ `like-button ${isClicked && 'liked'}` } onClick={ handleClick }>
-      <span className="likes-counter">{ `Like | ${like}` }</span>
+    <button onClick={handleClick}>
+      <span>Like | {likes}</span>
     </button>
   );
 };

@@ -14,7 +14,7 @@ function ChatList() {
       setUsers((users) => [...users, data.val().email]);
     })
   }, []);
-  
+
   var searchedUsers = [];
   const [cleanedSearchedUsers, setCleanedSearchedUsers] = useState([]);
   const [showMyChats, setShowMyChats] = useState(true);
@@ -43,21 +43,16 @@ function ChatList() {
 
   return (
     <>
-      <input placeholder="Search users..." onChange={searchUsers} />
-      <ul style={{
-        textAlign: "left",
-        margin: "auto",
-        border: "3px solid black",
-        padding: "10px"
-      }}>
+      <div style={{ border: "0.2em solid black", padding: "0.5em" }}>
+        <input style={{ width: "100%" }} placeholder="Search users..." onChange={searchUsers} />
         {showMyChats && <MyChats />}
         {cleanedSearchedUsers.map((item, index) => (
           <>
-          <button key={index} onClick={() => handleClick({item})}>{item}</button><br />
+            <button key={index} onClick={() => handleClick({ item })}>{item}</button><br />
           </>
         ))}
-      </ul>
-      {showChat && <Messages email={email} />}
+        {showChat && <Messages email={email} />}
+      </div>
     </>
   )
 }

@@ -14,32 +14,24 @@ function newPost() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 email: localStorage.getItem("user"),
-                title: title,
                 content: content,
                 community: community
             })
         })
-            .then(async (response) => await response.json())
-            .then((json) => {
-                console.log(json);
-            });
     }
 
     return (
         <>
             <form onSubmit={handleSubmit}
                 style={{
-                    textAlign: "center",
-                    margin: "auto",
-                    width: "80%",
+                    width: "100%",
                     backgroundColor: "lightgray",
-                    border: "3px solid black",
-                    padding: "10px"
+                    border: "0.2em solid black",
+                    padding: "1em"
                 }}>
-                <label>Title: <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /> </label>
-                <label>Content: <input type="text" value={content} onChange={(e) => setContent(e.target.value)} /> </label>
-                <label>Community: <input type="text" placeholder="optional" value={community} onChange={(e) => setCommunity(e.target.value)} /> </label>
-                <input type="submit" value={"Post"}/>
+                <input style={{ width: '100%' }} placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
+                <input placeholder="community" type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
+                <input type="submit" value={"Post"} />
             </form>
             <br></br>
         </>

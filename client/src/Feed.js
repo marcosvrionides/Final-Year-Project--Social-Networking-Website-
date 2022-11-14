@@ -13,7 +13,7 @@ function Feed() {
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
             if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
-                var newChild = [data.val().title, data.val().content, data.val().email, data.val().community]
+                var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().likes]
                 setPosts((posts) => [...posts, newChild])
             }
         })
@@ -35,18 +35,17 @@ function Feed() {
                             align='center'
                             style={{
                                 textAlign: "left",
-                                margin: "auto",
-                                width: "50%",
+                                width: "100%",
                                 border: "3px solid black",
-                                padding: "10px"
+                                padding: "10px",
+                                flexGrow: "3"
                             }}>
                             <div key={index}>
-                                <p>{AllPosts[3]} / {AllPosts[2]}</p>
-                                <h3>{AllPosts[0]}</h3>
+                                <p>{AllPosts[2]} / {AllPosts[1]}</p>
                                 <h2>
-                                    {AllPosts[1]}
+                                    {AllPosts[0]}
                                 </h2>
-                                <LikeButton />
+                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} />
                             </div>
                         </div>
                         <br></br>

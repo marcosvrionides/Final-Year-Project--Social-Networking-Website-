@@ -11,15 +11,17 @@ function MyChats() {
 
     useEffect(() => {
         onChildAdded(messagesRef, (data) => {
-            if ((data.val().from || data.val().to) === localStorage.getItem("user")) {
+            if ((data.val().from) === localStorage.getItem("user")) {
                 setMessages((messages) => [...messages, data.val().to]);
+            } else if ((data.val().to) === localStorage.getItem("user")) {
+                setMessages((messages) => [...messages, data.val().from]);
             }
         })
     }, []);
 
     var cleanedMessages = []
     for (let i = 0; i < messages.length; i++) {
-        if (i % 2) {
+        if (!cleanedMessages.includes(messages[i])) {
             cleanedMessages = [messages[i], ...cleanedMessages]
         }
     }
@@ -33,10 +35,10 @@ function MyChats() {
 
     return (
         <>
-            <div>MyChats</div>
+            MyChats
             {cleanedMessages.map((item, index) => (
                 <>
-                    <button key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+                    <button style={{width: "100%"}} key={index} onClick={() => handleClick({ item })}>{item}</button><br />
                 </>
             ))}
             {showChat && <Messages email={email} />}

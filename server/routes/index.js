@@ -16,7 +16,7 @@ router.post('/login', async function (req, res) {
     snapshot.forEach(function (childSnapshot) {
       if (childSnapshot.val().email === req.body.email) {
         if (childSnapshot.val().password === req.body.password) {
-          res.send({ login: true });
+          res.send({ login: true, userID: childSnapshot.ref.key });
         } else {
           res.send({ login: false });
         }
@@ -33,7 +33,7 @@ router.post('/register', function (req, res) {
     snapshot.forEach(function (childSnapshot) {
       if (childSnapshot.val().email === req.body.email) {
         alreadyRegistered = true
-        res.end();
+        res.send(200);
       }
     });
     if (!alreadyRegistered) {
@@ -42,7 +42,7 @@ router.post('/register', function (req, res) {
         full_name: req.body.full_name,
         password: req.body.password
       })
-      res.end();
+      res.send(200);
     }
   });
 });
@@ -52,11 +52,12 @@ router.post('/newPost', async function (req, res) {
   database.ref("/posts").push(
     {
       content: req.body.content,
-      title: req.body.title,
+      likes: 0,
       email: req.body.email,
       community: req.body.community
     }
   );
+  res.send(200);
 });
 
 /* Handle new messages */
@@ -68,6 +69,7 @@ router.post('/sendMessage', async function (req, res) {
       message: req.body.message
     }
   );
+  res.send(200);
 });
 
 /* Get a chat's messages */
@@ -84,8 +86,13 @@ router.get('/getMessages', (req, res) => {
   res.send(messages);
 });
 
-router.get("/reactLike", (req, res) => {
-  database.ref("reaction").set("0");
-});
+/* Remove Like */
+router.post('/setLike', (req, res) => {
+  const ref = database.ref('/likes/'.concat(req.body.postID).concat("/").concat(req.body.userID));
+  ref.set({
+    like: req.body.like
+  });
+  res.send(200);
+})
 
 module.exports = router;
