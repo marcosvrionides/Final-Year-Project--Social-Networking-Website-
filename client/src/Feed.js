@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react"
 import database from './firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import { useParams } from 'react-router-dom';
+import CommentSection from './CommentSection';
 
 function Feed() {
     const db = getDatabase();
@@ -28,8 +29,10 @@ function Feed() {
 
 
     const [showComments, setShowComments] = useState(false);
-    const handleClick = () => {
+    const [postIndex, setPostIndex] = useState();
+    const handleClick = (index) => {
         setShowComments(current => !current);
+        setPostIndex(index);
     }
 
     return (
@@ -51,13 +54,9 @@ function Feed() {
                                 <h2>
                                     {AllPosts[0]}
                                 </h2>
-                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick()}>comments</button>
+                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>comments</button>
                             </div>
-                            {showComments &&
-                                <div>
-                                    comment section
-                                </div>
-                            }
+                            {showComments && index===postIndex && <CommentSection postID={AllPosts[3]} />}
                         </div>
                         <br></br>
                     </>
