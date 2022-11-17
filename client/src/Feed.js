@@ -26,6 +26,12 @@ function Feed() {
         }
     }
 
+
+    const [showComments, setShowComments] = useState(false);
+    const handleClick = () => {
+        setShowComments(current => !current);
+    }
+
     return (
         <>
             {feedPosts.map((AllPosts, index) => {
@@ -45,8 +51,13 @@ function Feed() {
                                 <h2>
                                     {AllPosts[0]}
                                 </h2>
-                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} />
+                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick()}>comments</button>
                             </div>
+                            {showComments &&
+                                <div>
+                                    comment section
+                                </div>
+                            }
                         </div>
                         <br></br>
                     </>
