@@ -104,4 +104,13 @@ router.post('/setLike', (req, res) => {
   res.send(200);
 })
 
+/* Set comment */
+router.post('/sendComment', (req, res) => {
+  const commetnsRef = database.ref('/comments/'.concat(req.body.postID).concat("/").concat(req.body.userID));
+  commetnsRef.push({
+    comment: req.body.comment
+  });
+  res.send(200);
+})
+
 module.exports = router;
