@@ -108,7 +108,8 @@ router.post('/setLike', (req, res) => {
 router.post('/sendComment', (req, res) => {
   const commetnsRef = database.ref('/comments/'.concat(req.body.postID).concat("/").concat(req.body.userID));
   commetnsRef.push({
-    comment: req.body.comment
+    comment: req.body.comment,
+    date: req.body.date
   });
   res.send(200);
 })
