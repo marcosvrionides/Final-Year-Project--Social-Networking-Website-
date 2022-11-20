@@ -1,10 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from "react";
 import database from './firebase';
-import { getDatabase, ref, child, set, get } from "firebase/database";
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 
 const LikeButton = (props) => {
+  const db = getDatabase();
+  const likesRef = ref(db, '/likes/'.concat(props.postID).concat('/').concat(localStorage.getItem("userID")));
   const [likes, setLikes] = useState(props.likes);
   const [isClicked, setIsClicked] = useState(false);
+
+  useEffect(() => {
+      onChildAdded(likesRef, (snapshot) => {
+        setIsClicked(snapshot.val());
+      })
+  }, []);
 
   const handleClick = () => {
     if (isClicked) {
