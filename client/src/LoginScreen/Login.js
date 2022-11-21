@@ -27,9 +27,10 @@ const Login = () => {
         if (json.login) {
           localStorage.setItem("authenticated", true);
           localStorage.setItem("user", email);
-          console.log(json.userID)
           localStorage.setItem("userID", json.userID);
           navigate("/home");
+        } else {
+          alert("wrong login details");
         }
       });
   };
@@ -48,6 +49,14 @@ const Login = () => {
         full_name: fullName,
         password: newPassword
       })
+    })
+    .then(Response => Response.json())
+    .then((Response) => {
+      if (Response.already_registered) {
+        alert("Email is already registered. Please login.");
+      } else {
+        alert("Successfuly registered. Please login!");
+      }
     });
   }
 
@@ -86,9 +95,6 @@ const Login = () => {
                 Submit
               </button>
             </div>
-            <p className="text-center mt-2">
-              Forgot <a href="#">password?</a>
-            </p>
           </div>
         </form>
       </div>
@@ -138,9 +144,6 @@ const Login = () => {
                 Submit
               </button>
             </div>
-            <p className="text-center mt-2">
-              Forgot <a href="#">password?</a>
-            </p>
           </div>
         </form>
       </div>

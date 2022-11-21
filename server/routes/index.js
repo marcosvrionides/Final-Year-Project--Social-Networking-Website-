@@ -27,24 +27,24 @@ router.post('/login', async function (req, res) {
 
 /* handle register */
 router.post('/register', function (req, res) {
+  let alreadyRegistered;
   const ref = database.ref('/users');
   ref.on('value', (snapshot) => {
-    let alreadyRegistered = false
     snapshot.forEach(function (childSnapshot) {
       if (childSnapshot.val().email === req.body.email) {
         alreadyRegistered = true
-        res.send(200);
       }
     });
     if (!alreadyRegistered) {
+      alreadyRegistered = false
       ref.push({
         email: req.body.email,
         full_name: req.body.full_name,
         password: req.body.password
-      })
-      res.send(200);
+      });
     }
   });
+  res.send({already_registered: alreadyRegistered});
 });
 
 /* Handle new posts */
