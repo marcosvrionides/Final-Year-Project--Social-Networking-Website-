@@ -3,6 +3,7 @@ import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import Messages from "./Messages.js";
 import MyChats from "./MyChats";
+import "./Messages.css";
 
 function ChatList() {
   const db = getDatabase();
@@ -43,12 +44,12 @@ function ChatList() {
 
   return (
     <>
-      <div style={{ border: "0.2em solid black", padding: "0.5em" }}>
-        <input style={{ width: "100%" }} placeholder="Search users..." onChange={searchUsers} />
+      <div className="main_container">
+        <input className="search_bar" placeholder="Search users..." onChange={searchUsers} /><br />
         {showMyChats && <MyChats />}
         {cleanedSearchedUsers.map((item, index) => (
           <>
-            <button key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+            <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
           </>
         ))}
         {showChat && <Messages email={email} />}

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Navigate } from 'react-router-dom'
-import NewPost from "./newPost"
+import NewPost from "./NewPost/newPost.js"
 import Navigationbar from "./NavigationBar/NavigationBar.js"
 import Feed from "./Feed.js"
 import UserList from "./MessagesSidebar/UserList.js"

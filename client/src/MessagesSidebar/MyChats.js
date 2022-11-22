@@ -35,10 +35,10 @@ function MyChats() {
 
     return (
         <>
-            MyChats
+            Messages with:<br />
             {cleanedMessages.map((item, index) => (
                 <>
-                    <button style={{width: "100%"}} key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+                    <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
                 </>
             ))}
             {showChat && <Messages email={email} />}

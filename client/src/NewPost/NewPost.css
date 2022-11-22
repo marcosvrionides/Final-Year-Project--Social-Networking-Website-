@@ -1,0 +1,14 @@
+.main_container {
+    border: 0.2em solid black;
+    padding: 2%;
+    background-color: #16263f
+}
+
+.post_form {
+    width: 100%;
+}
+
+.post_content_input {
+    width: 100%;
+    margin-bottom: 3%;
+}

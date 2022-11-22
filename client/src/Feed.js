@@ -4,6 +4,7 @@ import database from './firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import { useParams } from 'react-router-dom';
 import CommentSection from './Comments/CommentSection';
+import "./App.css"
 
 function Feed() {
     const db = getDatabase();
@@ -42,6 +43,7 @@ function Feed() {
                 return (
                     <>
                         <div
+                            className='feed'
                             align='center'
                             style={{
                                 textAlign: "left",

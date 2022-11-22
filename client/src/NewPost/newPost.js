@@ -22,17 +22,13 @@ function newPost() {
 
     return (
         <>
-            <form onSubmit={handleSubmit}
-                style={{
-                    width: "100%",
-                    backgroundColor: "lightgray",
-                    border: "0.2em solid black",
-                    padding: "1em"
-                }}>
-                <input style={{ width: '100%' }} placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
-                <input placeholder="community" type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
-                <input type="submit" value={"Post"} />
-            </form>
+            <div className='main_container'>
+                <form className='post_form' onSubmit={handleSubmit}>
+                    <input className='post_content_input' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
+                    <input placeholder="community" type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
+                    <input type="submit" value={"Post"} />
+                </form>
+            </div>
             <br></br>
         </>
     )

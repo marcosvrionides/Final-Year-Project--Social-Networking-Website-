@@ -34,12 +34,12 @@ function Messages(props) {
     <>
       {getMessages(props.email)}
       {props.email}
-      <div style={{ border: '0.2em solid black' }}>
+      <div className="chat_container">
         {conversation.map((AllMessages, index) => {
           if (AllMessages.from === localStorage.getItem('user')) {
             return (
               <>
-                <div style={{ backgroundColor: '#84DE02', textAlign: 'right', margin: '0.3em', padding: '1em' }}>
+                <div className="sent_message">
                   <div>{AllMessages.message}</div>
                 </div>
               </>
@@ -47,22 +47,16 @@ function Messages(props) {
           } else {
             return (
               <>
-                <div style={{ backgroundColor: '#7CB9E8', margin: '0.3em', padding: '1em' }}>
+                <div className="received_message">
                   <div>{AllMessages.message}</div>
                 </div>
               </>
             )
           }
         })}
-        <div style={{
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          border: "0.1em solid black",
-          margin: "0.3em"
-        }}>
-          <input ref={inputRef} placeholder="message..." style={{ flexGrow: "3", border: "0em" }} /> <button onClick={SendMessage} style={{ flexGrow: "1", border: "0em" }}>send</button>
-        </div>
+      </div><br />
+      <div className="send_message_input">
+        <input className="message" ref={inputRef} placeholder="message..." /> <button onClick={SendMessage} >send</button>
       </div>
     </>
   )

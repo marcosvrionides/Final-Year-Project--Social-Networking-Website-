@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import "./Communities.css"
 
 function CommunitiesList() {
 
@@ -27,16 +28,14 @@ function CommunitiesList() {
 
     return (
         <>
-            <ul>
                 {noDuplicatesCommunities.map((AllCommunities, index) => {
                     const url = "/home/".concat(AllCommunities);
                     return (
                         <>
-                        <li><a key={index} href={url}>{AllCommunities}</a></li>
+                        <a key={index} href={url}><button className="communities_list">{AllCommunities}</button></a><br />
                         </>
                     )
                 })}
-            </ul>
         </>
     )
 }

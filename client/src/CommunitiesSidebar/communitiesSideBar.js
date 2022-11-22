@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import CommunitiesList from "./CommunitiesList";
+import "./Communities.css"
 
 
 const communitiesSideBar = () => {
@@ -45,18 +46,18 @@ const communitiesSideBar = () => {
 
     return (
         <>
-            <input name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input> <br />
-            {showAllCommunities && <CommunitiesList />}
-            <ul>
+            <div className="main_container">
+                <input className="search_bar" name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input><br />
+                {showAllCommunities && <CommunitiesList />}
                 {cleanedSearchedCommunities.map((AllCommunities, index) => {
                     const url = "/home/".concat(AllCommunities);
                     return (
                         <>
-                            <li><a key={index} href={url}>{AllCommunities}</a></li>
+                            <a key={index} href={url}><button className="communities_list">{AllCommunities}</button></a><br />
                         </>
                     )
                 })}
-            </ul>
+            </div>
         </>
     )
 }
