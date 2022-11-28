@@ -1,0 +1,18 @@
+.NavigationBar {
+    position: fixed;
+    width: 100%;
+}
+
+.Left_sidebar {
+    margin-inline: 1%;
+    width: 25em;
+}
+
+.Middle_part {
+    width: 50em;
+}
+
+.Right_sidebar {
+    margin-inline: 1%;
+    width: 25em;
+}

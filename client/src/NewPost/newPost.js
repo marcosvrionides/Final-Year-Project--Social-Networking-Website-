@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import "./NewPost.css"
 
 function newPost() {
     const [title, setTitle] = useState("");
@@ -22,11 +23,13 @@ function newPost() {
 
     return (
         <>
-            <div className='main_container'>
-                <form className='post_form' onSubmit={handleSubmit}>
-                    <input className='post_content_input' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
-                    <input placeholder="community" type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
-                    <input type="submit" value={"Post"} />
+            <div className='post_container'>
+                <form onSubmit={handleSubmit}>
+                    <input className='post_content' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
+                    <div className='post_community'>
+                        <input placeholder="community" type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
+                        <input type="submit" value={"Post"} />
+                    </div>
                 </form>
             </div>
             <br></br>

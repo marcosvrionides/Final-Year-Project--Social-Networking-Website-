@@ -2,10 +2,10 @@ body {
     color: white;
 }
 
-.main_container {
+.messages_container {
     border: 0.2em solid black;
     padding: 2%;
-    background-color: #16263f
+    background-color: #16263f;
 }
 
 .search_bar {

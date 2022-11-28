@@ -13,31 +13,16 @@ const Logout = () => {
 
 function Navigationbar() {
   return (
-    <Navbar bg="light" expand="lg">
-      <Container>
-        <Navbar.Brand href="/home">StudentsThoughts.com</Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
-            <Nav.Link href="/login" onClick={Logout}>Logout</Nav.Link>
-            <NavDropdown title="Dropdown" id="basic-nav-dropdown">
-              <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
-              <NavDropdown.Item href="#action/3.2">
-                Another action
-              </NavDropdown.Item>
-              <NavDropdown.Item>Log Out</NavDropdown.Item>
-              <NavDropdown.Divider />
-              <NavDropdown.Item href="#action/3.4">
-                Separated link
-              </NavDropdown.Item>
-            </NavDropdown>
-            <div className='right-aligned'>
-            <Nav.Link href="account">Welcome, {localStorage.getItem("user")}</Nav.Link>
-            </div>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <>
+      <div className='navbar_container'>
+        <div className='left_aligned'>
+          StudentsThoughts.com
+        </div>
+        <div className='right_aligned'>
+          <a href="/login" onClick={Logout}>Logout</a> Welcome, <a href="account">{localStorage.getItem("user")}</a>
+        </div>
+      </div>
+    </>
   );
 }
 

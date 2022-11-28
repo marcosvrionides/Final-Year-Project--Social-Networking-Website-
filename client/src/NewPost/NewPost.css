@@ -1,14 +1,14 @@
-.main_container {
+.post_container {
     border: 0.2em solid black;
     padding: 2%;
-    background-color: #16263f
+    background-color: #16263f;
 }
 
-.post_form {
+.post_content {
     width: 100%;
+    margin-bottom: 1%;
 }
 
-.post_content_input {
+.post_community {
     width: 100%;
-    margin-bottom: 3%;
 }

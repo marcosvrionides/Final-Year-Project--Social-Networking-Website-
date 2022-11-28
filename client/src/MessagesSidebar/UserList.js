@@ -44,7 +44,7 @@ function ChatList() {
 
   return (
     <>
-      <div className="main_container">
+      <div className="messages_container">
         <input className="search_bar" placeholder="Search users..." onChange={searchUsers} /><br />
         {showMyChats && <MyChats />}
         {cleanedSearchedUsers.map((item, index) => (

@@ -1,6 +1,14 @@
+.navbar_container {
+    width: 100%;
+    padding-inline: 1%;
+    background-color: white;
+    color: black;
+}
 
+.right_aligned{
+    text-align: right;
+}
 
-.right-aligned{
-    position: absolute;
-    right: 10px;
+.left_aligned {
+    text-align: left;
 }

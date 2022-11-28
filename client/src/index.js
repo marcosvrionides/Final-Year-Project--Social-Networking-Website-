@@ -4,7 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import App from './App.js';
 import Login from "./LoginScreen/Login.js"
-import Home from "./Home.js"
+import Home from "./Home/Home.js"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

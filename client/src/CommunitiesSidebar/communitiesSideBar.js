@@ -46,7 +46,7 @@ const communitiesSideBar = () => {
 
     return (
         <>
-            <div className="main_container">
+            <div className="communities_container">
                 <input className="search_bar" name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input><br />
                 {showAllCommunities && <CommunitiesList />}
                 {cleanedSearchedCommunities.map((AllCommunities, index) => {
