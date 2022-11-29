@@ -2,7 +2,15 @@ var express = require('express');
 const { ref } = require('../firebase');
 const database = require('../firebase');
 var router = express.Router();
+var nodemailer = require('nodemailer');
 
+var transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: 'studentsthoughtsver@gmail.com',
+    pass: 'npoiqdpujxcmivnk'
+  }
+});
 
 /* GET home page. */
 router.get('/', function (req, res, next) {
@@ -29,6 +37,12 @@ router.post('/login', async function (req, res) {
 router.post('/register', function (req, res) {
   let alreadyRegistered;
   const ref = database.ref('/users');
+  var mailOptions = {
+    from: 'studentsthoughtsver@gmail.com',
+    to: req.body.email,
+    subject: 'Email verification',
+    text: 'Please click the link bellow to verify your email.'
+  };
   ref.on('value', (snapshot) => {
     snapshot.forEach(function (childSnapshot) {
       if (childSnapshot.val().email === req.body.email) {
@@ -42,6 +56,13 @@ router.post('/register', function (req, res) {
         full_name: req.body.full_name,
         password: req.body.password
       });
+      transporter.sendMail(mailOptions, function(error, info){
+        if (error) {
+          console.log(error);
+        } else {
+          console.log('Email sent: ' + info.response);
+        }
+      })
     }
   });
   res.send({already_registered: alreadyRegistered});

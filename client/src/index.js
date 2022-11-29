@@ -15,6 +15,7 @@ root.render(
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={ <Home />} />
         <Route path="/home/:community" element={ <Home />} />
+        <Route path="/emailVerification" element={ <div>hello</div>} />
       </Routes>
     </React.StrictMode>
   </BrowserRouter>
