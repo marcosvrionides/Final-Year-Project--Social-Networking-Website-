@@ -20,82 +20,113 @@ function Home() {
     }
 
     useEffect(() => {
-    window.addEventListener('resize', setWindowDimensions);
-    return () => {
-        window.removeEventListener('resize', setWindowDimensions)
+        window.addEventListener('resize', setWindowDimensions);
+        return () => {
+            window.removeEventListener('resize', setWindowDimensions)
+        }
+    }, []);
+
+    const [toggle_right_sidebar, set_toggle_right_sidebar] = useState(false);
+    const handleClick = () => {
+        set_toggle_right_sidebar(!toggle_right_sidebar);
     }
-    }, [])
 
     if (authenticated) {
         if (width > 1000) {
             return (
                 <>
-                    {
-                        /*Header*/
-                        <div className='NavigationBar'>
+                    {/*Header*/}
+                    <div className='NavigationBar'>
                         <Navigationbar />
-                        </div>
-                    }
+                    </div>
                     {/*Home page*/}
                     <div style={{
                         display: "flex",
                         justifyContent: "center"
                     }}>
-                        {
-                            /*Left sidebar*/
-                            <div className='Left_sidebar'>
+                        {/*Left sidebar*/}
+                        <div className='Left_sidebar'>
                             <StickyBox offsetTop={80}> <CommunitiesSideBar /> </StickyBox>
-                            </div>
-                        }
-                        <div className='Middle_part'>
-                            {
-                                /*New post*/
-                                <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
-                            }
-                            {
-                                /*Feed*/
-                                <Feed />
-                            }
                         </div>
-                        {
-                            /*Right sidebar*/
-                            <div className='Right_sidebar'>
+                        <div className='Middle_part'>
+                            {/*New post*/}
+                            <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
+                            {/*Feed*/}
+                            <Feed />
+                        </div>
+                        {/*Right sidebar*/}
+                        <div className='Right_sidebar'>
                             <StickyBox offsetTop={80}> <UserList /> </StickyBox>
-                            </div>
-                        }
+                        </div>
                     </div>
                 </>
             );
-        } else {
+        } else if (width > 600) {
             return (
                 <>
-                    {
-                        /*Header*/
-                        <div className='NavigationBar'>
+                    {/*Header*/}
+                    <div className='NavigationBar'>
                         <Navigationbar />
-                        </div>
-                    }
+                    </div>
                     {/*Home page*/}
                     <div style={{
                         display: "flex",
                         justifyContent: "center"
                     }}>
-                        <div className='Middle_part'>
-                            {
-                                /*New post*/
-                                <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
-                            }
-                            {
-                                /*Feed*/
-                                <Feed />
-                            }
-                        </div>
-                        {
-                            /*Right sidebar*/
-                            <div className='Right_sidebar'>
+                        {/*Left sidebar*/}
+                        <div className='Left_sidebar'>
                             <StickyBox offsetTop={80}> <CommunitiesSideBar /><br /><UserList /> </StickyBox>
+                        </div>
+                        <div className='Middle_part'>
+                            {/*New post*/}
+                            <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
+                            {/*Feed*/}
+                            <Feed />
+                        </div>
+                    </div>
+                </>
+            )
+        } else {
+            return (
+                <>
+                    {/*Header*/}
+                    <div className='NavigationBar'>
+                        <Navigationbar />
+                    </div>
+                    {/*Home page*/}
+                    <div style={{
+                        display: "flex",
+                        justifyContent: "center"
+                    }}>
+                        {/*Left sidebar*/}
+                        {toggle_right_sidebar &&
+                            <div className='Left_sidebar'>
+                                <StickyBox offsetTop={80}>
+                                    <div className="toggle_sidebar" onClick={handleClick}>
+                                        <div class="bar1"></div>
+                                        <div class="bar2"></div>
+                                        <div class="bar3"></div>
+                                    </div> <br /> <CommunitiesSideBar /> <br /> <UserList />
+                                </StickyBox>
                             </div>
                         }
+                        {!toggle_right_sidebar &&
+                            <div className='Left_sidebar'>
+                                <StickyBox offsetTop={80}>
+                                    <div className="toggle_sidebar" onClick={handleClick}>
+                                        <div class="bar1"></div>
+                                        <div class="bar2"></div>
+                                        <div class="bar3"></div>
+                                    </div>
+                                </StickyBox>
+                            </div>
+                        }
+                        <div className='Middle_part'>
+                            {/*New post*/}
+                            <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
+                            {/*Feed*/}
+                            <Feed />
+                        </div>
                     </div>
                 </>
             )
