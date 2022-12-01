@@ -28,17 +28,20 @@ function MyChats() {
 
     const [email, setEmail] = useState();
     const [showChat, setShowChat] = useState(false);
+    const [showUsers, setShowUsers] = useState(true);
     const handleClick = (chatWith) => {
         setShowChat(current => !current);
         setEmail(chatWith.item);
+        setShowUsers(current => !current);
     }
 
     return (
         <>
             Messages with:<br />
+            {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
             {cleanedMessages.map((item, index) => (
                 <>
-                    <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+                    {showUsers && <><button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br /></>}
                 </>
             ))}
             {showChat && <Messages email={email} />}

@@ -37,9 +37,11 @@ function ChatList() {
 
   const [email, setEmail] = useState();
   const [showChat, setShowChat] = useState(false);
+  const [showUsers, setShowUsers] = useState(true);
   const handleClick = (chatWith) => {
     setShowChat(current => !current);
     setEmail(chatWith.item);
+    setShowUsers(current => !current);
   }
 
   return (
@@ -47,9 +49,10 @@ function ChatList() {
       <div className="messages_container">
         <input className="search_bar" placeholder="Search users..." onChange={searchUsers} /><br />
         {showMyChats && <MyChats />}
+        {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
         {cleanedSearchedUsers.map((item, index) => (
           <>
-            <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+            {showUsers && <><button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br /></>}
           </>
         ))}
         {showChat && <Messages email={email} />}
