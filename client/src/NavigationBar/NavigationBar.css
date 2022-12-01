@@ -1,14 +1,31 @@
 .navbar_container {
     width: 100%;
+    height: 4em;
     padding-inline: 1%;
-    background-color: white;
-    color: black;
+    background-color: #16263f;
+    color: #f0f0f4;
+    display: flex;
+    gap: 10%;
 }
 
-.right_aligned{
-    text-align: right;
+.flex_child {
+    flex: 1;
+    border: 2px solid black;
+    border-radius: 3em;
+    margin: 0.5em;
+    position: relative;
+    background-color: #193152;
 }
 
-.left_aligned {
-    text-align: left;
+.homepage_button, .logout_button, .account {
+    margin: 0;
+    border: 0px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    font-size: larger;
+    background-color: #193152;
+    color: white;
 }

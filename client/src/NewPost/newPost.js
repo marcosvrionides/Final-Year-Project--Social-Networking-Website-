@@ -27,8 +27,8 @@ function newPost() {
                 <form onSubmit={handleSubmit}>
                     <input className='post_content' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
                     <div className='post_community'>
-                        <input placeholder="community" type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
-                        <input type="submit" value={"Post"} />
+                        Community: <input className='community_input' placeholder="optional..." type="text" value={community} onChange={(e) => setCommunity(e.target.value)} />
+                        <input className='post_button' type="submit" value={"Post"} />
                     </div>
                 </form>
             </div>

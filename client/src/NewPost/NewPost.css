@@ -1,14 +1,25 @@
 .post_container {
+    border-radius: 1em;
     border: 0.2em solid black;
     padding: 2%;
     background-color: #16263f;
 }
 
 .post_content {
+    border-radius: 1em;
     width: 100%;
     margin-bottom: 1%;
 }
 
 .post_community {
     width: 100%;
+}
+
+.community_input {
+    border-radius: 1em;
+}
+
+.post_button {
+    border-radius: 1em;
+    padding-inline: 1em;
 }

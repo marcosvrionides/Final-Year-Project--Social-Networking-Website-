@@ -15,12 +15,15 @@ function Navigationbar() {
   return (
     <>
       <div className='navbar_container'>
-        <div className='left_aligned'>
-          StudentsThoughts.com
-        </div>
-        <div className='right_aligned'>
-          <a href="/login" onClick={Logout}>Logout</a> Welcome, <a href="account">{localStorage.getItem("user")}</a>
-        </div>
+        <a className='flex_child' href='/home'>
+          <button className='homepage_button'>StudentsThoughts.com</button>
+        </a>
+        <a className='flex_child' href="/login">
+          <button className='logout_button' onClick={Logout}>Logout</button>
+        </a>
+        <a className='flex_child' href="account">
+          <button className='account'>My account</button>
+        </a>
       </div>
     </>
   );
