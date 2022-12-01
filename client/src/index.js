@@ -5,6 +5,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import App from './App.js';
 import Login from "./LoginScreen/Login.js"
 import Home from "./Home/Home.js"
+import Verification from "./Verification"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -15,7 +16,7 @@ root.render(
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={ <Home />} />
         <Route path="/home/:community" element={ <Home />} />
-        <Route path="/emailVerification" element={ <div>hello</div>} />
+        <Route path="/verify/:email" element={ <Verification />} />
       </Routes>
     </React.StrictMode>
   </BrowserRouter>

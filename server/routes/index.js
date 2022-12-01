@@ -41,7 +41,7 @@ router.post('/register', function (req, res) {
     from: 'studentsthoughtsver@gmail.com',
     to: req.body.email,
     subject: 'Email verification',
-    text: 'Please click the link bellow to verify your email.'
+    text: 'Please click the link bellow to verify your email.\n localhost:3000/verify/'.concat(req.body.email)
   };
   ref.on('value', (snapshot) => {
     snapshot.forEach(function (childSnapshot) {
@@ -54,7 +54,8 @@ router.post('/register', function (req, res) {
       ref.push({
         email: req.body.email,
         full_name: req.body.full_name,
-        password: req.body.password
+        password: req.body.password,
+        verified: false
       });
       transporter.sendMail(mailOptions, function(error, info){
         if (error) {
@@ -134,5 +135,24 @@ router.post('/sendComment', (req, res) => {
   });
   res.send(200);
 })
+
+/* Verify email */
+router.post('/verify', (req, res) => {
+  const usersRef = database.ref('/users/');
+  usersRef.on('value', snapshot => {
+    snapshot.forEach((childSnapshot) => {
+      if (childSnapshot.val().email === req.body.email) {
+        const userRef = database.ref('/users/'.concat(childSnapshot.ref.key))
+        userRef.set({
+          email: childSnapshot.val().email,
+          full_name: childSnapshot.val().full_name,
+          password: childSnapshot.val().password,
+          verified: true
+        })
+      };
+    })
+  })
+  res.send(200);
+});
 
 module.exports = router;
