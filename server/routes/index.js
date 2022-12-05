@@ -79,7 +79,7 @@ router.post('/newPost', async function (req, res) {
       community: req.body.community
     }
   );
-  res.send(200);
+  res.sendStatus(200);
 });
 
 /* Handle new messages */
@@ -91,7 +91,7 @@ router.post('/sendMessage', async function (req, res) {
       message: req.body.message
     }
   );
-  res.send(200);
+  res.sendStatus(200);
 });
 
 /* Get a chat's messages */
@@ -123,7 +123,7 @@ router.post('/setLike', (req, res) => {
       return currentLikes - 1;
     }
   })
-  res.send(200);
+  res.sendStatus(200);
 })
 
 /* Set comment */
@@ -133,7 +133,7 @@ router.post('/sendComment', (req, res) => {
     comment: req.body.comment,
     date: req.body.date
   });
-  res.send(200);
+  res.sendStatus(200);
 })
 
 /* Verify email */
@@ -152,7 +152,19 @@ router.post('/verify', (req, res) => {
       };
     })
   })
-  res.send(200);
+  res.sendStatus(200);
+});
+
+/* Handle new community */
+router.post('/createCommuntiy', async function (req, res) {
+  database.ref("/communities").push(
+    {
+      name: req.body.name,
+      description: req.body.description,
+      creator: req.body.creator
+    }
+  );
+  res.sendStatus(200);
 });
 
 module.exports = router;

@@ -6,14 +6,12 @@ import "./Communities.css"
 function CommunitiesList() {
 
     const db = getDatabase();
-    const postsRef = ref(db, '/posts');
+    const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);
 
     useEffect(() => {
-        onChildAdded(postsRef, (data) => {
-            if (data.val().community !== "") {
-                setCommunities((communities) => [...communities, data.val().community])
-            }
+        onChildAdded(communitiesRef, (data) => {
+            setCommunities((communities) => [...communities, data.val().name])
         })
     }, []);
 

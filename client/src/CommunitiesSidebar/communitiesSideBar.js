@@ -7,14 +7,12 @@ import "./Communities.css"
 
 const communitiesSideBar = () => {
     const db = getDatabase();
-    const postsRef = ref(db, '/posts');
+    const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);
 
     useEffect(() => {
-        onChildAdded(postsRef, (data) => {
-            if (data.val().community !== "") {
-                setCommunities((communities) => [...communities, data.val().community])
-            }
+        onChildAdded(communitiesRef, (data) => {
+            setCommunities((communities) => [...communities, data.val().name])
         })
     }, []);
 
@@ -47,7 +45,8 @@ const communitiesSideBar = () => {
     return (
         <>
             <div className="communities_container">
-                <input className="search_bar" name="userSearch" type="text" placeholder="search communities..." onChange={searchCommunities}></input><br />
+                <input className="search_bar" type="text" placeholder="search communities..." onChange={searchCommunities}></input><br />
+                <a href="/new_community"><button className="new_community_button">+ Create new</button></a> <br />
                 {showAllCommunities && <CommunitiesList />}
                 {cleanedSearchedCommunities.map((AllCommunities, index) => {
                     const url = "/home/".concat(AllCommunities);

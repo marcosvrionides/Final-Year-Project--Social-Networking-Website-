@@ -6,6 +6,7 @@ import App from './App.js';
 import Login from "./LoginScreen/Login.js"
 import Home from "./Home/Home.js"
 import Verification from "./Verification"
+import NewCommunityForm from "./CommunitiesSidebar/NewCommunityForm.js"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -17,6 +18,7 @@ root.render(
         <Route path="/home" element={ <Home />} />
         <Route path="/home/:community" element={ <Home />} />
         <Route path="/verify/:email" element={ <Verification />} />
+        <Route path="/new_community" element={ <NewCommunityForm />} />
       </Routes>
     </React.StrictMode>
   </BrowserRouter>

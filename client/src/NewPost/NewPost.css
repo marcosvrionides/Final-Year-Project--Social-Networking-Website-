@@ -19,6 +19,13 @@
     border-radius: 1em;
 }
 
+.communities_dropdown {
+    margin: 0.5em;
+    color: aqua;
+    background-color: #193152;
+    border: 0.2em solid black;
+}
+
 .post_button {
     border-radius: 1em;
     padding-inline: 1em;
