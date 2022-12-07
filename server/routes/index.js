@@ -3,6 +3,7 @@ const { ref } = require('../firebase');
 const database = require('../firebase');
 var router = express.Router();
 var nodemailer = require('nodemailer');
+var app = express();
 
 var transporter = nodemailer.createTransport({
   service: 'gmail',

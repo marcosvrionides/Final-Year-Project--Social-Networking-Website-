@@ -22,13 +22,6 @@ function Feed() {
         })
     }, []);
 
-    var feedPosts = []
-    for (let i = 0; i < posts.length; i++) {
-        if (i % 2) {
-            feedPosts = [posts[i], ...feedPosts]
-        }
-    }
-
 
     const [postIndex, setPostIndex] = useState();
     const [commentsToggle, setCommentsToggle] = useState(false);
@@ -40,7 +33,7 @@ function Feed() {
     return (
         <>
             <div style={{marginTop: "50px"}}>
-            {feedPosts.map((AllPosts, index) => {
+            {posts.map((AllPosts, index) => {
                 return (
                     <>
                         <div className='feed'>
