@@ -13,11 +13,11 @@ function Navigationbar() {
         <a className='flex_child' href='/home'>
           <button className='homepage_button'>StudentsThoughts.com</button>
         </a>
-        <a className='flex_child' href="/login">
-          <button className='logout_button' onClick={Logout}>Logout</button>
-        </a>
         <a className='flex_child' href="account">
           <button className='account'>My account</button>
+        </a>
+        <a className='flex_child' href="/login">
+          <button className='logout_button' onClick={Logout}>Logout</button>
         </a>
       </div>
     </>
