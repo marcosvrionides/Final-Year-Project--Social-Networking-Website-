@@ -6,11 +6,10 @@ body {
 
 .feed {
     border-radius: 1em;
+    border: 0.2em solid black;
+    padding: 2%;
     background-color: #16263f;
-    color: #f0f0f4;
-    text-align: left;
-    border: 3px solid black;
-    padding: 10px;
+    background-color: #f7f7f7;
 }
 
 .verification_screen {
