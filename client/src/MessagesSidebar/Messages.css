@@ -1,4 +1,4 @@
-body {
+/*body {
     color: white;
 }
 
@@ -53,4 +53,85 @@ body {
 
 .send_message_input.message {
     flex: 1;
+}*/
+
+body {
+    color: white;
+}
+
+.messages_container {
+    border-radius: 1em;
+    border: 0.2em solid black;
+    padding: 2%;
+    background-color: #16263f;
+    margin: 2%;
+}
+
+.search_bar {
+    border-radius: 1em;
+    width: 100%;
+    margin-bottom: 3%;
+}
+
+.user_list {
+    width: 100%;
+    border: 0.2em solid black;
+    margin-bottom: 1%;
+    text-align: left;
+    color: #f0f0f4;
+    background-color: #193152;
+}
+
+.sent_message {
+    background-color: palegreen;
+    text-align: right;
+    padding: 3%;
+    margin-bottom: 1%;
+    color: black;
+    border-radius: 1em;
+    }
+    
+    .sent_message:hover {
+    background-color: palegreen;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+.received_message {
+    background-color: lightskyblue;
+    text-align: left;
+    padding: 3%;
+    margin-bottom: 1%;
+    color: black;
+    border-radius: 1em;
+}
+
+.received_message:hover {
+    background-color: powderblue;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.chat_container {
+    height: 10em;
+    overflow-y: scroll;
+    background-color: lightgrey;
+    border-radius: 1em;
+    padding: 2%;
+}
+
+.send_message_input {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 2%;
+}
+
+.send_message_input.message {
+    flex: 1;
+}
+
+.send_message_input button {
+    background-color: lightgrey;
+    border: none;
+    border-radius: 1em;
+    padding: 0.5em 1em;
 }
