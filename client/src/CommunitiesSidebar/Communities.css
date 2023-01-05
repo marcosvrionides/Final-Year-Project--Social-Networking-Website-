@@ -1,24 +1,38 @@
+body {
+    color: #222;
+    font-family: "Open Sans", sans-serif;
+}
+
 .communities_container {
     border-radius: 1em;
     border: 0.2em solid black;
     padding: 2%;
-    background-color: #16263f;
+    background-color: #f7f7f7;
+    margin: 2%;
 }
 
 .search_bar {
     border-radius: 1em;
-    border: 0.15em solid grey;
     width: 100%;
     margin-bottom: 3%;
+    background-color: #fff;
+    border: 0.1em solid #ddd;
+    padding: 0.5em;
+    font-size: 1em;
 }
 
 .communities_list {
     width: 100%;
-    border: 0.2em solid black;
+    border: 0.2em solid #222;
     margin-bottom: 1%;
     text-align: left;
-    color: #f0f0f4;
-    background-color: #193152;
+    color: #222;
+    background-color: #f7f7f7;
+}
+
+.communities_list:hover {
+    background-color: #f0f0f4;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .new_community_button {
