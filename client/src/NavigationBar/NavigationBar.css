@@ -29,3 +29,10 @@
     background-color: #193152;
     color: white;
 }
+
+@media (max-width: 920px) {
+    .flex_child:first-of-type {
+        display: none;
+    }
+  }
+  
