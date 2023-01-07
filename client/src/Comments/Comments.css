@@ -1,0 +1,44 @@
+.comments-container {
+    max-height: 200px;
+    overflow-y: auto;
+    max-width: 50em;
+    word-wrap: break-word;
+}
+
+.comment-section {
+    padding: 20px;
+    height: 200px;
+    overflow: auto;
+}
+
+.comment {
+    margin-bottom: 10px;
+}
+
+.commenter {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.comment-form {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.comment-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.comment-button {
+    padding: 10px;
+    border: 0;
+    background-color: #3f51b5;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}

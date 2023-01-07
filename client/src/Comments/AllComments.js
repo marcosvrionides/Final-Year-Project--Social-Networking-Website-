@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import database from '../firebase';
 import { getDatabase, ref, onChildAdded } from "firebase/database";
+import "./Comments.css";
 
 function AllComments(props) {
 
@@ -18,10 +19,10 @@ function AllComments(props) {
 
     const usersRef = ref(db, '/users');
     const [users, setUsers] = useState([])
-    
+
     useEffect(() => {
         onChildAdded(usersRef, (snapshot) => {
-            setUsers((users) => [...users, {name: snapshot.val().full_name, key: snapshot.key}])
+            setUsers((users) => [...users, { name: snapshot.val().full_name, key: snapshot.key }])
         })
     }, []);
 
@@ -34,21 +35,24 @@ function AllComments(props) {
     }
 
     //remove duplicate comment objects
-    let noDuplicateComments = comments.filter((v,i,a)=>a.findIndex(v2=>(v2.commentID===v.commentID))===i)
+    let noDuplicateComments = comments.filter((v, i, a) => a.findIndex(v2 => (v2.commentID === v.commentID)) === i)
     noDuplicateComments.sort((a, b) => (a.date > b.date) ? 1 : -1);
 
     return (
-        <>
-        <div>Comments: ({noDuplicateComments.length})</div>
+        <div className="comment-section">
             {noDuplicateComments.map((AllComments, index) => {
                 return (
-                    <>
-                        <a key={index}>{AllComments.commenter}: {AllComments.comment}</a><br />
-                    </>
+                    <div className="comment" key={index}>
+                        <span className="commenter">{AllComments.commenter}: </span>
+                        <span className="comment-text">{AllComments.comment}</span>
+                    </div>
                 )
             })}
-        </>
+        </div>
     )
+
+
+
 }
 
 export default AllComments

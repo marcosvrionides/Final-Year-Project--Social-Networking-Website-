@@ -1,11 +1,16 @@
 import React, { useState, useRef, useEffect } from "react";
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
-import AllComments from "./AllComments"
+import AllComments from "./AllComments";
+import "./Comments.css";
 
 
 function CommentSection(props) {
     const inputRef = useRef(null);
-    const SendComment = () => {
+    const [commentsUpdated, setCommentsUpdated] = useState(true);
+
+    const SendComment = (event) => {
+
+        event.preventDefault();
 
         if (inputRef.current.value != "") {
             let date = new Date().toJSON();
@@ -20,13 +25,21 @@ function CommentSection(props) {
                 })
             })
         }
+        inputRef.current.value = "";
+
+        // trigger a re-render of the AllComments component
+        setCommentsUpdated(false);
+        setTimeout(() => setCommentsUpdated(true), 500);
     }
 
     return (
         <>
             <hr />
-            <AllComments postID={props.postID} />
-            <input ref={inputRef} placeholder="comment..." style={{ flexGrow: "3", border: "0em" }} /> <button onClick={SendComment} style={{ flexGrow: "1", border: "0em" }}>send</button>
+            {commentsUpdated ? <div className="comments-container"> <AllComments postID={props.postID} /> </div> : <p>Loading comments...</p>}
+            <form onSubmit={SendComment} className="comment-form">
+                <input ref={inputRef} placeholder="comment..." className="comment-input" />
+                <button type="submit" className="comment-button">send</button>
+            </form>
         </>
     )
 }
