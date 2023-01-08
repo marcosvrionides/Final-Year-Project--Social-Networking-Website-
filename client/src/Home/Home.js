@@ -26,9 +26,9 @@ function Home() {
         }
     }, []);
 
-    const [toggle_right_sidebar, set_toggle_right_sidebar] = useState(false);
+    const [toggle_left_sidebar, set_toggle_left_sidebar] = useState(false);
     const handleClick = () => {
-        set_toggle_right_sidebar(!toggle_right_sidebar);
+        set_toggle_left_sidebar(!toggle_left_sidebar);
     }
 
     if (authenticated) {
@@ -99,34 +99,42 @@ function Home() {
                         justifyContent: "center"
                     }}>
                         {/*Left sidebar*/}
-                        {toggle_right_sidebar &&
-                            <div className='Left_sidebar'>
-                                <StickyBox offsetTop={80}>
-                                    <div className="toggle_sidebar" onClick={handleClick}>
-                                        <div class="bar1"></div>
-                                        <div class="bar2"></div>
-                                        <div class="bar3"></div>
-                                    </div> <br /> <CommunitiesSideBar /> <br /> <UserList />
-                                </StickyBox>
-                            </div>
-                        }
-                        {!toggle_right_sidebar &&
-                            <div className='Left_sidebar'>
-                                <StickyBox offsetTop={80}>
-                                    <div className="toggle_sidebar" onClick={handleClick}>
-                                        <div class="bar1"></div>
-                                        <div class="bar2"></div>
-                                        <div class="bar3"></div>
+                        {toggle_left_sidebar &&
+                            <>
+                                <div className='Left_sidebar'>
+                                    <StickyBox offsetTop={80}>
+                                        <div className="toggle_sidebar" onClick={handleClick}>
+                                            <div class="bar1"></div>
+                                            <div class="bar2"></div>
+                                            <div class="bar3"></div>
+                                        </div>
+                                    </StickyBox>
+                                </div>
+                                <>
+                                    <div className='Small_Screen_Sidebar'>
+                                        <CommunitiesSideBar />
+                                        <UserList />
                                     </div>
-                                </StickyBox>
-                            </div>
+                                </>
+                            </>
                         }
-                        <div className='Middle_part'>
-                            {/*New post*/}
-                            <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
-                            {/*Feed*/}
-                            <Feed />
-                        </div>
+                        {!toggle_left_sidebar &&
+                            <>
+                                <div className='Left_sidebar'>
+                                    <StickyBox offsetTop={80}>
+                                        <div className="toggle_sidebar" onClick={handleClick}>
+                                            <div class="bar1"></div>
+                                            <div class="bar2"></div>
+                                            <div class="bar3"></div>
+                                        </div>
+                                    </StickyBox>
+                                </div>
+                                <div className='Middle_part'>
+                                    <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br />
+                                    <Feed />
+                                </div>
+                            </>
+                        }
                     </div>
                 </>
             )

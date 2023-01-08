@@ -18,6 +18,12 @@
     width: 25em;
 }
 
+.Small_Screen_Sidebar{
+    width: 100%;
+    position: relative;
+    top: 75px;
+}
+
 .toggle_sidebar {
     margin-inline: 1%;
 }
