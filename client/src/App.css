@@ -1,8 +1,11 @@
 body {
-    background: linear-gradient(-45deg,
-        white 0%,
-        #16263f 100%);
-}
+    background-color: #ffffff; /* white */
+    background-image: linear-gradient(to right, #000000, #ffffff); /* gradient */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+  }
+  
 
 .feed {
     border-radius: 1em;
