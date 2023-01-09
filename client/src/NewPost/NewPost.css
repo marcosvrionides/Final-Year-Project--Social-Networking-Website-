@@ -1,18 +1,23 @@
 .post_container {
     border-radius: 1em;
-    border: 0.2em solid black;
+    border: 0.1em solid #bbbbbb;
     padding: 2%;
-    background-color: #f7f7f7;
+    background-color: #ffffff;
 }
 
 .post_content {
     border-radius: 1em;
     width: 100%;
     margin-bottom: 3%;
-    background-color: #fff;
-    border: 0.1em solid #222;
+    background-color: #ffffff;
+    border: 0.1em solid #bbbbbb;
     padding: 0.5em;
     font-size: 1em;
+    transition: background-color 0.2s;
+}
+
+.post_content:hover {
+    background-color: #ebebeb;
 }
 
 .post_community {
@@ -21,16 +26,23 @@
 
 .community_input {
     border-radius: 1em;
+    border: 0.1em solid #bbbbbb;
+    transition: background-color 0.2s;
+}
+
+.community_input:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
 }
 
 .communities_dropdown {
     margin: 0.5em;
     color: aqua;
     background-color: #193152;
-    border: 0.2em solid black;
+    border: 0.1em solid #bbbbbb;
 }
 
 .post_button {
     border-radius: 1em;
+    border: 0.1em solid #bbbbbb;
     padding-inline: 1em;
 }

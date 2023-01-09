@@ -1,10 +1,11 @@
 .navbar_container {
-    width: 100%;
-    height: 4em;
-    padding-inline: 1%;
-    background-color: #16263f;
-    color: #f0f0f4;
     display: flex;
+    align-items: center;
+    height: 4em;
+    padding: 1%;
+    background-color: #ffffff;
+    border: 0.1em solid #e5e5e2;
+    color: #f0f0f4;
     gap: 10%;
 }
 
@@ -14,12 +15,12 @@
     border-radius: 3em;
     margin: 0.5em;
     position: relative;
-    background-color: #193152;
+    transition: box-shadow 0.2s ease-in-out;
 }
 
 .flex_child:hover {
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  }
+}
 
 .homepage_button, .logout_button, .account {
     margin: 0;
@@ -30,13 +31,14 @@
     -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     font-size: larger;
-    background-color: #193152;
+    background-color: #16263f;
     color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
 }
 
 @media (max-width: 920px) {
     .flex_child:first-of-type {
         display: none;
     }
-  }
-  
+}

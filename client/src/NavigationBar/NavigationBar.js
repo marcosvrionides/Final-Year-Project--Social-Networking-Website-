@@ -8,7 +8,6 @@ const Logout = () => {
 
 function Navigationbar() {
   return (
-    <>
       <div className='navbar_container'>
         <a className='flex_child' href='/home'>
           <button className='homepage_button'>StudentsThoughts.com</button>
@@ -20,7 +19,6 @@ function Navigationbar() {
           <button className='logout_button' onClick={Logout}>Logout</button>
         </a>
       </div>
-    </>
   );
 }
 
