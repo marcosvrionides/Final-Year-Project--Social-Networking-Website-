@@ -6,6 +6,7 @@ import Feed from "../Feed.js"
 import UserList from "../MessagesSidebar/UserList.js"
 import StickyBox from "react-sticky-box"
 import CommunitiesSideBar from "../CommunitiesSidebar/communitiesSideBar.js"
+import Profile from "../Profile/Profile.js"
 import "./Home.css"
 
 function Home() {
@@ -46,7 +47,10 @@ function Home() {
                     }}>
                         {/*Left sidebar*/}
                         <div className='Left_sidebar'>
-                            <StickyBox offsetTop={80}> <CommunitiesSideBar /> </StickyBox>
+                            <StickyBox offsetTop={80}>
+                                <Profile /> <br />
+                                <CommunitiesSideBar />
+                            </StickyBox>
                         </div>
                         <div className='Middle_part'>
                             {/*New post*/}
