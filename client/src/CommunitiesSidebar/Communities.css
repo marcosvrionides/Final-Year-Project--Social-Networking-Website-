@@ -4,6 +4,8 @@
     padding: 2%;
     background-color: #ffffff;
     margin: 2%;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+
 }
 
 .search_bar {

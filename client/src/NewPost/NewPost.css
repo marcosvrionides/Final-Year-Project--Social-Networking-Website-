@@ -3,6 +3,8 @@
     border: 0.1em solid #bbbbbb;
     padding: 2%;
     background-color: #ffffff;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+
 }
 
 .post_content {
