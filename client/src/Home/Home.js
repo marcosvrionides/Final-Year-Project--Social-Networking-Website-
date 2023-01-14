@@ -3,9 +3,9 @@ import { Navigate } from 'react-router-dom'
 import NewPost from "../NewPost/newPost.js"
 import Navigationbar from "../NavigationBar/NavigationBar.js"
 import Feed from "../Feed.js"
-import UserList from "../MessagesSidebar/UserList.js"
+import UserList from "../Messages/UserList.js"
 import StickyBox from "react-sticky-box"
-import CommunitiesSideBar from "../CommunitiesSidebar/communitiesSideBar.js"
+import CommunitiesSideBar from "../Communities/communitiesSideBar.js"
 import Profile from "../Profile/Profile.js"
 import "./Home.css"
 

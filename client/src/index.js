@@ -6,7 +6,7 @@ import App from './App.js';
 import Login from "./LoginScreen/Login.js"
 import Home from "./Home/Home.js"
 import Verification from "./Verification"
-import NewCommunityForm from "./CommunitiesSidebar/NewCommunityForm.js"
+import NewCommunityForm from "./Communities/NewCommunityForm.js"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
