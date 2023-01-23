@@ -16,21 +16,14 @@ function ChatList() {
     })
   }, []);
 
-  var searchedUsers = [];
-  const [cleanedSearchedUsers, setCleanedSearchedUsers] = useState([]);
+  const [searchedUsers, setSearchedUsers] = useState(users);
   const [showMyChats, setShowMyChats] = useState(true);
   const searchUsers = (e) => {
     setShowMyChats(false);
-    searchedUsers = [];
+    setSearchedUsers([]);
     for (let i = 0; i < users.length; i++) {
       if (users[i].toLowerCase().includes((e.target.value).toLowerCase())) {
-        searchedUsers = [...searchedUsers, users[i]]
-      }
-    }
-    setCleanedSearchedUsers([]);
-    for (let i = 0; i < searchedUsers.length; i++) {
-      if (i % 2) {
-        setCleanedSearchedUsers((cleanedSearchedUsers) => [searchedUsers[i], ...cleanedSearchedUsers])
+        setSearchedUsers((searchedUsers) => [...searchedUsers, users[i]])
       }
     }
   }
@@ -50,7 +43,7 @@ function ChatList() {
         <input className="search_bar" placeholder="Search users..." onChange={searchUsers} /><br />
         {showMyChats && <MyChats />}
         {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
-        {cleanedSearchedUsers.map((item, index) => (
+        {searchedUsers.map((item, index) => (
           <>
             {showUsers && <><button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br /></>}
           </>

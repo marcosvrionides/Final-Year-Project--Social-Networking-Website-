@@ -37,7 +37,7 @@ function MyChats() {
 
     return (
         <>
-            Messages with:<br />
+            {showUsers && <>Messages:<br /></>}
             {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
             {cleanedMessages.map((item, index) => (
                 <>
