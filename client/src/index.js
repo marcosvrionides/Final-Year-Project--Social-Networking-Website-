@@ -7,21 +7,24 @@ import Login from "./LoginScreen/Login.js"
 import Home from "./Home/Home.js"
 import Verification from "./Verification"
 import NewCommunityForm from "./Communities/NewCommunityForm.js"
+import { AuthContextProvider } from './Context/AuthContext.js';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <BrowserRouter>
-    <React.StrictMode>
-    <Routes>
-        <Route index element={<App />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/home" element={ <Home />} />
-        <Route path="/home/:community" element={ <Home />} />
-        <Route path="/verify/:email" element={ <Verification />} />
-        <Route path="/new_community" element={ <NewCommunityForm />} />
-      </Routes>
-    </React.StrictMode>
-  </BrowserRouter>
+  <AuthContextProvider>
+    <BrowserRouter>
+      <React.StrictMode>
+        <Routes>
+          <Route index element={<App />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/home/:community" element={<Home />} />
+          <Route path="/verify/:email" element={<Verification />} />
+          <Route path="/new_community" element={<NewCommunityForm />} />
+        </Routes>
+      </React.StrictMode>
+    </BrowserRouter>
+  </AuthContextProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

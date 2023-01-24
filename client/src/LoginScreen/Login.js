@@ -1,6 +1,8 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import {useNavigate} from 'react-router-dom'
 import "./Login.css"
+import { GoogleButton } from 'react-google-button'
+import { UserAuth } from "../Context/AuthContext"
 
 const Login = () => {
   let [authMode, setAuthMode] = useState("signin")
@@ -60,6 +62,24 @@ const Login = () => {
     });
   }
 
+  const { googleSignIn, user } = UserAuth();
+  const handleGoogleSignIn = async () => {
+    try {
+      await googleSignIn();
+    } catch (error) {
+      console.log("error")
+    }
+  }
+
+  useEffect(() => {
+    if(user !== null && Object.keys(user) !== 0) {
+      console.log('user authenticated by google: ', user)
+      navigate('/home')
+    } else {
+      console.log('user not authenticated: ', user)
+    }
+  }, [user])
+
   if (authMode === "signin") {
     return (
       <div className="Auth-form-container">
@@ -97,6 +117,7 @@ const Login = () => {
             </div>
           </div>
         </form>
+        <GoogleButton onClick={handleGoogleSignIn} style={{marginLeft: "50px"}}/>
       </div>
     )
   }
@@ -146,6 +167,7 @@ const Login = () => {
             </div>
           </div>
         </form>
+        <GoogleButton onClick={handleGoogleSignIn} style={{marginLeft: "50px"}}/>
       </div>
     )
   }

@@ -1,12 +1,27 @@
 import './NavigationBar.css';
-
-const Logout = () => {
-  localStorage.removeItem("authenticated");
-  localStorage.removeItem("user");
-  localStorage.removeItem("userID");
-}
+import React, { Component }  from 'react';
+import { UserAuth } from '../Context/AuthContext';
 
 function Navigationbar() {
+
+  const { logOut } = UserAuth();
+
+  const Logout = () => {
+    localStorage.removeItem("authenticated");
+    localStorage.removeItem("user");
+    localStorage.removeItem("userID");
+    console.log('logging out')
+    handleSignOut();
+  }
+  
+  const handleSignOut = async () => {
+    try {
+      await logOut();
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   return (
       <div className='navbar_container'>
         <a className='flex_child' href='/home'>
