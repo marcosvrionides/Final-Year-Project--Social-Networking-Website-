@@ -1,14 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
 import database from '../firebase';
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import { UserAuth } from "../Context/AuthContext";
+
 
 function Messages(props) {
+
+  const { user } = UserAuth();
+
   const db = getDatabase();
   const messagesRef = ref(db, '/messages');
   const [conversation, setConversation] = useState([]);
 
   const getMessages = (to) => {
-    const from = localStorage.getItem('user');
+    const from = user.email;
     const url = "from=" + from + "&to=" + to;
     fetch("/getMessages?" + url)
       .then(Response => Response.json())
@@ -22,7 +27,7 @@ function Messages(props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: localStorage.getItem("user"),
+          from: user.email,
           to: props.email,
           message: inputRef.current.value
         })
@@ -36,7 +41,7 @@ function Messages(props) {
       {props.email}
       <div className="chat_container">
         {conversation.map((AllMessages, index) => {
-          if (AllMessages.from === localStorage.getItem('user')) {
+          if (AllMessages.from === user.email) {
             return (
               <>
                 <div className="sent_message">

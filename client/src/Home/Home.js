@@ -18,10 +18,7 @@ function Home() {
     useEffect(() => {
         console.log(user);
         if (user == null || Object.keys(user) == 0) {
-            console.log('user is null: ', user);
             navigate('/login');
-        } else {
-            console.log('user authenticated by google: ', user);
         }
     }, [user])
 

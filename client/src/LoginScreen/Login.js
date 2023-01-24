@@ -3,6 +3,7 @@ import {useNavigate} from 'react-router-dom'
 import "./Login.css"
 import { GoogleButton } from 'react-google-button'
 import { UserAuth } from "../Context/AuthContext"
+import { signInWithEmailAndPassword } from "firebase/auth"
 
 const Login = () => {
   let [authMode, setAuthMode] = useState("signin")
@@ -14,52 +15,32 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleLogin(e) {
+  const { signIn } = UserAuth();
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    fetch("/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: email,
-        password: password
-      })
-    })
-      .then((response) => response.json())
-      .then((json) => {
-        if (json.login) {
-          localStorage.setItem("authenticated", true);
-          localStorage.setItem("user", email);
-          localStorage.setItem("userID", json.userID);
-          navigate("/home");
-        } else {
-          alert("wrong login details");
-        }
-      });
+    try {
+      await signIn(email, password);
+      navigate('/home');
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const [fullName, setFullName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
-  function handleRegister(e) {
+  const { createUser } = UserAuth();
+
+  const handleRegister = async (e) => {
     e.preventDefault();
-    fetch('/register', {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: newEmail,
-        full_name: fullName,
-        password: newPassword
-      })
-    })
-    .then(Response => Response.json())
-    .then((Response) => {
-      if (Response.already_registered) {
-        alert("Email is already registered. Please login.");
-      } else {
-        alert("Successfuly registered. Please login!");
-      }
-    });
+    try {
+      await createUser(newEmail, newPassword);
+      navigate('/home');
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   const { googleSignIn, user } = UserAuth();
