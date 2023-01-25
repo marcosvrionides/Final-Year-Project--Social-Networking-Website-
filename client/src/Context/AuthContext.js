@@ -2,9 +2,9 @@ import React, { Component, useState, useEffect } from 'react';
 import { useContext, createContext } from "react";
 import {
     getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-    GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged
 } from "firebase/auth";
-import { auth } from "../firebase"
+import { auth } from "../firebase";
 
 const AuthContext = createContext()
 
@@ -13,12 +13,19 @@ export const AuthContextProvider = ({ children }) => {
     const [user, setUser] = useState({});
 
     const createUser = (email, password) => {
+        fetch("/setUser", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: email
+            })
+          })
         return createUserWithEmailAndPassword(auth, email, password)
     }
 
     const googleSignIn = () => {
         const provider = new GoogleAuthProvider();
-        signInWithPopup(auth, provider)
+        signInWithRedirect(auth, provider)
     }
 
     const signIn = (email, password) => {

@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
-import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import AllComments from "./AllComments";
 import "./Comments.css";
-
+import { UserAuth } from "../Context/AuthContext";
 
 function CommentSection(props) {
+    const {user} = UserAuth();
+
     const inputRef = useRef(null);
     const [commentsUpdated, setCommentsUpdated] = useState(true);
 
@@ -18,7 +19,7 @@ function CommentSection(props) {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    userID: localStorage.getItem("userID"),
+                    displayName: user.displayName,
                     postID: props.postID,
                     comment: inputRef.current.value,
                     date: date

@@ -16,7 +16,6 @@ function Home() {
 
     const { user } = UserAuth();
     useEffect(() => {
-        console.log(user);
         if (user == null || Object.keys(user) == 0) {
             navigate('/login');
         }

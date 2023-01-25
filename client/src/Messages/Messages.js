@@ -1,24 +1,24 @@
 import React, { useState, useRef, useEffect } from "react";
-import database from '../firebase';
-import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
 import { UserAuth } from "../Context/AuthContext";
-
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 
 function Messages(props) {
 
   const { user } = UserAuth();
 
+  const [conversation, setConversation] = useState([]);
   const db = getDatabase();
   const messagesRef = ref(db, '/messages');
-  const [conversation, setConversation] = useState([]);
 
-  const getMessages = (to) => {
-    const from = user.email;
-    const url = "from=" + from + "&to=" + to;
-    fetch("/getMessages?" + url)
-      .then(Response => Response.json())
-      .then((Response) => { setConversation(Response) });
-  }
+  useEffect(() => {
+    onChildAdded(messagesRef, (data) => {
+      if (((data.val().from) === user.email) && ((data.val().to) === props.email)) {
+        setConversation((conversation) => [...conversation, data.val()]);
+      } else if (((data.val().to) === user.email) && ((data.val().from) === props.email)) {
+        setConversation((conversation) => [...conversation, data.val()]);
+      }
+    })
+  }, []);
 
   const inputRef = useRef(null);
   const SendMessage = () => {
@@ -37,7 +37,6 @@ function Messages(props) {
 
   return (
     <>
-      {getMessages(props.email)}
       {props.email}
       <div className="chat_container">
         {conversation.map((AllMessages, index) => {

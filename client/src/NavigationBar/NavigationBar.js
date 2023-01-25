@@ -5,14 +5,6 @@ import { UserAuth } from '../Context/AuthContext';
 function Navigationbar() {
 
   const { logOut } = UserAuth();
-
-  const Logout = () => {
-    localStorage.removeItem("authenticated");
-    localStorage.removeItem("user");
-    localStorage.removeItem("userID");
-    console.log('logging out')
-    handleSignOut();
-  }
   
   const handleSignOut = async () => {
     try {
@@ -31,7 +23,7 @@ function Navigationbar() {
           <button className='account'>My account</button>
         </a>
         <a className='flex_child' href="/login">
-          <button className='logout_button' onClick={Logout}>Logout</button>
+          <button className='logout_button' onClick={handleSignOut}>Logout</button>
         </a>
       </div>
   );

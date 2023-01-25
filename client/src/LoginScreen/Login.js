@@ -54,10 +54,7 @@ const Login = () => {
 
   useEffect(() => {
     if(user !== null && Object.keys(user) !== 0) {
-      console.log('user authenticated by google: ', user)
       navigate('/home')
-    } else {
-      console.log('user not authenticated: ', user)
     }
   }, [user])
 

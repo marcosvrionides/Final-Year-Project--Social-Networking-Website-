@@ -1,7 +1,10 @@
 import React, { useRef } from "react";
 import "./Communities.css"
+import { UserAuth } from "../Context/AuthContext";
 
 function NewCommunityForm() {
+    const { user } = UserAuth();
+
     const communityName = useRef(null);
     const communityDescription = useRef(null);
 
@@ -11,11 +14,11 @@ function NewCommunityForm() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              name: communityName.current.value,
-              description: communityDescription.current.value,
-              creator: localStorage.getItem('user')
+                name: communityName.current.value,
+                description: communityDescription.current.value,
+                creator: user.email
             })
-          })
+        })
         e.target.reset();
     }
 
@@ -34,7 +37,7 @@ function NewCommunityForm() {
                     <input ref={communityDescription} id='community_description_input' type={'text'} placeholder='description...'></input>
                 </div>
 
-                <div className='form_element'>Created by: {localStorage.getItem('user')}</div>
+                <div className='form_element'>Created by: {user.email}</div>
 
                 <div className='submit_form_button' align='right'><input type={'submit'} /></div>
             </form>

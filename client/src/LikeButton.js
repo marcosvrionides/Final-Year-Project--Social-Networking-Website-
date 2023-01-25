@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from "react";
 import database from './firebase';
 import { getDatabase, ref, onChildAdded } from "firebase/database";
+import { UserAuth } from "./Context/AuthContext";
 
 const LikeButton = (props) => {
+  const { user } = UserAuth();
+  console.log(user.uid)
+
   const db = getDatabase();
-  const likesRef = ref(db, '/likes/'.concat(props.postID).concat('/').concat(localStorage.getItem("userID")));
+  const likesRef = ref(db, '/likes/'.concat(props.postID).concat('/').concat(user.uid));
   const [likes, setLikes] = useState(props.likes);
   const [isClicked, setIsClicked] = useState(false);
 
@@ -20,7 +24,7 @@ const LikeButton = (props) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userID: localStorage.getItem("userID"),
+          userID: user.uid,
           postID: props.postID,
           like: false
         })
@@ -31,7 +35,7 @@ const LikeButton = (props) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userID: localStorage.getItem("userID"),
+          userID: user.uid,
           postID: props.postID,
           like: true
         })

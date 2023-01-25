@@ -18,57 +18,6 @@ router.get('/', function (req, res, next) {
   res.render('index', { title: 'Express' });
 });
 
-/* Handle login */
-router.post('/login', async function (req, res) {
-  const ref = database.ref('/users');
-  ref.on('value', (snapshot) => {
-    snapshot.forEach(function (childSnapshot) {
-      if (childSnapshot.val().email === req.body.email) {
-        if (childSnapshot.val().password === req.body.password) {
-          res.send({ login: true, userID: childSnapshot.ref.key });
-        } else {
-          res.send({ login: false });
-        }
-      }
-    });
-  });
-});
-
-/* handle register */
-router.post('/register', function (req, res) {
-  let alreadyRegistered;
-  const ref = database.ref('/users');
-  var mailOptions = {
-    from: 'studentsthoughtsver@gmail.com',
-    to: req.body.email,
-    subject: 'Email verification',
-    text: 'Please click the link bellow to verify your email.\n localhost:3000/verify/'.concat(req.body.email)
-  };
-  ref.on('value', (snapshot) => {
-    snapshot.forEach(function (childSnapshot) {
-      if (childSnapshot.val().email === req.body.email) {
-        alreadyRegistered = true
-      }
-    });
-    if (!alreadyRegistered) {
-      alreadyRegistered = false
-      ref.push({
-        email: req.body.email,
-        full_name: req.body.full_name,
-        password: req.body.password,
-        verified: false
-      });
-      transporter.sendMail(mailOptions, function(error, info){
-        if (error) {
-          console.log(error);
-        } else {
-          console.log('Email sent: ' + info.response);
-        }
-      })
-    }
-  });
-  res.send({already_registered: alreadyRegistered});
-});
 
 /* Handle new posts */
 router.post('/newPost', async function (req, res) {
@@ -95,20 +44,6 @@ router.post('/sendMessage', async function (req, res) {
   res.sendStatus(200);
 });
 
-/* Get a chat's messages */
-router.get('/getMessages', (req, res) => {
-  const ref = database.ref('/messages');
-  var messages = [];
-  ref.on('value', (snapshot) => {
-    snapshot.forEach((childSnapshot) => {
-      if (((childSnapshot.val().from === req.query.from) && (childSnapshot.val().to === req.query.to)) || ((childSnapshot.val().from === req.query.to) && (childSnapshot.val().to === req.query.from))) {
-        messages.push(childSnapshot.val());
-      }
-    });
-  });
-  res.send(messages);
-});
-
 /* Set like */
 router.post('/setLike', (req, res) => {
   const likesRef = database.ref('/likes/'.concat(req.body.postID).concat("/").concat(req.body.userID));
@@ -129,10 +64,20 @@ router.post('/setLike', (req, res) => {
 
 /* Set comment */
 router.post('/sendComment', (req, res) => {
-  const commetnsRef = database.ref('/comments/'.concat(req.body.postID).concat("/").concat(req.body.userID));
+  const commetnsRef = database.ref('/comments/'.concat(req.body.postID));
   commetnsRef.push({
+    commenter: req.body.displayName,
     comment: req.body.comment,
     date: req.body.date
+  });
+  res.sendStatus(200);
+})
+
+/* Set new user */
+router.post('/setUser', (req, res) => {
+  const usersRef = database.ref('/users');
+  usersRef.push({
+    email: req.body.email
   });
   res.sendStatus(200);
 })

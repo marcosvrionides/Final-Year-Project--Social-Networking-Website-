@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./NewPost.css"
 import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
-
+import { UserAuth } from "../Context/AuthContext";
 
 function newPost() {
+    const { user } = UserAuth();
+
     const [content, setContent] = useState("");
     const [community, setCommunity] = useState("");
 
@@ -54,7 +56,7 @@ function newPost() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    email: localStorage.getItem("user"),
+                    email: user.email,
                     content: content,
                     community: community
                 })
