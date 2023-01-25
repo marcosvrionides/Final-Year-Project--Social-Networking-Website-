@@ -1,9 +1,11 @@
 import React, { useRef } from "react";
 import "./Communities.css"
 import { UserAuth } from "../Context/AuthContext";
+import { useNavigate } from 'react-router-dom'
 
 function NewCommunityForm() {
     const { user } = UserAuth();
+    const navigate = useNavigate()
 
     const communityName = useRef(null);
     const communityDescription = useRef(null);
@@ -20,6 +22,7 @@ function NewCommunityForm() {
             })
         })
         e.target.reset();
+        navigate('/home');
     }
 
     return (

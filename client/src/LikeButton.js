@@ -5,7 +5,6 @@ import { UserAuth } from "./Context/AuthContext";
 
 const LikeButton = (props) => {
   const { user } = UserAuth();
-  console.log(user.uid)
 
   const db = getDatabase();
   const likesRef = ref(db, '/likes/'.concat(props.postID).concat('/').concat(user.uid));
