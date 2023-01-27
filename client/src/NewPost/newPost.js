@@ -59,7 +59,7 @@ function newPost() {
                 <form onSubmit={handleSubmit}>
                     <input className='post_content' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
                     <div className='post_community'>
-                        Community: <input className='community_input' placeholder="optional..." type="text" onChange={searchCommunities} />
+                        Community: <input className='community_input' placeholder="optional..." type="text" value={community} onChange={searchCommunities} />
                         <input className='post_button' type="submit" value={"Post"} /> <br />
                         {cleanedSearchedCommunities.map((AllCommunities, index) => {
                             return (
