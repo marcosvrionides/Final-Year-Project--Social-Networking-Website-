@@ -13,19 +13,12 @@ export const AuthContextProvider = ({ children }) => {
     const [user, setUser] = useState({});
 
     const createUser = (email, password) => {
-        fetch("/setUser", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: email
-            })
-          })
         return createUserWithEmailAndPassword(auth, email, password)
     }
 
     const googleSignIn = () => {
         const provider = new GoogleAuthProvider();
-        signInWithRedirect(auth, provider)
+        signInWithRedirect(auth, provider);
     }
 
     const signIn = (email, password) => {
@@ -38,7 +31,20 @@ export const AuthContextProvider = ({ children }) => {
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser)
+            setUser(currentUser);
+            try {
+                if (user.email) {
+                    fetch("/setUser", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          email: user.email
+                        })
+                      })
+                }
+            } catch (error) {
+                console.log("logged out")
+            }
         })
         return () => {
             unsubscribe();
