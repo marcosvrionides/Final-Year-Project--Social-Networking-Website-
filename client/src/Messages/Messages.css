@@ -4,7 +4,7 @@
     padding: 2%;
     background-color: #ffffff;
     margin: 2%;
-    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+    box-shadow: 10px 10px 0px rgb(180, 180, 180);
 }
 
 .search_bar {

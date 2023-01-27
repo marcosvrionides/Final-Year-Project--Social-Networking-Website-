@@ -5,8 +5,10 @@
     padding: 1%;
     background-color: #ffffff;
     border: 0.1em solid #e5e5e2;
+    border-radius: 1em;
     color: #f0f0f4;
     gap: 10%;
+    box-shadow: 10px 10px 0px rgb(180, 180, 180);
 }
 
 .flex_child {

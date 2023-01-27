@@ -9,6 +9,7 @@ import CommunitiesSideBar from "../Communities/communitiesSideBar.js"
 import Profile from "../Profile/Profile.js"
 import "./Home.css"
 import { UserAuth } from "../Context/AuthContext"
+import CommunityDescription from "../Communities/Description/Description.js"
 
 function Home() {
 
@@ -55,20 +56,20 @@ function Home() {
                 }}>
                     {/*Left sidebar*/}
                     <div className='Left_sidebar'>
-                        <StickyBox offsetTop={80}>
+                        <StickyBox offsetTop={100}>
                             <Profile /> <br />
                             <CommunitiesSideBar />
                         </StickyBox>
                     </div>
                     <div className='Middle_part'>
                         {/*New post*/}
-                        <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
+                        <> <StickyBox offsetTop={100}> <NewPost /> </StickyBox> <br /><br /><br /> </>
                         {/*Feed*/}
                         <Feed />
                     </div>
                     {/*Right sidebar*/}
                     <div className='Right_sidebar'>
-                        <StickyBox offsetTop={80}> <UserList /> </StickyBox>
+                        <StickyBox offsetTop={100}> <UserList /> <br /> <CommunityDescription /> </StickyBox>
                     </div>
                 </div>
             </>
@@ -87,11 +88,11 @@ function Home() {
                 }}>
                     {/*Left sidebar*/}
                     <div className='Left_sidebar'>
-                        <StickyBox offsetTop={80}> <CommunitiesSideBar /><br /><UserList /> </StickyBox>
+                        <StickyBox offsetTop={100}> <CommunitiesSideBar /><br /><UserList /> </StickyBox>
                     </div>
                     <div className='Middle_part'>
                         {/*New post*/}
-                        <> <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br /> </>
+                        <> <StickyBox offsetTop={100}> <NewPost /> </StickyBox> <br /> </>
                         {/*Feed*/}
                         <Feed />
                     </div>
@@ -133,7 +134,7 @@ function Home() {
                     {!toggle_left_sidebar &&
                         <>
                             <div className='Left_sidebar'>
-                                <StickyBox offsetTop={80}>
+                                <StickyBox offsetTop={100}>
                                     <div className="toggle_sidebar" onClick={handleClick}>
                                         <div class="bar1"></div>
                                         <div class="bar2"></div>
@@ -142,7 +143,7 @@ function Home() {
                                 </StickyBox>
                             </div>
                             <div className='Middle_part'>
-                                <StickyBox offsetTop={80}> <NewPost /> </StickyBox> <br />
+                                <StickyBox offsetTop={100}> <NewPost /> </StickyBox> <br />
                                 <Feed />
                             </div>
                         </>

@@ -60,7 +60,6 @@ function Profile() {
                     {!picture && "+"}
                     {picture && <img src={picture} className='profile_picture' alt='user-img' />}
                 </button><br />
-                {user.email}
                 <hr style={{ width: "80%" }} />
             </div>
         </>
