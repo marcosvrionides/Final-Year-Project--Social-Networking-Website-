@@ -19,22 +19,13 @@ function newPost() {
         })
     }, []);
 
-    var noDuplicatesCommunities = [];
-    var index = 0;
-    for (let i = 0; i < communities.length; i++) {
-        if (!noDuplicatesCommunities.includes(communities[i])) {
-            noDuplicatesCommunities[index] = communities[i]
-            index++;
-        }
-    }
-
     var searchedCommunities = [];
     const [cleanedSearchedCommunities, setCleanedSearchedCommunities] = useState([]);
     const searchCommunities = (e) => {
         searchedCommunities = [];
-        for (let i = 0; i < noDuplicatesCommunities.length; i++) {
-            if (noDuplicatesCommunities[i].toLowerCase().includes((e.target.value).toLowerCase())) {
-                searchedCommunities = [...searchedCommunities, noDuplicatesCommunities[i]]
+        for (let i = 0; i < communities.length; i++) {
+            if (communities[i].toLowerCase().includes((e.target.value).toLowerCase())) {
+                searchedCommunities = [...searchedCommunities, communities[i]]
             }
         }
         setCleanedSearchedCommunities([]);
@@ -47,8 +38,6 @@ function newPost() {
         e.preventDefault();
         if (content === "") {
             alert("Please write something...")
-        } else if (community === "") {
-            alert("Select a community from the drop down or create your own...")
         } else {
             setContent("");
             setCommunity("");
