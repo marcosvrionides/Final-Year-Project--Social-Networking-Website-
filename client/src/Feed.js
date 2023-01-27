@@ -16,7 +16,7 @@ function Feed() {
         onChildAdded(postsRef, (data) => {
             if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
                 var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().likes]
-                setPosts((posts) => [...posts, newChild])
+                setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
             }
         })
