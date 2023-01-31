@@ -4,10 +4,12 @@ var serviceAccount = require("./studentsthoughtsfyp-firebase-adminsdk-iholh-1252
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
-  databaseURL: "https://studentsthoughtsfyp-default-rtdb.europe-west1.firebasedatabase.app"
+  databaseURL: "https://studentsthoughtsfyp-default-rtdb.europe-west1.firebasedatabase.app",
+  storageBucket: "studentsthoughtsfyp.appspot.com"
 });
 
 
 const database = admin.database();
+var bucket = admin.storage().bucket('studentsthoughtsfyp.appspot.com');
 
-module.exports = database;
+module.exports = { database, bucket };

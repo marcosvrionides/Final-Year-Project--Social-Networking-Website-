@@ -1,2 +1,0 @@
-when a user signs up with google their email is not saved in the users table like when a user signs up with email and
-password this makes it so that in messages their name cannot be searched

@@ -1,9 +1,13 @@
 var express = require('express');
-const { ref } = require('../firebase');
-const database = require('../firebase');
-var router = express.Router();
+var firebase = require('../firebase')
 var nodemailer = require('nodemailer');
+const multer = require("multer");
+
+var router = express.Router();
 var app = express();
+var database = firebase.database;
+var bucket = firebase.bucket;
+const upload = multer();
 
 var transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -20,16 +24,42 @@ router.get('/', function (req, res, next) {
 
 
 /* Handle new posts */
-router.post('/newPost', async function (req, res) {
+router.post('/newPost', upload.array("image"), (req, res) => {
+  const image = req.files[0];
+  const data = JSON.parse(req.body.content);
+
   database.ref("/posts").push(
     {
-      content: req.body.content,
+      content: data.content,
       likes: 0,
-      email: req.body.email,
-      community: req.body.community
+      email: data.email,
+      community: data.community
     }
-  );
-  res.sendStatus(200);
+  )
+
+  if (!image) {
+    return res.sendStatus(400);
+  }
+
+  const file = bucket.file(image.originalname)
+  const stream = file.createWriteStream({
+    metadata: {
+      contentType: image.mimetype
+    }
+  });
+  
+  stream.on('error', (err) => {
+    console.error(err);
+    return res.sendStatus(500);
+  });
+
+  stream.on('finish', () => {
+    file.makePublic().then(() => {
+      res.sendStatus(200);
+    });
+  });
+
+  stream.end(image.buffer);
 });
 
 /* Handle new messages */

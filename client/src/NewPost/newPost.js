@@ -34,23 +34,29 @@ function newPost() {
         }
     }
 
+    const formData = new FormData();
+
     const handleSubmit = (e) => {
         e.preventDefault();
         if (content === "") {
             alert("Please write something...")
         } else {
-            setContent("");
-            setCommunity("");
+            formData.append("content", JSON.stringify({
+                email: user.email,
+                content: content,
+                community: community
+            }))
             fetch("/newPost", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    email: user.email,
-                    content: content,
-                    community: community
-                })
+                body: formData
             })
+            setContent("");
+            setCommunity("");
         }
+    }
+
+    const handleFileInput = (e) => {
+        formData.append("image", e.target.files[0]);
     }
 
     return (
@@ -58,6 +64,7 @@ function newPost() {
             <div className='post_container'>
                 <form onSubmit={handleSubmit}>
                     <input className='post_content' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} /> <br />
+                    <input type="file" onChange={handleFileInput} />
                     <div className='post_community'>
                         Community: <input className='community_input' placeholder="optional..." type="text" value={community} onChange={searchCommunities} />
                         <input className='post_button' type="submit" value={"Post"} /> <br />
