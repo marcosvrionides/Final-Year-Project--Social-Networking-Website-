@@ -28,20 +28,23 @@ router.post('/newPost', upload.array("image"), (req, res) => {
   const image = req.files[0];
   const data = JSON.parse(req.body.content);
 
-  database.ref("/posts").push(
+  const newPost = database.ref("/posts").push(
     {
       content: data.content,
       likes: 0,
       email: data.email,
-      community: data.community
+      community: data.community,
+      file: image.originalname
     }
   )
+
+  const postID = newPost.key;
 
   if (!image) {
     return res.sendStatus(400);
   }
 
-  const file = bucket.file(image.originalname)
+  const file = bucket.file(postID)
   const stream = file.createWriteStream({
     metadata: {
       contentType: image.mimetype
