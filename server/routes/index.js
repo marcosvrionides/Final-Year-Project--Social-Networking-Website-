@@ -50,7 +50,7 @@ router.post('/newPost', upload.array("image"), (req, res) => {
       contentType: image.mimetype
     }
   });
-  
+
   stream.on('error', (err) => {
     console.error(err);
     return res.sendStatus(500);
@@ -64,6 +64,15 @@ router.post('/newPost', upload.array("image"), (req, res) => {
 
   stream.end(image.buffer);
 });
+
+/* Get post's file */
+router.post('/getFile', async (req, res) => {
+  file = bucket.file(req.body.key)
+  file.createReadStream().on('error', (err) => {
+    console.error('Error reading file:', err);
+    res.status(500).send({ error: 'Error reading file' });
+  }).pipe(res);
+})
 
 /* Handle new messages */
 router.post('/sendMessage', async function (req, res) {
