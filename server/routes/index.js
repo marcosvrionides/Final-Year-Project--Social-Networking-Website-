@@ -25,55 +25,60 @@ router.get('/', function (req, res, next) {
 
 /* Handle new posts */
 router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
-  const uploadedFile = req.files[0];
-  var fileName = 'no file'
-  if (uploadedFile) {
-    fileName = file.originalname;
-  }
-  const data = JSON.parse(req.body.content);
-
-  const newPost = database.ref("/posts").push(
-    {
-      content: data.content,
-      likes: 0,
-      email: data.email,
-      community: data.community,
-      file: fileName
+  try {
+    const uploadedFile = req.files[0];
+    var fileNameToSave = 'no file'
+    if (uploadedFile) {
+      fileNameToSave = uploadedFile.originalname;
     }
-  )
+    const data = JSON.parse(req.body.content);
 
-  const postID = newPost.key;
+    const newPost = database.ref("/posts").push(
+      {
+        content: data.content,
+        likes: 0,
+        email: data.email,
+        community: data.community,
+        file: fileNameToSave
+      }
+    )
 
-  if (!uploadedFile) {
-    return res.sendStatus(400);
-  }
+    const postID = newPost.key;
 
-  const file = bucket.file(postID)
-  const stream = file.createWriteStream({
-    metadata: {
-      contentType: uploadedFile.mimetype
+    if (!uploadedFile) {
+      return res.sendStatus(400);
     }
-  });
 
-  stream.on('error', (err) => {
-    console.error(err);
-    return res.sendStatus(500);
-  });
-
-  stream.on('finish', () => {
-    file.makePublic().then(() => {
-      res.sendStatus(200);
+    const file = bucket.file(postID)
+    const stream = file.createWriteStream({
+      metadata: {
+        contentType: uploadedFile.mimetype
+      }
     });
-  });
 
-  stream.end(uploadedFile.buffer);
+    stream.on('error', (err) => {
+      console.error(err);
+      return res.sendStatus(500);
+    });
+
+    stream.on('finish', () => {
+      file.makePublic().then(() => {
+        res.sendStatus(200);
+      });
+    });
+
+    stream.end(uploadedFile.buffer);
+
+  } catch (err) {
+    console.log("/newPost: " + err.message)
+  }
 });
 
 /* Get post's file */
 router.post('/getFile', async (req, res) => {
   file = bucket.file(req.body.key)
   file.createReadStream().on('error', (err) => {
-    console.error('Error reading file:', err);
+    console.error('Error reading file:', err.message);
     res.status(500).send({ error: 'Error reading file' });
   }).pipe(res);
 })

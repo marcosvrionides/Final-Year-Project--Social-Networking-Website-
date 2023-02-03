@@ -28,21 +28,21 @@ function Feed() {
                     },
                     body: JSON.stringify({ key: data.key })
                 })
-                .then(response => {
-                    if (response.ok) {
-                        return response.blob();
-                    }
-                    throw new Error("Failed to fetch file");
-                })
-                .then(blob => {
-                    const url = URL.createObjectURL(blob);
-                    setPostImages(prevImages => {
-                        return { ...prevImages, [data.key]: url }
+                    .then(response => {
+                        if (response.ok) {
+                            return response.blob();
+                        }
+                        throw new Error("Failed to fetch file");
                     })
-                })
-                .catch(error => {
-                    console.error("Error fetching file:", error);
-                })
+                    .then(blob => {
+                        const url = URL.createObjectURL(blob);
+                        setPostImages(prevImages => {
+                            return { ...prevImages, [data.key]: url }
+                        })
+                    })
+                    .catch(error => {
+                        console.error("Error fetching file:", error);
+                    })
             }
         })
     }, []);
@@ -65,7 +65,15 @@ function Feed() {
                                 <div key={index}>
                                     <p>{AllPosts[2]} / {AllPosts[1]}</p>
                                     <h2>{AllPosts[0]}</h2>
-                                    {AllPosts[5] && <><img src={postImages[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /><br /></>}
+                                    {
+                                        (
+                                            (AllPosts[5] != 'no file') &&
+                                            <>
+                                                <img src={postImages[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /><br />
+                                            </>
+                                        )
+
+                                    }
                                     <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>comments</button>
                                 </div>
                                 {commentsToggle && index === postIndex && <CommentSection postID={AllPosts[3]} />}
