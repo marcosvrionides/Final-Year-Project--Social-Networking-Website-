@@ -36,10 +36,16 @@ function Messages(props) {
     }
   }
 
+  const messagesContainerRef = useRef(null);
+
+  useEffect(() => {
+    messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+  }, [conversation])
+
   return (
     <>
       {props.email}
-      <div className="chat_container">
+      <div className="chat_container" ref={messagesContainerRef}>
         {conversation.map((AllMessages, index) => {
           if (AllMessages.from === user.email) {
             return (
