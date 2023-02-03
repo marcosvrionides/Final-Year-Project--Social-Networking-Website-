@@ -56,7 +56,7 @@ function newPost() {
     }
 
     const handleFileInput = (e) => {
-        formData.append("image", e.target.files[0]);
+        formData.append("uploadedFile", e.target.files[0]);
     }
 
     return (

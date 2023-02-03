@@ -24,8 +24,12 @@ router.get('/', function (req, res, next) {
 
 
 /* Handle new posts */
-router.post('/newPost', upload.array("image"), (req, res) => {
-  const image = req.files[0];
+router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
+  const uploadedFile = req.files[0];
+  var fileName = 'no file'
+  if (uploadedFile) {
+    fileName = file.originalname;
+  }
   const data = JSON.parse(req.body.content);
 
   const newPost = database.ref("/posts").push(
@@ -34,20 +38,20 @@ router.post('/newPost', upload.array("image"), (req, res) => {
       likes: 0,
       email: data.email,
       community: data.community,
-      file: image.originalname
+      file: fileName
     }
   )
 
   const postID = newPost.key;
 
-  if (!image) {
+  if (!uploadedFile) {
     return res.sendStatus(400);
   }
 
   const file = bucket.file(postID)
   const stream = file.createWriteStream({
     metadata: {
-      contentType: image.mimetype
+      contentType: uploadedFile.mimetype
     }
   });
 
@@ -62,7 +66,7 @@ router.post('/newPost', upload.array("image"), (req, res) => {
     });
   });
 
-  stream.end(image.buffer);
+  stream.end(uploadedFile.buffer);
 });
 
 /* Get post's file */
