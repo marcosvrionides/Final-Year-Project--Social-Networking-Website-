@@ -9,10 +9,9 @@ function Feed() {
     const db = getDatabase();
     const postsRef = ref(db, '/posts');
     const [posts, setPosts] = useState([]);
-    const [postImages, setPostImages] = useState({});
+    const [postFiles, setPostFiles] = useState({});
     const urlparams = useParams();
 
-    let url;
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
             if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
@@ -20,7 +19,7 @@ function Feed() {
                 setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
             }
-            if (data.val().file) {
+            if (data.val().file != 'no file') {
                 fetch("/getFile", {
                     method: "POST",
                     headers: {
@@ -36,8 +35,8 @@ function Feed() {
                     })
                     .then(blob => {
                         const url = URL.createObjectURL(blob);
-                        setPostImages(prevImages => {
-                            return { ...prevImages, [data.key]: url }
+                        setPostFiles(prevFiles => {
+                            return { ...prevFiles, [data.key]: url }
                         })
                     })
                     .catch(error => {
@@ -65,15 +64,16 @@ function Feed() {
                                 <div key={index}>
                                     <p>{AllPosts[2]} / {AllPosts[1]}</p>
                                     <h2>{AllPosts[0]}</h2>
-                                    {
-                                        (
-                                            (AllPosts[5] != 'no file') &&
-                                            <>
-                                                <img src={postImages[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /><br />
-                                            </>
+                                    {(
+                                        (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
+                                            <><img src={postFiles[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                        ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
+                                            <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                        ) : (AllPosts[5] != 'no file') ? (
+                                            <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
+                                        ) : null
                                         )
-
-                                    }
+                                    )}
                                     <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>comments</button>
                                 </div>
                                 {commentsToggle && index === postIndex && <CommentSection postID={AllPosts[3]} />}
