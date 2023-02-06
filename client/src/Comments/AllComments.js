@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getDatabase, ref, onChildAdded, child } from "firebase/database";
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 import "./Comments.css";
 
 function AllComments(props) {

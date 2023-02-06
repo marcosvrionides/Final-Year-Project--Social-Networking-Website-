@@ -19,7 +19,7 @@ function Feed() {
                 setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
             }
-            if (data.val().file != 'no file') {
+            if (data.val().file !== 'no file') {
                 fetch("/getFile", {
                     method: "POST",
                     headers: {
@@ -69,7 +69,7 @@ function Feed() {
                                             <><img src={postFiles[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
                                         ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
                                             <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
-                                        ) : (AllPosts[5] != 'no file') ? (
+                                        ) : (AllPosts[5] !== 'no file') ? (
                                             <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
                                         ) : null
                                         )

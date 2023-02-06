@@ -3,7 +3,6 @@ import {useNavigate} from 'react-router-dom'
 import "./Login.css"
 import { GoogleButton } from 'react-google-button'
 import { UserAuth } from "../Context/AuthContext"
-import { signInWithEmailAndPassword } from "firebase/auth"
 
 const Login = () => {
   let [authMode, setAuthMode] = useState("signin")

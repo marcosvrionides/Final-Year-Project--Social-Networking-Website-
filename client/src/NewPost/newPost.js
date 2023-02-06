@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./NewPost.css"
-import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { UserAuth } from "../Context/AuthContext";
 
 function newPost() {

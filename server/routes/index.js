@@ -46,7 +46,7 @@ router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
     const postID = newPost.key;
 
     if (!uploadedFile) {
-      return res.sendStatus(400);
+      return res.sendStatus(200);
     }
 
     const file = bucket.file(postID)
@@ -131,7 +131,7 @@ router.post('/setUser', (req, res) => {
   usersRef.once('value', snapshot => {
     const users = snapshot.val();
     if (users && Object.values(users).some(user => user.email === email)) {
-      return res.status(400).send({ error: 'Email already exists' });
+      return res.status(200).send({ error: 'Email already exists' });
     }
     usersRef.push({ email });
     res.sendStatus(200);

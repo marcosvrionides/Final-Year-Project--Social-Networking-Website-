@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 import Messages from "./Messages.js";
 import MyChats from "./MyChats";
 import "./Messages.css";

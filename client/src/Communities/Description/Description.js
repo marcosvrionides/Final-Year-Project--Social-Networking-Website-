@@ -2,7 +2,7 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import "./Description.css";
 import { useParams } from 'react-router-dom';
-import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 
 function Description() {
 

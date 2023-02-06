@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState } from 'react'
 import './Profile.css'
 import { UserAuth } from '../Context/AuthContext'
 
@@ -61,6 +61,7 @@ function Profile() {
                     {picture && <img src={picture} className='profile_picture' alt='user-img' />}
                 </button><br />
                 <hr style={{ width: "80%" }} />
+                {user && <p>{user.email}</p>}
             </div>
         </>
     )

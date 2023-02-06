@@ -22,7 +22,7 @@ function Messages(props) {
 
   const inputRef = useRef(null);
   const SendMessage = () => {
-    if (inputRef.current.value != "") {
+    if (inputRef.current.value !== "") {
       fetch("/sendMessage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

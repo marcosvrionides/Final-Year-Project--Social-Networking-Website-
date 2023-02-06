@@ -22,12 +22,9 @@ function Home() {
         }
     }, [user])
 
-    let width = window.innerWidth;
     const [windowWidth, setWindowWidth] = useState(window.innerWidth)
-    const [windowHeight, setWindowHeight] = useState(window.innerHeight)
     const setWindowDimensions = () => {
         setWindowWidth(window.innerWidth)
-        setWindowHeight(window.innerHeight)
     }
 
     useEffect(() => {
@@ -42,7 +39,7 @@ function Home() {
         set_toggle_left_sidebar(!toggle_left_sidebar);
     }
 
-    if (width > 1000) {
+    if (windowWidth > 1000) {
         return (
             <>
                 {/*Header*/}
@@ -74,7 +71,7 @@ function Home() {
                 </div>
             </>
         );
-    } else if (width > 600) {
+    } else if (windowWidth > 600) {
         return (
             <>
                 {/*Header*/}

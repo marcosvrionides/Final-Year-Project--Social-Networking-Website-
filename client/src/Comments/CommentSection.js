@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import AllComments from "./AllComments";
 import "./Comments.css";
 import { UserAuth } from "../Context/AuthContext";
@@ -13,7 +13,7 @@ function CommentSection(props) {
 
         event.preventDefault();
 
-        if (inputRef.current.value != "") {
+        if (inputRef.current.value !== "") {
             let date = new Date().toJSON();
             fetch("/sendComment", {
                 method: "POST",

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-import database from '../firebase';
-import { getDatabase, ref, onChildAdded, onChildChanged, onChildRemoved } from "firebase/database";
+import { getDatabase, ref, onChildAdded } from "firebase/database";
 import CommunitiesList from "./CommunitiesList";
 import "./Communities.css"
 

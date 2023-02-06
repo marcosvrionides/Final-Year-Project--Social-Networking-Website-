@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getDatabase } from "firebase/database";
 import { getAuth } from "firebase/auth";
 
 // TODO: Replace the following with your app's Firebase project configuration
@@ -14,15 +13,11 @@ const firebaseConfig = {
     storageBucket: "studentsthoughtsfyp.appspot.com",
     messagingSenderId: "880511116664",
     appId: "1:880511116664:web:eaa70ee14873c6995e548d",
-    measurementId: "G-FS889K07GR",
-    databaseURL: "https://studentsthoughtsfyp-default-rtdb.europe-west1.firebasedatabase.app/",
+    measurementId: "G-FS889K07GR"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-
-// Initialize Realtime Database and get a reference to the service
-const database = getDatabase(app);
 
 // Initialize Firebase Authentication and get a reference to the service
 export const auth = getAuth(app);
