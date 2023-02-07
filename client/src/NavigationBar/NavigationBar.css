@@ -25,7 +25,7 @@
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
 }
 
-.homepage_button, .logout_button, .account {
+.homepage_button, .logout_button, .menu_button {
     margin: 0;
     border: 0px;
     position: absolute;
@@ -42,6 +42,12 @@
 
 @media (max-width: 920px) {
     .flex_child:first-of-type {
+        display: none;
+    }
+}
+
+@media (min-width: 600px) {
+    .flex_child:last-of-type {
         display: none;
     }
 }

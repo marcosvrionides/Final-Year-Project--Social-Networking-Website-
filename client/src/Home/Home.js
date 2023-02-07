@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import {useNavigate} from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import NewPost from "../NewPost/newPost.js"
 import Navigationbar from "../NavigationBar/NavigationBar.js"
 import Feed from "../Feed.js"
@@ -101,7 +101,7 @@ function Home() {
             <>
                 {/*Header*/}
                 <div className='NavigationBar'>
-                    <Navigationbar />
+                    <Navigationbar onChange={handleClick} />
                 </div>
                 {/*Home page*/}
                 <div style={{
@@ -111,34 +111,14 @@ function Home() {
                     {/*Left sidebar*/}
                     {toggle_left_sidebar &&
                         <>
-                            <div className='Left_sidebar'>
-                                <StickyBox offsetTop={80}>
-                                    <div className="toggle_sidebar" onClick={handleClick}>
-                                        <div class="bar1"></div>
-                                        <div class="bar2"></div>
-                                        <div class="bar3"></div>
-                                    </div>
-                                </StickyBox>
+                            <div className='Small_Screen_Sidebar'>
+                                <CommunitiesSideBar />
+                                <UserList />
                             </div>
-                            <>
-                                <div className='Small_Screen_Sidebar'>
-                                    <CommunitiesSideBar />
-                                    <UserList />
-                                </div>
-                            </>
                         </>
                     }
                     {!toggle_left_sidebar &&
                         <>
-                            <div className='Left_sidebar'>
-                                <StickyBox offsetTop={100}>
-                                    <div className="toggle_sidebar" onClick={handleClick}>
-                                        <div class="bar1"></div>
-                                        <div class="bar2"></div>
-                                        <div class="bar3"></div>
-                                    </div>
-                                </StickyBox>
-                            </div>
                             <div className='Middle_part'>
                                 <StickyBox offsetTop={100}> <NewPost /> </StickyBox> <br />
                                 <Feed />
