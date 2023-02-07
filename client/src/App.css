@@ -3,6 +3,7 @@ body {
 }
 
 .feed {
+    margin: 3%;
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     padding: 2%;

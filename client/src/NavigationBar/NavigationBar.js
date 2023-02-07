@@ -22,7 +22,6 @@ function Navigationbar(props) {
 
   return (
     <div className='navbar_container'>
-      
       <a className='flex_child' href='/home'>
         <button className='homepage_button'>StudentsThoughts.com</button>
       </a>

@@ -3,28 +3,28 @@
     width: 100%;
 }
 
-.Left_sidebar {
+.leftSidebar {
     margin-inline: 1%;
     width: 25em;
 }
 
-.Middle_part {
+.middlePart {
     margin-inline: 1%;
     width: 50em;
 }
 
-.Right_sidebar {
+.rightSidebar {
     margin-inline: 1%;
     width: 25em;
 }
 
-.Small_Screen_Sidebar{
+.smallScreenSidebar {
     width: 100%;
     position: relative;
     top: 75px;
 }
 
-.toggle_sidebar {
+.toggleSidebar {
     margin-inline: 1%;
 }
 
@@ -35,10 +35,4 @@
     height: 5px;
     background-color: white;
     margin: 6px 0;
-}
-
-@media (max-width: 600px) {
-    .Left_sidebar {
-        width: fit-content;
-    }
 }

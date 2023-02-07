@@ -56,33 +56,30 @@ function Feed() {
 
     return (
         <>
-            <div style={{ marginTop: "50px" }}>
-                {posts.map((AllPosts, index) => {
-                    return (
-                        <>
-                            <div className='feed'>
-                                <div key={index}>
-                                    <p>{AllPosts[2]} / {AllPosts[1]}</p>
-                                    <h2>{AllPosts[0]}</h2>
-                                    {(
-                                        (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
-                                            <><img src={postFiles[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
-                                        ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
-                                            <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
-                                        ) : (AllPosts[5] !== 'no file') ? (
-                                            <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
-                                        ) : null
-                                        )
-                                    )}
-                                    <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>comments</button>
-                                </div>
-                                {commentsToggle && index === postIndex && <CommentSection postID={AllPosts[3]} />}
+            {posts.map((AllPosts, index) => {
+                return (
+                    <>
+                        <div className='feed'>
+                            <div key={index}>
+                                <p>{AllPosts[2]} / {AllPosts[1]}</p>
+                                <h2>{AllPosts[0]}</h2>
+                                {(
+                                    (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
+                                        <><img src={postFiles[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                    ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
+                                        <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                    ) : (AllPosts[5] !== 'no file') ? (
+                                        <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
+                                    ) : null
+                                    )
+                                )}
+                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>comments</button>
                             </div>
-                            <br></br>
-                        </>
-                    )
-                })}
-            </div>
+                            {commentsToggle && index === postIndex && <CommentSection postID={AllPosts[3]} />}
+                        </div>
+                    </>
+                )
+            })}
         </>
     );
 }

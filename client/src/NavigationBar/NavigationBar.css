@@ -40,7 +40,7 @@
     font-weight: 700;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 600px) {
     .flex_child:first-of-type {
         display: none;
     }
