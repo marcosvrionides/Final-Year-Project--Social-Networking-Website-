@@ -65,7 +65,7 @@ function Feed() {
                                 <h2>{AllPosts[0]}</h2>
                                 {(
                                     (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
-                                        <><img src={postFiles[AllPosts[3]]} alt="unsupported file type" style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                        <><img src={postFiles[AllPosts[3]]} alt="loading..." style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
                                     ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
                                         <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
                                     ) : (AllPosts[5] !== 'no file') ? (
