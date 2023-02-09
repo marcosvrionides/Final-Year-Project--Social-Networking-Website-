@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useCallback } from "react"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import Messages from "./Messages";
 import { UserAuth } from "../Context/AuthContext";
 
 function MyChats() {
 
-    const {user} = UserAuth();
+    const { user } = UserAuth();
     const db = getDatabase();
     const messagesRef = ref(db, '/messages');
     const [messages, setMessages] = useState([]);
@@ -18,14 +18,16 @@ function MyChats() {
                 setMessages((messages) => [...messages, data.val().from]);
             }
         })
-    }, []);
+    }, [user.email]);
 
-    var cleanedMessages = []
-    for (let i = 0; i < messages.length; i++) {
-        if (!cleanedMessages.includes(messages[i])) {
-            cleanedMessages = [messages[i], ...cleanedMessages]
+    const [cleanedMessages, setCleanedMessages] = useState([]);
+    useEffect(() => {
+        let i = 0;
+        if (!cleanedMessages.includes(messages[i]) && messages.length > 0) {
+            setCleanedMessages((cleanedMessages) => [messages[i], ...cleanedMessages]);
         }
-    }
+        i++;
+    }, [messages])
 
     const [email, setEmail] = useState();
     const [showChat, setShowChat] = useState(false);
@@ -38,11 +40,10 @@ function MyChats() {
 
     return (
         <>
-            {showUsers && <>Messages:<br /></>}
             {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
-            {cleanedMessages.map((item, index) => (
+            {showUsers && cleanedMessages.map((item, index) => (
                 <>
-                    {showUsers && <><button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br /></>}
+                    <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
                 </>
             ))}
             {showChat && <Messages email={email} />}

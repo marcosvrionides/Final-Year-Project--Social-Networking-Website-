@@ -39,18 +39,6 @@ function Home() {
         set_toggle_left_sidebar(!toggle_left_sidebar);
     }
 
-    const [scrollPosition, setScrollPosition] = useState(0);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrollPosition(window.pageYOffset);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
     return (
         <>
             {/*Header*/}
