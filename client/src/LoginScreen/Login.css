@@ -39,6 +39,6 @@ label {
 
 @media only screen and (max-width: 768px) {
   .Auth-form {
-    width: 380px;
+    width: 350px;
   }
 }
