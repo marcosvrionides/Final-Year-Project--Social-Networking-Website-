@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import {useNavigate} from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import "./Login.css"
 import { GoogleButton } from 'react-google-button'
 import { UserAuth } from "../Context/AuthContext"
@@ -52,7 +52,7 @@ const Login = () => {
   }
 
   useEffect(() => {
-    if(user !== null && Object.keys(user) !== 0) {
+    if (user !== null && Object.keys(user) !== 0) {
       navigate('/home')
     }
   }, [user])
@@ -94,7 +94,9 @@ const Login = () => {
             </div>
           </div>
         </form>
-        <GoogleButton onClick={handleGoogleSignIn} style={{marginLeft: "50px"}}/>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em"}}>
+          <GoogleButton onClick={handleGoogleSignIn} />
+        </div>
       </div>
     )
   }
@@ -144,7 +146,9 @@ const Login = () => {
             </div>
           </div>
         </form>
-        <GoogleButton onClick={handleGoogleSignIn} style={{marginLeft: "50px"}}/>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em"}}>
+          <GoogleButton onClick={handleGoogleSignIn} />
+        </div>
       </div>
     )
   }

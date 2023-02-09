@@ -11,14 +11,17 @@ function MyChats() {
     const [messages, setMessages] = useState([]);
 
     useEffect(() => {
-        onChildAdded(messagesRef, (data) => {
-            if ((data.val().from) === user.email) {
-                setMessages((messages) => [...messages, data.val().to]);
-            } else if ((data.val().to) === user.email) {
-                setMessages((messages) => [...messages, data.val().from]);
-            }
-        })
-    }, [user.email]);
+        if (user != null) {
+            onChildAdded(messagesRef, (data) => {
+                if ((data.val().from) === user.email) {
+                    setMessages((messages) => [...messages, data.val().to]);
+                } else if ((data.val().to) === user.email) {
+                    setMessages((messages) => [...messages, data.val().from]);
+                }
+            })
+        }
+
+    }, [user]);
 
     const [cleanedMessages, setCleanedMessages] = useState([]);
     useEffect(() => {
