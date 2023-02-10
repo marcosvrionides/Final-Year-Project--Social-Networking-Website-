@@ -30,12 +30,12 @@ const Login = () => {
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
-  const { createUser } = UserAuth();
+  const { signUp } = UserAuth();
 
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      await createUser(newEmail, newPassword);
+      await signUp(newEmail, newPassword, fullName)
       navigate('/home');
     } catch (error) {
       console.log(error);
@@ -94,7 +94,7 @@ const Login = () => {
             </div>
           </div>
         </form>
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em"}}>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
           <GoogleButton onClick={handleGoogleSignIn} />
         </div>
       </div>
@@ -146,7 +146,7 @@ const Login = () => {
             </div>
           </div>
         </form>
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em"}}>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
           <GoogleButton onClick={handleGoogleSignIn} />
         </div>
       </div>

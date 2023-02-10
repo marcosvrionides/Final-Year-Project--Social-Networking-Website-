@@ -1,7 +1,7 @@
 import React, { Component, useState, useEffect } from 'react';
 import { useContext, createContext } from "react";
 import {
-    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    getAuth, createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword,
     GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged
 } from "firebase/auth";
 import { auth } from "../firebase";
@@ -14,6 +14,15 @@ export const AuthContextProvider = ({ children }) => {
 
     const createUser = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password)
+    }
+
+    const signUp = (email, password, fullName) => {
+        console.log(email + password + fullName)
+        createUser(email, password).then(
+            (userCred) => {
+                updateProfile(userCred.user, { displayName: fullName });
+            }
+        );
     }
 
     const googleSignIn = () => {
@@ -38,9 +47,9 @@ export const AuthContextProvider = ({ children }) => {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                          email: user.email
+                            email: user.email
                         })
-                      })
+                    })
                 }
             } catch (error) {
                 console.log("logged out")
@@ -53,7 +62,7 @@ export const AuthContextProvider = ({ children }) => {
 
     return (
 
-        <AuthContext.Provider value={{ createUser, signIn, googleSignIn, logOut, user }}>
+        <AuthContext.Provider value={{ signUp, signIn, googleSignIn, logOut, user }}>
             {children}
         </AuthContext.Provider>
     )

@@ -56,12 +56,12 @@ function Profile() {
     return (
         <>
             <div className='profile_container'>
-                <button className='profile_picture' onClick={handleSelectPicture}>
+                <button className='profile_picture' /*onClick={handleSelectPicture}*/>
                     {!picture && "+"}
                     {picture && <img src={picture} className='profile_picture' alt='user-img' />}
                 </button><br />
                 <hr style={{ width: "80%" }} />
-                {user && <p>{user.email}</p>}
+                {user && <p>{user.displayName}</p>}
             </div>
         </>
     )
