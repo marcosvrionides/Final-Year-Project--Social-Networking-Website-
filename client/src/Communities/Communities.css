@@ -65,3 +65,10 @@
 .submit_form_button {
     margin-right: 5%;
 }
+
+.show_all {
+    width: 100%;
+    border: 0.1em solid #bbbbbb;
+    margin-bottom: 1%;
+    background-color: #bbbbbb;
+}

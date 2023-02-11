@@ -9,6 +9,8 @@ function MyChats() {
     const db = getDatabase();
     const messagesRef = ref(db, '/messages');
     const [messages, setMessages] = useState([]);
+    const [cleanedMessages, setCleanedMessages] = useState([]);
+    const [showAll, setShowAll] = useState(false);
 
     useEffect(() => {
         if (user != null) {
@@ -20,16 +22,16 @@ function MyChats() {
                 }
             })
         }
-
     }, [user]);
 
-    const [cleanedMessages, setCleanedMessages] = useState([]);
     useEffect(() => {
-        let i = 0;
-        if (!cleanedMessages.includes(messages[i]) && messages.length > 0) {
-            setCleanedMessages((cleanedMessages) => [messages[i], ...cleanedMessages]);
+        let cleanedMessages = [];
+        for (let i = 0; i < messages.length; i++) {
+            if (!cleanedMessages.includes(messages[i])) {
+                cleanedMessages = [messages[i], ...cleanedMessages];
+            }
         }
-        i++;
+        setCleanedMessages(cleanedMessages);
     }, [messages])
 
     const [email, setEmail] = useState();
@@ -44,11 +46,16 @@ function MyChats() {
     return (
         <>
             {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
-            {showUsers && cleanedMessages.map((item, index) => (
+            {showUsers &&
                 <>
-                    <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+                    {cleanedMessages.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
+                        <>
+                            <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
+                        </>
+                    ))}
+                    {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
                 </>
-            ))}
+            }
             {showChat && <Messages email={email} />}
         </>
     )

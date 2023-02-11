@@ -52,6 +52,8 @@ function newPost() {
             })
             setContent("");
             setCommunity("");
+            formData.delete("content");
+            formData.delete("uploadedFile");
         }
     }
 
