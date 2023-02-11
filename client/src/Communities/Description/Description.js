@@ -25,10 +25,10 @@ function Description() {
 
   if (urlparams.community != null) {
     return (
-      <div className='container'>
-        {urlparams.community} <br />
-        {creator && ("made by: " + creator)} <br />
-        {description && ("description: " + description)}
+      <div className='description_container'>
+        <b id='description_name'>{urlparams.community}</b><br />
+        <p id='description_content'>{description && ("Description: " + description)}</p><br />
+        <small id='description_creator'>{creator && ("Community Made By: " + creator)}</small>
       </div>
     )
   } else {
