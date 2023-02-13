@@ -149,6 +149,7 @@ const Login = () => {
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
           <GoogleButton onClick={handleGoogleSignIn} />
         </div>
+        <a style={{ display: "flex", justifyContent: "center", marginTop: "1em" }} href="/terms_and_conditions">Terms and Conditions</a>
       </div>
     )
   }
