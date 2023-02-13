@@ -67,7 +67,7 @@ function Messages(props) {
         })}
       </div><br />
       <div className="send_message_input">
-        <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => {if (e.key === 'Enter') {SendMessage()}}} /> <button onClick={SendMessage} >send</button >
+        <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => {if (e.key === 'Enter') {SendMessage()}}} /> <button className="send_button" onClick={SendMessage} >send</button >
       </div>
     </>
   )

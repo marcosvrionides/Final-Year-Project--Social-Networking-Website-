@@ -45,7 +45,7 @@ function MyChats() {
 
     return (
         <>
-            {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
+            {!showUsers && <button className="back_button" onClick={() => handleClick({})}>Back</button>}
             {showUsers &&
                 <>
                     {cleanedMessages.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
