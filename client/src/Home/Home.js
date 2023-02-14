@@ -60,9 +60,13 @@ function Home() {
                         {/*Middle part*/}
                         <div className="middlePart">
                             {/*New post*/}
-                            <StickyBox offsetTop={100}>
-                                <NewPost />
-                            </StickyBox>
+                            {user.emailVerified &&
+                                <>
+                                    <StickyBox offsetTop={100}>
+                                        <NewPost />
+                                    </StickyBox>
+                                </>
+                            }
                             {/*Feed*/}
                             <div style={{ marginTop: "100px" }}>
                                 <Feed />
@@ -72,7 +76,7 @@ function Home() {
                         {/*Right sidebar*/}
                         <div className="rightSidebar">
                             <StickyBox offsetTop={100}>
-                                <UserList />
+                                {user.emailVerified && <UserList />}
                                 <CommunityDescription />
                             </StickyBox>
                         </div>
@@ -86,8 +90,7 @@ function Home() {
                             <StickyBox offsetTop={90}>
                                 <Profile />
                                 <br />
-                                <UserList />
-                                <br />
+                                {user.emailVerified && <><UserList /><br /></>}
                                 <CommunitiesSideBar />
                             </StickyBox>
                         </div>
@@ -95,9 +98,13 @@ function Home() {
                         {/*Middle part*/}
                         <div className="middlePart">
                             {/*New post*/}
-                            <StickyBox offsetTop={90}>
-                                <NewPost />
-                            </StickyBox>
+                            {user.emailVerified &&
+                                <>
+                                    <StickyBox offsetTop={90}>
+                                        <NewPost />
+                                    </StickyBox>
+                                </>
+                            }
                             {/*Feed*/}
                             <div style={{ marginTop: "90px" }}>
                                 <Feed />
@@ -111,14 +118,18 @@ function Home() {
                         {/*Left sidebar*/}
                         {toggle_left_sidebar ? (
                             <div className="smallScreenSidebar">
-                                <UserList />
+                                {user.emailVerified && <UserList />}
                                 <CommunitiesSideBar />
                             </div>
                         ) : (
                             <div className="middlePart">
-                                <StickyBox offsetTop={80}>
-                                    <NewPost />
-                                </StickyBox>
+                                {user.emailVerified &&
+                                <>
+                                    <StickyBox offsetTop={80}>
+                                        <NewPost />
+                                    </StickyBox>
+                                </>
+                            }
                                 <div style={{ marginTop: "80px" }}>
                                     <Feed />
                                 </div>

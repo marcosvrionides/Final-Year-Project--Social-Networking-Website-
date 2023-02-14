@@ -2,7 +2,7 @@ import React, { Component, useState, useEffect } from 'react';
 import { useContext, createContext } from "react";
 import {
     getAuth, createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword,
-    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged
+    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged, sendEmailVerification
 } from "firebase/auth";
 import { auth } from "../firebase";
 
@@ -17,10 +17,10 @@ export const AuthContextProvider = ({ children }) => {
     }
 
     const signUp = (email, password, fullName) => {
-        console.log(email + password + fullName)
         createUser(email, password).then(
             (userCred) => {
                 updateProfile(userCred.user, { displayName: fullName });
+                sendEmailVerification(userCred.user);
             }
         );
     }
@@ -42,7 +42,8 @@ export const AuthContextProvider = ({ children }) => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
             try {
-                if (user.email) {
+                if (user.emailVerified) {
+                    console.log(user)
                     fetch("/setUser", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },

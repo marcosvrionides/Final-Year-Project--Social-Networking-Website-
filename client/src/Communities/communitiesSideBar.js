@@ -2,13 +2,15 @@ import React, { useState, useEffect } from "react";
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import CommunitiesList from "./CommunitiesList";
 import "./Communities.css"
-
+import { UserAuth } from "../Context/AuthContext.js";
 
 const communitiesSideBar = () => {
     const db = getDatabase();
     const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);
 
+    const { user } = UserAuth();
+    
     useEffect(() => {
         onChildAdded(communitiesRef, (data) => {
             setCommunities((communities) => [...communities, data.val().name])
@@ -45,7 +47,7 @@ const communitiesSideBar = () => {
         <>
             <div className="communities_container">
                 <input className="search_bar" type="text" placeholder="search communities..." onChange={searchCommunities}></input><br />
-                <a href="/new_community"><button className="new_community_button">+ Create new</button></a> <br />
+                {user.emailVerified && <><a href="/new_community"><button className="new_community_button">+ Create new</button></a> <br /></>}
                 {showAllCommunities && <CommunitiesList />}
                 {cleanedSearchedCommunities.map((AllCommunities, index) => {
                     const url = "/home/".concat(AllCommunities);
