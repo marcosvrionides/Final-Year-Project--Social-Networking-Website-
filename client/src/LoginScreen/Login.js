@@ -113,15 +113,6 @@ const Login = () => {
               </span>
             </div>
             <div className="form-group mt-3">
-              <label>Full Name</label>
-              <input
-                type="name"
-                className="form-control mt-1"
-                placeholder="e.g Jane Doe"
-                onChange={(e) => setFullName(e.target.value)}
-              />
-            </div>
-            <div className="form-group mt-3">
               <label>Email address</label>
               <input
                 type="email"
@@ -137,6 +128,15 @@ const Login = () => {
                 className="form-control mt-1"
                 placeholder="Password"
                 onChange={(e) => setNewPassword(e.target.value)}
+              />
+            </div>
+            <div className="form-group mt-3">
+              <label>Full Name</label>
+              <input
+                type="text"
+                className="form-control mt-1"
+                placeholder="e.g Jane Doe"
+                onChange={(e) => setFullName(e.target.value)}
               />
             </div>
             <div className="d-grid gap-2 mt-3">

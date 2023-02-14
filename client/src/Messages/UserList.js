@@ -41,7 +41,7 @@ function ChatList() {
       <div className="messages_container">
         <input className="search_bar" placeholder="Messages" onChange={searchUsers} /><br />
         {showMyChats && <MyChats />}
-        {!showUsers && <><button classNaame="back_button" onClick={() => handleClick({})}>back</button><br /></>}
+        {!showUsers && <button className="back_button" onClick={() => handleClick({})}>back</button>}
         {searchedUsers.map((item, index) => (
           <>
             {showUsers && <><button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br /></>}
