@@ -39,107 +39,109 @@ function Home() {
         set_toggle_left_sidebar(!toggle_left_sidebar);
     }
 
-    return (
-        <>
-            {/*Header*/}
-            <div className="NavigationBar">
-                <Navigationbar onChange={handleClick} />
-            </div>
-            {/*Home page*/}
-            <div style={{ display: "flex", justifyContent: "center" }}>
-                {windowWidth > 1000 && (
-                    <>
-                        {/*Left sidebar*/}
-                        <div className="leftSidebar">
-                            <StickyBox offsetTop={100}>
-                                <Profile />
-                                <CommunitiesSideBar />
-                            </StickyBox>
-                        </div>
-
-                        {/*Middle part*/}
-                        <div className="middlePart">
-                            {/*New post*/}
-                            {user.emailVerified &&
-                                <>
-                                    <StickyBox offsetTop={100}>
-                                        <NewPost />
-                                    </StickyBox>
-                                </>
-                            }
-                            {/*Feed*/}
-                            <div style={{ marginTop: "100px" }}>
-                                <Feed />
+    if (user) {
+        return (
+            <>
+                {/*Header*/}
+                <div className="NavigationBar">
+                    <Navigationbar onChange={handleClick} />
+                </div>
+                {/*Home page*/}
+                <div style={{ display: "flex", justifyContent: "center" }}>
+                    {windowWidth > 1000 && (
+                        <>
+                            {/*Left sidebar*/}
+                            <div className="leftSidebar">
+                                <StickyBox offsetTop={100}>
+                                    <Profile />
+                                    <CommunitiesSideBar />
+                                </StickyBox>
                             </div>
-                        </div>
 
-                        {/*Right sidebar*/}
-                        <div className="rightSidebar">
-                            <StickyBox offsetTop={100}>
-                                {user.emailVerified && <UserList />}
-                                <CommunityDescription />
-                            </StickyBox>
-                        </div>
-                    </>
-                )}
-
-                {windowWidth <= 1000 && windowWidth > 600 && (
-                    <>
-                        {/*Left sidebar*/}
-                        <div className="leftSidebar">
-                            <StickyBox offsetTop={90}>
-                                <Profile />
-                                <br />
-                                {user.emailVerified && <><UserList /><br /></>}
-                                <CommunitiesSideBar />
-                            </StickyBox>
-                        </div>
-
-                        {/*Middle part*/}
-                        <div className="middlePart">
-                            {/*New post*/}
-                            {user.emailVerified &&
-                                <>
-                                    <StickyBox offsetTop={90}>
-                                        <NewPost />
-                                    </StickyBox>
-                                </>
-                            }
-                            {/*Feed*/}
-                            <div style={{ marginTop: "90px" }}>
-                                <Feed />
-                            </div>
-                        </div>
-                    </>
-                )}
-
-                {windowWidth <= 600 && (
-                    <>
-                        {/*Left sidebar*/}
-                        {toggle_left_sidebar ? (
-                            <div className="smallScreenSidebar">
-                                {user.emailVerified && <UserList />}
-                                <CommunitiesSideBar />
-                            </div>
-                        ) : (
+                            {/*Middle part*/}
                             <div className="middlePart">
+                                {/*New post*/}
                                 {user.emailVerified &&
-                                <>
-                                    <StickyBox offsetTop={80}>
-                                        <NewPost />
-                                    </StickyBox>
-                                </>
-                            }
-                                <div style={{ marginTop: "80px" }}>
+                                    <>
+                                        <StickyBox offsetTop={100}>
+                                            <NewPost />
+                                        </StickyBox>
+                                    </>
+                                }
+                                {/*Feed*/}
+                                <div style={{ marginTop: "100px" }}>
                                     <Feed />
                                 </div>
                             </div>
-                        )}
-                    </>
-                )}
-            </div>
-        </>
-    )
+
+                            {/*Right sidebar*/}
+                            <div className="rightSidebar">
+                                <StickyBox offsetTop={100}>
+                                    {user.emailVerified && <UserList />}
+                                    <CommunityDescription />
+                                </StickyBox>
+                            </div>
+                        </>
+                    )}
+
+                    {windowWidth <= 1000 && windowWidth > 600 && (
+                        <>
+                            {/*Left sidebar*/}
+                            <div className="leftSidebar">
+                                <StickyBox offsetTop={90}>
+                                    <Profile />
+                                    <br />
+                                    {user.emailVerified && <><UserList /><br /></>}
+                                    <CommunitiesSideBar />
+                                </StickyBox>
+                            </div>
+
+                            {/*Middle part*/}
+                            <div className="middlePart">
+                                {/*New post*/}
+                                {user.emailVerified &&
+                                    <>
+                                        <StickyBox offsetTop={90}>
+                                            <NewPost />
+                                        </StickyBox>
+                                    </>
+                                }
+                                {/*Feed*/}
+                                <div style={{ marginTop: "90px" }}>
+                                    <Feed />
+                                </div>
+                            </div>
+                        </>
+                    )}
+
+                    {windowWidth <= 600 && (
+                        <>
+                            {/*Left sidebar*/}
+                            {toggle_left_sidebar ? (
+                                <div className="smallScreenSidebar">
+                                    {user.emailVerified && <UserList />}
+                                    <CommunitiesSideBar />
+                                </div>
+                            ) : (
+                                <div className="middlePart">
+                                    {user.emailVerified &&
+                                        <>
+                                            <StickyBox offsetTop={80}>
+                                                <NewPost />
+                                            </StickyBox>
+                                        </>
+                                    }
+                                    <div style={{ marginTop: "80px" }}>
+                                        <Feed />
+                                    </div>
+                                </div>
+                            )}
+                        </>
+                    )}
+                </div>
+            </>
+        )
+    }
 }
 
 export default Home
