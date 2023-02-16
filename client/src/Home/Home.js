@@ -1,15 +1,16 @@
-import React, { useState, useEffect } from "react"
-import { useNavigate } from 'react-router-dom'
-import NewPost from "../NewPost/newPost.js"
-import Navigationbar from "../NavigationBar/NavigationBar.js"
-import Feed from "../Feed.js"
-import UserList from "../Messages/UserList.js"
-import StickyBox from "react-sticky-box"
-import CommunitiesSideBar from "../Communities/communitiesSideBar.js"
-import Profile from "../Profile/Profile.js"
-import "./Home.css"
-import { UserAuth } from "../Context/AuthContext"
-import CommunityDescription from "../Communities/Description/Description.js"
+import React, { useState, useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
+import NewPost from "../NewPost/newPost.js";
+import Navigationbar from "../NavigationBar/NavigationBar.js";
+import Feed from "../Feed.js";
+import UserList from "../Messages/UserList.js";
+import StickyBox from "react-sticky-box";
+import CommunitiesSideBar from "../Communities/communitiesSideBar.js";
+import Profile from "../Profile/Profile.js";
+import "./Home.css";
+import { UserAuth } from "../Context/AuthContext";
+import CommunityDescription from "../Communities/Description/Description.js";
+import { CSSTransition } from "react-transition-group";
 
 function Home() {
 
@@ -116,26 +117,30 @@ function Home() {
 
                     {windowWidth <= 600 && (
                         <>
-                            {/*Left sidebar*/}
-                            {toggle_left_sidebar ? (
+                            <CSSTransition
+                                in={toggle_left_sidebar}
+                                timeout={1000}
+                                classNames="menu-transition"
+                            >
                                 <div className="smallScreenSidebar">
                                     {user.emailVerified && <UserList />}
                                     <CommunitiesSideBar />
                                 </div>
-                            ) : (
+                            </CSSTransition>
+                            {!toggle_left_sidebar &&
                                 <div className="middlePart">
-                                    {user.emailVerified &&
+                                    {user.emailVerified && (
                                         <>
                                             <StickyBox offsetTop={80}>
                                                 <NewPost />
                                             </StickyBox>
                                         </>
-                                    }
+                                    )}
                                     <div style={{ marginTop: "80px" }}>
                                         <Feed />
                                     </div>
                                 </div>
-                            )}
+                            }
                         </>
                     )}
                 </div>

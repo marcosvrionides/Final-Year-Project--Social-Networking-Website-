@@ -20,8 +20,9 @@
 
 .smallScreenSidebar {
     width: 100%;
-    position: relative;
+    position: absolute;
     top: 75px;
+    transform: translateY(-100%);
 }
 
 .toggleSidebar {
@@ -35,4 +36,34 @@
     height: 5px;
     background-color: white;
     margin: 6px 0;
+}
+
+/* menu enter */
+
+.menu-transition-enter {
+    transform: translateY(-115%);
+}
+
+.menu-transition-enter-active {
+    transform: translateY(0);
+    transition: transform 1000ms;
+}
+
+.menu-transition-enter-done {
+    transform: translateY(0);
+}
+
+/* menu exit */
+
+.menu-transition-exit {
+    transform: translateY(0);
+}
+
+.menu-transition-exit-active {
+    transform: translateY(-115%);
+    transition: transform 1000ms;
+}
+
+.menu-transition-exit-done {
+    transform: translateY(-115%);
 }

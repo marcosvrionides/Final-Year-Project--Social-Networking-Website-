@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react"
+import React, { useState, useEffect, useCallback } from "react";
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import Messages from "./Messages";
 import { UserAuth } from "../Context/AuthContext";
@@ -45,8 +45,7 @@ function MyChats() {
 
     return (
         <>
-            {!showUsers && <button className="back_button" onClick={() => handleClick({})}>Back</button>}
-            {showUsers &&
+            {showUsers ?
                 <>
                     {cleanedMessages.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
                         <>
@@ -55,6 +54,7 @@ function MyChats() {
                     ))}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
                 </>
+                : <button className="back_button" onClick={() => handleClick({})}>Back</button>
             }
             {showChat && <Messages email={email} />}
         </>

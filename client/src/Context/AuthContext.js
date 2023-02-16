@@ -43,7 +43,6 @@ export const AuthContextProvider = ({ children }) => {
             setUser(currentUser);
             try {
                 if (user.emailVerified) {
-                    console.log(user)
                     fetch("/setUser", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },

@@ -26,7 +26,8 @@
     border-radius: 0.5em;
 }
 
-.user_list:hover, .search_bar:hover {
+.user_list:hover,
+.search_bar:hover {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
 }
 
