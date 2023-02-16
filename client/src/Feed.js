@@ -1,5 +1,5 @@
 import LikeButton from './LikeButton';
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { useParams } from 'react-router-dom';
 import CommentSection from './Comments/CommentSection';
@@ -49,10 +49,27 @@ function Feed() {
 
     const [postIndex, setPostIndex] = useState();
     const [commentsToggle, setCommentsToggle] = useState(false);
+    const commentSectionRef = useRef(null);
     const handleClick = (index) => {
         setPostIndex(index);
         setCommentsToggle((current) => (!current))
     }
+
+    useEffect(() => {
+        const handleClickOutsideCommentSection = (e) => {
+            if (commentSectionRef.current && !commentSectionRef.current.contains(e.target) && e.target.tagName !== 'BUTTON') {
+                setCommentsToggle(false);
+            }
+        }
+        if (commentsToggle) {
+            document.addEventListener('click', handleClickOutsideCommentSection)
+        }
+
+        return () => {
+            document.removeEventListener('click', handleClickOutsideCommentSection);
+        };
+    }, [commentsToggle])
+
 
     return (
         <>
@@ -73,9 +90,13 @@ function Feed() {
                                     ) : null
                                     )
                                 )}
-                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>comments</button>
+                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>Comments</button>
                             </div>
-                            {commentsToggle && index === postIndex && <CommentSection postID={AllPosts[3]} />}
+                            {commentsToggle && index === postIndex &&
+                                <div className='comments-master-container' ref={commentSectionRef}>
+                                    <CommentSection postID={AllPosts[3]} />
+                                </div>
+                            }
                         </div>
                     </>
                 )

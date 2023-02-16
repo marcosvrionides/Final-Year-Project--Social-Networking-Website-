@@ -1,13 +1,36 @@
+.comments-master-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 0.3em solid black;
+    border-radius: 1em;
+    height: 80%;
+    width: 40%;
+    padding-block: 1%;
+}
+
+@media screen and (max-width: 1000px) {
+    .comments-master-container {
+        width: 60%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .comments-master-container {
+        width: 80%;
+    }
+}
+
 .comments-container {
-    max-height: 200px;
-    overflow-y: auto;
+    overflow-y: scroll;
     word-wrap: break-word;
+    height: 90%;
 }
 
 .comment-section {
     padding: 20px;
-    height: 200px;
-    overflow: auto;
 }
 
 .comment {

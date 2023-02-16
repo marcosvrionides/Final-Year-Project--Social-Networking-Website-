@@ -35,7 +35,6 @@ function CommentSection(props) {
 
     return (
         <>
-            <hr />
             {commentsUpdated ? <div className="comments-container"> <AllComments postID={props.postID} /> </div> : <p>Loading comments...</p>}
             <form onSubmit={SendComment} className="comment-form">
                 <input ref={inputRef} placeholder="comment..." className="comment-input" />
