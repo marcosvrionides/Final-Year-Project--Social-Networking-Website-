@@ -126,14 +126,16 @@ router.post('/sendComment', (req, res) => {
 
 /* Set new user */
 router.post('/setUser', (req, res) => {
-  const email = req.body.email;
+  const email = req.body.user.email;
+  const uid = req.body.user.uid;
+  const displayName = req.body.user.displayName;
   const usersRef = database.ref('/users');
   usersRef.once('value', snapshot => {
     const users = snapshot.val();
     if (users && Object.values(users).some(user => user.email === email)) {
       return res.status(200).send({ error: 'Email already exists' });
     }
-    usersRef.push({ email });
+    usersRef.push({ email, uid, displayName });
     res.sendStatus(200);
   });
 });

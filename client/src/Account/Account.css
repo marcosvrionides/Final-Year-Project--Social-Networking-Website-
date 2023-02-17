@@ -1,0 +1,32 @@
+.accounts_search_bar {
+    border-radius: 1em;
+    background-color: #ffffff;
+    border: 0.1em solid #bbbbbb;
+    padding: 0.5em;
+    font-size: 1em;
+}
+
+.searched_accounts {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 1em;
+    border: 0.1em solid #bbbbbb;
+    padding: 2%;
+    background-color: #ffffff;
+    box-shadow: 0px 0px 50px rgb(180, 180, 180);
+    color: black;
+}
+
+.searched_accounts_buttons {
+    width: 100%;
+    border: 0.1em solid #bbbbbb;
+    margin-bottom: 1%;
+    background-color: #ffffff;
+    border-radius: 0.5em;
+}
+
+.searched_accounts_buttons:hover, .accounts_search_bar:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}

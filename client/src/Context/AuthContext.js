@@ -2,7 +2,7 @@ import React, { Component, useState, useEffect } from 'react';
 import { useContext, createContext } from "react";
 import {
     getAuth, createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword,
-    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged, sendEmailVerification
+    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged, sendEmailVerification, listUsers
 } from "firebase/auth";
 import { auth } from "../firebase";
 
@@ -47,7 +47,7 @@ export const AuthContextProvider = ({ children }) => {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
-                            email: user.email
+                            user
                         })
                     })
                 }

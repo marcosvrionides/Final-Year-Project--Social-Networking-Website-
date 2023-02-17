@@ -1,6 +1,7 @@
 import './NavigationBar.css';
 import React, { useState, Component } from 'react';
 import { UserAuth } from '../Context/AuthContext';
+import AccountSearch from '../Account/AccountSearch';
 
 function Navigationbar(props) {
 
@@ -25,6 +26,7 @@ function Navigationbar(props) {
       <a className='flex_child' href='/home'>
         <button className='homepage_button'>StudentsThoughts.com</button>
       </a>
+      <AccountSearch />
       <a className='flex_child' href="/login">
         <button className='logout_button' onClick={handleSignOut}>Logout</button>
       </a>
