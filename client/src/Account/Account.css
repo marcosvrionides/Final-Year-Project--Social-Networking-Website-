@@ -27,6 +27,13 @@
     border-radius: 0.5em;
 }
 
-.searched_accounts_buttons:hover, .accounts_search_bar:hover {
+.searched_accounts_buttons:hover,
+.accounts_search_bar:hover {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+.search_icon {
+    width: 1em;
+    height: 1em;
+    margin: 0 auto;
 }

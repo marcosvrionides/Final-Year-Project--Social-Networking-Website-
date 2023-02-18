@@ -23,7 +23,7 @@ root.render(
           <Route path="/new_community" element={<NewCommunityForm />} />
           <Route path='/terms_and_conditions' element={<TermsAndConditions />} />
           <Route path="/account" element={<Account />} />
-          <Route path="/account:userID" element={<Account />} />
+          <Route path="/account/:userID" element={<Account />} />
         </Routes>
       </React.StrictMode>
     </BrowserRouter>

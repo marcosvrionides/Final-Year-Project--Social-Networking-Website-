@@ -22,7 +22,7 @@
     width: 100%;
     position: absolute;
     top: 75px;
-    transform: translateY(-100%);
+    transform: translateY(-120%);
 }
 
 .toggleSidebar {
@@ -38,10 +38,19 @@
     margin: 6px 0;
 }
 
+.smallScreenLogoutButton {
+    width: 100%;
+    display: flex;
+}
+
+#logoutButton {
+    margin: auto;
+}
+
 /* menu enter */
 
 .menu-transition-enter {
-    transform: translateY(-115%);
+    transform: translateY(-120%);
 }
 
 .menu-transition-enter-active {
@@ -60,10 +69,10 @@
 }
 
 .menu-transition-exit-active {
-    transform: translateY(-115%);
+    transform: translateY(-120%);
     transition: transform 1000ms;
 }
 
 .menu-transition-exit-done {
-    transform: translateY(-115%);
+    transform: translateY(-120%);
 }

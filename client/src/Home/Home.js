@@ -16,6 +16,16 @@ function Home() {
 
     const navigate = useNavigate()
 
+    const { logOut } = UserAuth();
+
+    const handleSignOut = async () => {
+        try {
+            await logOut();
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
     const { user } = UserAuth();
     useEffect(() => {
         if (user == null) {
@@ -122,10 +132,13 @@ function Home() {
                                 timeout={1000}
                                 classNames="menu-transition"
                             >
-                                <div className="smallScreenSidebar">
-                                    {user.emailVerified && <UserList />}
-                                    <CommunitiesSideBar />
-                                </div>
+                                <>
+                                    <div className="smallScreenSidebar">
+                                        {user.emailVerified && <UserList />}
+                                        <CommunitiesSideBar />
+                                        <a className="smallScreenLogoutButton" href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
+                                    </div>
+                                </>
                             </CSSTransition>
                             {!toggle_left_sidebar &&
                                 <div className="middlePart">

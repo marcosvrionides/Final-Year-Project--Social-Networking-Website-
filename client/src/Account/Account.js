@@ -4,9 +4,9 @@ import { useParams } from 'react-router-dom';
 
 function Account() {
     const urlparams = useParams();
-    console.log(urlparams)
+    
     return (
-        <div>Account</div>
+        <div>{urlparams.userID}</div>
     )
 }
 

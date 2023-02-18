@@ -6,7 +6,7 @@ function AccountSearch() {
     const db = getDatabase();
     const usersRef = ref(db, '/users');
     const [users, setUsers] = useState([]);
-    const [searchedUsers, setSearchedUsers] = useState([])
+    const [searchedUsers, setSearchedUsers] = useState([]);
 
     useEffect(() => {
         onChildAdded(usersRef, (data) => {

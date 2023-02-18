@@ -41,9 +41,10 @@
 }
 
 @media (max-width: 600px) {
-    .flex_child:first-of-type {
+    .flex_child:first-of-type, #logout {
         display: none;
     }
+    
 }
 
 @media (min-width: 600px) {
