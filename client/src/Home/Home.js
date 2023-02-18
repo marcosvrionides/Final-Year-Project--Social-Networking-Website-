@@ -74,7 +74,7 @@ function Home() {
                                 {/*New post*/}
                                 {user.emailVerified &&
                                     <>
-                                        <StickyBox offsetTop={100}>
+                                        <StickyBox offsetTop={100} offsetBottom={1000}>
                                             <NewPost />
                                         </StickyBox>
                                     </>
@@ -112,7 +112,7 @@ function Home() {
                                 {/*New post*/}
                                 {user.emailVerified &&
                                     <>
-                                        <StickyBox offsetTop={90}>
+                                        <StickyBox offsetTop={90} offsetBottom={1000}>
                                             <NewPost />
                                         </StickyBox>
                                     </>
@@ -144,7 +144,7 @@ function Home() {
                                 <div className="middlePart">
                                     {user.emailVerified && (
                                         <>
-                                            <StickyBox offsetTop={80}>
+                                            <StickyBox offsetTop={80} offsetBottom={1000}>
                                                 <NewPost />
                                             </StickyBox>
                                         </>

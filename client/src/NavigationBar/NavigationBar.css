@@ -10,6 +10,7 @@
     gap: 10%;
     box-shadow: 0px 0px 50px rgb(180, 180, 180);
     margin: 1%;
+    margin-inline: 1.5%;
 }
 
 .flex_child {
@@ -44,11 +45,21 @@
     .flex_child:first-of-type, #logout {
         display: none;
     }
+
+    .navbar_container {
+        margin-inline: 4%;
+    }
     
 }
 
 @media (min-width: 600px) {
     .flex_child:last-of-type {
         display: none;
+    }
+}
+
+@media (max-width: 1000px) {
+    .navbar_container {
+        margin-inline: 3%;
     }
 }
