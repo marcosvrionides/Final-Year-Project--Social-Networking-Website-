@@ -42,3 +42,14 @@ label {
     width: 350px;
   }
 }
+
+@media only screen and (max-width: 600px) {
+  .Auth-form {
+    box-shadow: none;
+    background-color: #eff1f3
+  }
+  .Auth-form-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

@@ -26,7 +26,7 @@ const Login = () => {
     }
   };
 
-  const [fullName, setFullName] = useState("");
+  const [DisplayName, setDisplayName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
@@ -35,7 +35,7 @@ const Login = () => {
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      await signUp(newEmail, newPassword, fullName)
+      await signUp(newEmail, newPassword, DisplayName)
       navigate('/home');
     } catch (error) {
       console.log(error);
@@ -131,12 +131,12 @@ const Login = () => {
               />
             </div>
             <div className="form-group mt-3">
-              <label>Full Name</label>
+              <label>Display Name</label>
               <input
                 type="text"
                 className="form-control mt-1"
                 placeholder="e.g Jane Doe"
-                onChange={(e) => setFullName(e.target.value)}
+                onChange={(e) => setDisplayName(e.target.value)}
               />
             </div>
             <div className="d-grid gap-2 mt-3">

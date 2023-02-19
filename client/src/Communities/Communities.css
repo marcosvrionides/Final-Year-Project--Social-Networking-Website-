@@ -46,16 +46,10 @@
 .new_community_form {
     margin-bottom: 7%;
     margin-inline: auto;
-    width: 50%;
-    border: 0.3em solid black;
-    border-radius: 1em;
     padding: 2%;
-    background-color: #16263f;
-    height: 50em
 }
 
 .form_element {
-    background-color: #193152;
     border-radius: 1em;
     border: 0.2em solid black;
     margin: 1%;

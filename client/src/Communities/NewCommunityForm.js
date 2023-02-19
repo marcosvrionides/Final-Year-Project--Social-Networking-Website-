@@ -29,14 +29,13 @@ function NewCommunityForm() {
         <>
             <h1>Create a new community</h1>
             <form className='new_community_form' onSubmit={handleSubmit}>
-
                 <div className='form_element'>
-                    <label style={{ color: 'white', marginRight: '1em' }} htmlFor='community_name_input'>Community name:</label>
+                    <label style={{ marginRight: '1em' }} htmlFor='community_name_input'>Community name:</label>
                     <input ref={communityName} id='community_name_input' type={'text'} placeholder='community name...'></input>
                 </div>
 
                 <div className='form_element'>
-                    <label style={{ color: 'white', marginRight: '1em' }} htmlFor='community_description_input'>Descriprion:</label>
+                    <label style={{ marginRight: '1em' }} htmlFor='community_description_input'>Descriprion:</label>
                     <input ref={communityDescription} id='community_description_input' type={'text'} placeholder='description...'></input>
                 </div>
 
