@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
-import Messages from "./Messages.js";
+import LazyLoadingMessages from "./LazyLoadingMessages.js";
 import MyChats from "./MyChats";
 import "./Messages.css";
 
@@ -47,7 +47,7 @@ function ChatList() {
             {showUsers && <><button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br /></>}
           </>
         ))}
-        {showChat && <Messages email={email} />}
+        {showChat && <LazyLoadingMessages email={email} />}
       </div>
     </>
   )

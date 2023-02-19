@@ -22,7 +22,7 @@
     width: 100%;
     position: absolute;
     top: 75px;
-    transform: translateY(-120%);
+    transform: translateY(-150%);
 }
 
 .toggleSidebar {
@@ -50,7 +50,7 @@
 /* menu enter */
 
 .menu-transition-enter {
-    transform: translateY(-120%);
+    transform: translateY(-150%);
 }
 
 .menu-transition-enter-active {
@@ -69,10 +69,10 @@
 }
 
 .menu-transition-exit-active {
-    transform: translateY(-120%);
+    transform: translateY(-150%);
     transition: transform 1000ms;
 }
 
 .menu-transition-exit-done {
-    transform: translateY(-120%);
+    transform: translateY(-150%);
 }

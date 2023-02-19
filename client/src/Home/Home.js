@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import NewPost from "../NewPost/newPost.js";
 import Navigationbar from "../NavigationBar/NavigationBar.js";
-import Feed from "../Feed.js";
+import Feed from "../Feed/LazyLoadingFeed";
 import UserList from "../Messages/UserList.js";
 import StickyBox from "react-sticky-box";
 import CommunitiesSideBar from "../Communities/communitiesSideBar.js";

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { getDatabase, ref, onChildAdded } from "firebase/database";
-import Messages from "./Messages";
+import LazyLoadingMessages from "./LazyLoadingMessages";
 import { UserAuth } from "../Context/AuthContext";
 
 function MyChats() {
@@ -56,7 +56,7 @@ function MyChats() {
                 </>
                 : <button className="back_button" onClick={() => handleClick({})}>Back</button>
             }
-            {showChat && <Messages email={email} />}
+            {showChat && <LazyLoadingMessages email={email} />}
         </>
     )
 }

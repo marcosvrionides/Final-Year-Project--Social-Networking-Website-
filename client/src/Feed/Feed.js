@@ -1,9 +1,9 @@
-import LikeButton from './LikeButton';
+import LikeButton from '../LikeButton';
 import React, { useState, useEffect, useRef } from "react"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { useParams } from 'react-router-dom';
-import CommentSection from './Comments/CommentSection';
-import "./App.css"
+import CommentSection from '../Comments/CommentSection';
+import "../App.css"
 
 function Feed() {
     const db = getDatabase();
