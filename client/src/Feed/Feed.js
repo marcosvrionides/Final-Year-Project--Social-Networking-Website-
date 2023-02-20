@@ -4,6 +4,8 @@ import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { useParams } from 'react-router-dom';
 import CommentSection from '../Comments/CommentSection';
 import "../App.css"
+import { UserAuth } from '../Context/AuthContext';
+import PostSettings from '../PostSettings/PostSettings';
 
 function Feed() {
     const db = getDatabase();
@@ -11,6 +13,7 @@ function Feed() {
     const [posts, setPosts] = useState([]);
     const [postFiles, setPostFiles] = useState({});
     const urlparams = useParams();
+    const { user } = UserAuth();
 
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
@@ -70,6 +73,14 @@ function Feed() {
         };
     }, [commentsToggle])
 
+    const [showSettings, setShowSettings] = useState("");
+    const toggleSettings = (e) => {
+        if (showSettings.length > 0) {
+            setShowSettings("");
+        } else {
+            setShowSettings(e);
+        }
+    }
 
     return (
         <>
@@ -78,7 +89,9 @@ function Feed() {
                     <>
                         <div className='feed'>
                             <div key={index}>
-                                <p>{AllPosts[2]} / {AllPosts[1]}</p>
+                                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                    <p>{AllPosts[2]} / {AllPosts[1]}</p>{user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}>...</button>}
+                                </div>
                                 <h2>{AllPosts[0]}</h2>
                                 {(
                                     (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
@@ -97,6 +110,8 @@ function Feed() {
                                     <CommentSection postID={AllPosts[3]} />
                                 </div>
                             }
+                            
+                        {showSettings === AllPosts[3] && <><div style={{backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%'}}><PostSettings postID={AllPosts[3]} /></div></>}
                         </div>
                     </>
                 )

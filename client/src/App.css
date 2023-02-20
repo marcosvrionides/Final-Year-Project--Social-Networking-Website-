@@ -49,3 +49,8 @@ body {
 .comments-transition-exit-done {
     transform: translateY(-115%);
 }
+
+.post_settings_button{
+    border: none;
+    background-color: white;
+}

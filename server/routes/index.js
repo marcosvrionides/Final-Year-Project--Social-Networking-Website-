@@ -172,4 +172,11 @@ router.post('/createCommuntiy', async function (req, res) {
   res.sendStatus(200);
 });
 
+/* Handle post deletion */
+router.post('/deletePost', (req, res) => {
+  const postRef = database.ref('/posts/'+req.body.postID);
+  postRef.remove();
+  res.sendStatus(200);
+})
+
 module.exports = router;
