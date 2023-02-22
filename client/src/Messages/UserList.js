@@ -39,7 +39,8 @@ function ChatList() {
   return (
     <>
       <div className="messages_container">
-        <input className="search_bar" placeholder="Messages" onChange={searchUsers} /><br />
+        <input className="search_bar" placeholder="search messages..." onChange={searchUsers} /><br />
+        <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a> <br />
         {showMyChats && <MyChats />}
         {!showUsers && <button className="back_button" onClick={() => handleClick({})}>back</button>}
         {searchedUsers.map((item, index) => (

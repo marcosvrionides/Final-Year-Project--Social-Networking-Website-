@@ -9,6 +9,7 @@ import NewCommunityForm from "./Communities/NewCommunityForm.js";
 import { AuthContextProvider } from './Context/AuthContext.js';
 import TermsAndConditions from './TermsAndConditions/TermsAndConditions.js';
 import Account from './Account/Account.js';
+import NewGroupChatForm from './Messages/NewGroupChatForm.js';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -24,6 +25,7 @@ root.render(
           <Route path='/terms_and_conditions' element={<TermsAndConditions />} />
           <Route path="/account" element={<Account />} />
           <Route path="/account/:userID" element={<Account />} />
+          <Route path="new_group_chat/" element={<NewGroupChatForm />} />
         </Routes>
       </React.StrictMode>
     </BrowserRouter>

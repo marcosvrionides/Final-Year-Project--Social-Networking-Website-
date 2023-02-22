@@ -37,3 +37,10 @@
     height: 1em;
     margin: 0 auto;
 }
+
+.users_posts, .users_about {
+    width: 100%;
+    border: 1px solid black;
+    text-align: center;
+    margin-inline: 1%;
+}

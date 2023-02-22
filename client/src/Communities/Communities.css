@@ -23,6 +23,7 @@
     border: 0.1em solid #bbbbbb;
     margin-bottom: 1%;
     background-color: #ffffff;
+    border-radius: 0.5em;
 }
 
 .communities_list:hover, .search_bar:hover {

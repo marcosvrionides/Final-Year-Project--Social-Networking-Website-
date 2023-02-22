@@ -13,5 +13,8 @@
 }
 
 .profile_picture img {
+    position: absolute;
+    border-radius: 100%;
+    transform: translate(-50%, -50%);
     object-fit: cover;
 }

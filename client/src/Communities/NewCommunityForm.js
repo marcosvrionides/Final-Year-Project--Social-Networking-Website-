@@ -27,8 +27,8 @@ function NewCommunityForm() {
 
     return (
         <>
-            <h1>Create a new community</h1>
             <form className='new_community_form' onSubmit={handleSubmit}>
+                <h1>Create a new community</h1>
                 <div className='form_element'>
                     <label style={{ marginRight: '1em' }} htmlFor='community_name_input'>Community name:</label>
                     <input ref={communityName} id='community_name_input' type={'text'} placeholder='community name...'></input>

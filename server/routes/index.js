@@ -172,6 +172,18 @@ router.post('/createCommuntiy', async function (req, res) {
   res.sendStatus(200);
 });
 
+/* Handle new community */
+router.post('/createGroup', async function (req, res) {
+  database.ref("/groups").push(
+    {
+      name: req.body.name,
+      creator: req.body.creator,
+      users: req.body.users
+    }
+  );
+  res.sendStatus(200);
+});
+
 /* Handle post deletion */
 router.post('/deletePost', (req, res) => {
   const postRef = database.ref('/posts/'+req.body.postID);
