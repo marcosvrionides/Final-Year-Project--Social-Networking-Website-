@@ -3,7 +3,7 @@ import "./NewPost.css"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { UserAuth } from "../Context/AuthContext";
 
-function newPost() {
+function NewPost() {
     const { user } = UserAuth();
 
     const [content, setContent] = useState("");
@@ -85,4 +85,4 @@ function newPost() {
     )
 }
 
-export default newPost
+export default NewPost

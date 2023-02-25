@@ -4,7 +4,7 @@ import CommunitiesList from "./CommunitiesList";
 import "./Communities.css"
 import { UserAuth } from "../Context/AuthContext.js";
 
-const communitiesSideBar = () => {
+const CommunitiesSideBar = () => {
     const db = getDatabase();
     const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);
@@ -62,4 +62,4 @@ const communitiesSideBar = () => {
     )
 }
 
-export default communitiesSideBar
+export default CommunitiesSideBar

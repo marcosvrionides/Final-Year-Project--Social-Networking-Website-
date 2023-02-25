@@ -1,7 +1,7 @@
 import './NavigationBar.css';
 import React, { useState, Component } from 'react';
 import { UserAuth } from '../Context/AuthContext';
-import AccountSearch from '../Account/AccountSearch';
+import UserSearch from '../Search/UserSearch';
 
 function Navigationbar(props) {
 
@@ -21,12 +21,21 @@ function Navigationbar(props) {
     props.onChange(toggle_left_sidebar);
   }
 
+  const [selectedUser, setSelectedUser] = useState({})
+  const [accountUrl, setAccountUrl] = useState()
+  const handleSelectedUser = (user) => {
+    setSelectedUser(user);
+    setAccountUrl('account/'.concat(selectedUser.uid))
+  }
+
   return (
     <div className='navbar_container'>
       <a className='flex_child' href='/home'>
         <button className='homepage_button'>Home</button>
       </a>
-      <AccountSearch />
+      <a href={accountUrl}>
+        <UserSearch selectedUser={handleSelectedUser} />
+      </a>
       <a className='flex_child' id='logout' href="/login">
         <button className='logout_button' onClick={handleSignOut}>Logout</button>
       </a>

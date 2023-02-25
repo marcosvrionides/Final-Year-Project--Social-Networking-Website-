@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
-import NewPost from "../NewPost/newPost.js";
+import NewPost from "../NewPost/NewPost.js";
 import Navigationbar from "../NavigationBar/NavigationBar.js";
 import Feed from "../Feed/LazyLoadingFeed";
 import UserList from "../Messages/UserList.js";
 import StickyBox from "react-sticky-box";
-import CommunitiesSideBar from "../Communities/communitiesSideBar.js";
+import CommunitiesSideBar from "../Communities/CommunitiesSideBar.js";
 import Profile from "../Profile/Profile.js";
 import "./Home.css";
 import { UserAuth } from "../Context/AuthContext";

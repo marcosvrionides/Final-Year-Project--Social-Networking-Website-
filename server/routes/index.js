@@ -1,21 +1,14 @@
 var express = require('express');
 var firebase = require('../firebase')
-var nodemailer = require('nodemailer');
 const multer = require("multer");
 
 var router = express.Router();
 var app = express();
+var admin = firebase.admin;
 var database = firebase.database;
 var bucket = firebase.bucket;
 const upload = multer();
 
-var transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: 'studentsthoughtsver@gmail.com',
-    pass: 'npoiqdpujxcmivnk'
-  }
-});
 
 /* GET home page. */
 router.get('/', function (req, res, next) {
@@ -140,26 +133,6 @@ router.post('/setUser', (req, res) => {
   });
 });
 
-
-/* Verify email */
-router.post('/verify', (req, res) => {
-  const usersRef = database.ref('/users/');
-  usersRef.on('value', snapshot => {
-    snapshot.forEach((childSnapshot) => {
-      if (childSnapshot.val().email === req.body.email) {
-        const userRef = database.ref('/users/'.concat(childSnapshot.ref.key))
-        userRef.set({
-          email: childSnapshot.val().email,
-          full_name: childSnapshot.val().full_name,
-          password: childSnapshot.val().password,
-          verified: true
-        })
-      };
-    })
-  })
-  res.sendStatus(200);
-});
-
 /* Handle new community */
 router.post('/createCommuntiy', async function (req, res) {
   database.ref("/communities").push(
@@ -186,9 +159,32 @@ router.post('/createGroup', async function (req, res) {
 
 /* Handle post deletion */
 router.post('/deletePost', (req, res) => {
-  const postRef = database.ref('/posts/'+req.body.postID);
+  const postRef = database.ref('/posts/' + req.body.postID);
   postRef.remove();
   res.sendStatus(200);
 })
+
+/* Return a list of all users */
+router.post('/searchUsers', (req, res) => {
+  const searchInput = req.body.searchInput;
+
+  admin.auth().listUsers()
+    .then((listUsersResult) => {
+      const users = [];
+
+      listUsersResult.users.forEach((userRecord) => {
+        if (userRecord.email.includes(searchInput) ||
+          userRecord.displayName.includes(searchInput)) {
+          users.push(userRecord);
+        }
+      });
+      res.send(users);
+    })
+    .catch((error) => {
+      console.log('Error fetching user data:', error);
+      res.sendStatus('404')
+    });
+});
+
 
 module.exports = router;

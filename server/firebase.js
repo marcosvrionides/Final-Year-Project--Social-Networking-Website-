@@ -12,4 +12,4 @@ admin.initializeApp({
 const database = admin.database();
 var bucket = admin.storage().bucket('studentsthoughtsfyp.appspot.com');
 
-module.exports = { database, bucket };
+module.exports = { database, bucket, admin };

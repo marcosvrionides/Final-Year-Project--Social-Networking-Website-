@@ -62,8 +62,6 @@ function NewGroupChatForm() {
         }
     }
 
-    console.log(usersInGroup)
-
     return (
         <>
             <form className='new_group_chat_form' onSubmit={handleSubmit}>

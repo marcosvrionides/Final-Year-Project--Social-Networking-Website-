@@ -11,6 +11,7 @@ const AuthContext = createContext()
 export const AuthContextProvider = ({ children }) => {
 
     const [user, setUser] = useState({});
+    const [searchResults, setSearchResults] = useState();
 
     const createUser = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password)
@@ -58,7 +59,7 @@ export const AuthContextProvider = ({ children }) => {
         return () => {
             unsubscribe();
         }
-    })
+    });
 
     return (
 
