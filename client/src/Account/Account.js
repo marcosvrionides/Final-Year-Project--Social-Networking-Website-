@@ -10,7 +10,7 @@ function Account() {
     const userID = urlparams.userID;
     const { user } = UserAuth();
 
-    if (user.uid == userID) {
+    if (user.uid === userID) {
         console.log('logged in user')
     }
     console.log(user)

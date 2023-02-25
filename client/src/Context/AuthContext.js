@@ -1,8 +1,8 @@
 import React, { Component, useState, useEffect } from 'react';
 import { useContext, createContext } from "react";
 import {
-    getAuth, createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword,
-    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged, sendEmailVerification, listUsers
+    createUserWithEmailAndPassword, updateProfile, signInWithEmailAndPassword,
+    GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged, sendEmailVerification
 } from "firebase/auth";
 import { auth } from "../firebase";
 
@@ -11,7 +11,6 @@ const AuthContext = createContext()
 export const AuthContextProvider = ({ children }) => {
 
     const [user, setUser] = useState({});
-    const [searchResults, setSearchResults] = useState();
 
     const createUser = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password)

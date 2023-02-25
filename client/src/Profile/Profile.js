@@ -23,7 +23,7 @@ function Profile(props) {
     return (
         <>
             <div className='profile_container'>
-                <button className='profile_picture'>{!userID && <img src={user.photoURL} referrerPolicy="no-referrer" />}</button><br />
+                <button className='profile_picture'>{!userID && <img src={user.photoURL} alt='Profile' referrerPolicy="no-referrer" />}</button><br />
                 <hr style={{ width: "80%" }} />
                 {user && !userID && <p>{user.displayName}</p>}
                 {userID && <p>{userProfile.displayName}</p>}
