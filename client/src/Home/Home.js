@@ -5,7 +5,7 @@ import Navigationbar from "../NavigationBar/NavigationBar.js";
 import Feed from "../Feed/LazyLoadingFeed";
 import UserList from "../Messages/UserList.js";
 import StickyBox from "react-sticky-box";
-import CommunitiesSideBar from "../Communities/CommunitiesSideBar.js";
+import CommunitiesSideBar from '../Communities/CommunitiesSideBar.js'
 import Profile from "../Profile/Profile.js";
 import "./Home.css";
 import { UserAuth } from "../Context/AuthContext";
