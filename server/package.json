@@ -15,9 +15,7 @@
     "firebase-admin": "^11.1.0",
     "firebase-functions": "^3.24.1",
     "http-errors": "~1.6.3",
-    "jade": "^0.29.0",
     "morgan": "~1.9.1",
-    "multer": "^1.4.5-lts.1",
-    "nodemailer": "^6.8.0"
+    "multer": "^1.4.5-lts.1"
   }
 }
