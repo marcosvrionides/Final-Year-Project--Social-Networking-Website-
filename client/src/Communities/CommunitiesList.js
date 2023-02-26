@@ -29,9 +29,9 @@ function CommunitiesList() {
             {noDuplicatesCommunities.slice(0, showAll ? noDuplicatesCommunities.length : 5).map((AllCommunities, index) => {
                 const url = "/home/".concat(AllCommunities);
                 return (
-                    <>
-                        <a key={index} href={url}><button className="communities_list">{AllCommunities}</button></a><br />
-                    </>
+                    <div key={index}>
+                        <a href={url}><button className="communities_list">{AllCommunities}</button></a><br />
+                    </div>
                 )
             })}
             {noDuplicatesCommunities.length > 5 && (

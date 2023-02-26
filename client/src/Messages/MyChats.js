@@ -48,9 +48,9 @@ function MyChats() {
             {showUsers ?
                 <>
                     {cleanedMessages.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
-                        <>
-                            <button className="user_list" key={index} onClick={() => handleClick({ item })}>{item}</button><br />
-                        </>
+                        <div key={index}>
+                            <button className="user_list" onClick={() => handleClick({ item })}>{item}</button><br />
+                        </div>
                     ))}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
                 </>

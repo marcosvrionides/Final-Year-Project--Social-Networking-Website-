@@ -86,34 +86,32 @@ function Feed() {
         <>
             {posts.map((AllPosts, index) => {
                 return (
-                    <>
-                        <div className='feed'>
-                            <div key={index}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                    <p>{AllPosts[2]} / {AllPosts[1]}</p>{user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}>...</button>}
-                                </div>
-                                <h2>{AllPosts[0]}</h2>
-                                {(
-                                    (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
-                                        <><img src={postFiles[AllPosts[3]]} alt="loading..." style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
-                                    ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
-                                        <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
-                                    ) : (AllPosts[5] !== 'no file') ? (
-                                        <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
-                                    ) : null
-                                    )
-                                )}
-                                <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>Comments</button>
+                    <div key={index} className='feed'>
+                        <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                <p>{AllPosts[2]} / {AllPosts[1]}</p>{user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}>...</button>}
                             </div>
-                            {commentsToggle && index === postIndex &&
-                                <div className='comments-master-container' ref={commentSectionRef}>
-                                    <CommentSection postID={AllPosts[3]} />
-                                </div>
-                            }
-                            
-                        {showSettings === AllPosts[3] && <><div style={{backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%'}}><PostSettings postID={AllPosts[3]} /></div></>}
+                            <h2>{AllPosts[0]}</h2>
+                            {(
+                                (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
+                                    <><img src={postFiles[AllPosts[3]]} alt="loading..." style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
+                                    <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', width: '100%', height: 'auto' }} /> <br /></>
+                                ) : (AllPosts[5] !== 'no file') ? (
+                                    <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
+                                ) : null
+                                )
+                            )}
+                            <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>Comments</button>
                         </div>
-                    </>
+                        {commentsToggle && index === postIndex &&
+                            <div className='comments-master-container' ref={commentSectionRef}>
+                                <CommentSection postID={AllPosts[3]} />
+                            </div>
+                        }
+
+                        {showSettings === AllPosts[3] && <><div style={{ backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%' }}><PostSettings postID={AllPosts[3]} /></div></>}
+                    </div>
                 )
             })}
         </>
