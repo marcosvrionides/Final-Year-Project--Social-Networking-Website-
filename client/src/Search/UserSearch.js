@@ -47,7 +47,7 @@ const UserSearch = ({ selectedUser }) => {
                     <strong>Search:</strong>
                     {searchedUsers.map((user, index) => {
                         return (
-                            <><button key={index} className="searched_users_buttons" onClick={() => handleSelectedUser(user)}>{user.displayName}</button><br /></>
+                            <div key={index}><button className="searched_users_buttons" onClick={() => handleSelectedUser(user)}>{user.displayName}</button><br /></div>
                         )
                     })}
                 </div>

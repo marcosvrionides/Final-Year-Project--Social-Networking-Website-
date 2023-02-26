@@ -1,39 +1,15 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import "./Messages.css"
-import { getDatabase, ref, onChildAdded } from "firebase/database";
+import UserSearch from "../Search/UserSearch";
 import { UserAuth } from "../Context/AuthContext";
 import { useNavigate } from 'react-router-dom'
 
 function NewGroupChatForm() {
     const { user } = UserAuth();
     const navigate = useNavigate()
-    const db = getDatabase();
-    const usersRef = ref(db, '/users');
 
     const groupName = useRef(null);
     const [usersInGroup, setUsersInGroup] = useState([]);
-    const [searchedUsers, setSearchedUsers] = useState([]);
-    const [users, setUsers] = useState([]);
-
-
-    useEffect(() => {
-        onChildAdded(usersRef, (data) => {
-            setUsers((users) => [...users, { displayName: data.val().displayName, userID: data.val().uid, email: data.val().email }]);
-        })
-    }, []);
-
-    const searchUsers = (e) => {
-        setSearchedUsers([]);
-        if (e.target.value.length > 0) {
-            for (let i = 0; i < users.length; i++) {
-                if (users[i].email.toLowerCase().includes((e.target.value).toLowerCase())) {
-                    setSearchedUsers((searchedUsers) => [...searchedUsers, users[i]])
-                }
-            }
-        } else {
-            setSearchedUsers([])
-        }
-    }
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -54,11 +30,11 @@ function NewGroupChatForm() {
         }
     }
 
-    const handleSelectUser = (user) => {
-        if (usersInGroup.includes(user.userID)) {
-            alert('user is already in group');
+    const handleSelectedUser = (user) => {
+        if (usersInGroup.includes(user.uid)) {
+            alert('You already added ' + user.displayName + ' to the group.');
         } else {
-            setUsersInGroup([...usersInGroup, user.userID])
+            setUsersInGroup([...usersInGroup, {uid: user.uid, displayName: user.displayName}])
         }
     }
 
@@ -72,14 +48,12 @@ function NewGroupChatForm() {
                 </div>
                 <div className="form_element">
                     <label style={{ marginRight: '1em' }}>Add people:</label>
-                    <input onChange={searchUsers}></input><br />
-                    {searchedUsers && searchedUsers.map((item, index) => (
-                        <>
-                            <button type="button" className="searched_users_list" key={index} onClick={() => handleSelectUser(item)}>{item.email}</button>
-                            {usersInGroup.includes(item.userID) && <> Added</>}
-                            <br />
-                        </>
-                    ))}
+                    <UserSearch selectedUser={handleSelectedUser} />
+                    {usersInGroup.map((user, index) => {
+                        return (
+                            <ul key={index}><li>{user.displayName}</li></ul>
+                        )
+                    })}
                 </div>
                 <div className='form_element'>Created by: {user.email}</div>
                 <div className='submit_form_button' align='right'><input type={'submit'} /></div>

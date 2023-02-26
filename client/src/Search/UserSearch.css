@@ -4,13 +4,10 @@
     border: 0.1em solid #bbbbbb;
     padding: 0.5em;
     font-size: 1em;
+    margin-bottom: 1%;
 }
 
 .searched_users {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     padding: 2%;
