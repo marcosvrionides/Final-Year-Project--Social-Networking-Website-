@@ -15,11 +15,14 @@ function MyChats() {
     useEffect(() => {
         if (user != null) {
             onChildAdded(messagesRef, (data) => {
-                if ((data.val().from) === user.email) {
-                    setMessages((messages) => [...messages, data.val().to]);
-                } else if ((data.val().to) === user.email) {
-                    setMessages((messages) => [...messages, data.val().from]);
-                }
+                data.forEach(message => {
+                    if ((message.val().from) === user.uid) {
+                        setMessages((messages) => [...messages, message.val().to]);
+                    } else if ((message.val().to) === user.uid) {
+                        setMessages((messages) => [...messages, message.val().from]);
+                    }
+                })
+
             })
         }
     }, [user]);
@@ -34,17 +37,37 @@ function MyChats() {
         setCleanedMessages(cleanedMessages);
     }, [messages])
 
-    const [email, setEmail] = useState();
+    const [uid, setUid] = useState();
     const [showChat, setShowChat] = useState(false);
     const [showUsers, setShowUsers] = useState(true);
     const handleClick = (chatWith) => {
         setShowChat(current => !current);
-        setEmail(chatWith.item);
+        setUid(chatWith.item);
         setShowUsers(current => !current);
+    }
+
+
+    //need to make messages show displayName rather than uid
+    const [namesList, setNamesList] = useState([]);
+    const getNameFromUid = (uid) => {
+        fetch("/searchUsers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                searchInput: uid
+            })
+        }).then(response => {
+            return response.json();
+        }).then(data => {
+            setNamesList(...namesList, data[0].displayName)
+        }).catch(error => {
+            console.error(error.message);
+        });
     }
 
     return (
         <>
+            Direct Messages<br />
             {showUsers ?
                 <>
                     {cleanedMessages.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
@@ -54,9 +77,9 @@ function MyChats() {
                     ))}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
                 </>
-                : <button className="back_button" onClick={() => handleClick({})}>Back</button>
+                : <button className="back_button" onClick={() => handleClick({})}>Close</button>
             }
-            {showChat && <LazyLoadingMessages email={email} />}
+            {showChat && <LazyLoadingMessages uid={uid} />}
         </>
     )
 }

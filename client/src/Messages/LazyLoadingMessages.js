@@ -5,7 +5,7 @@ const Messages = lazy(() => import('./Messages'));
 const LazyLoadingMessages = (props) => {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <Messages  email={props.email} />
+            <Messages  uid={props.uid} />
         </Suspense>
     )
 }

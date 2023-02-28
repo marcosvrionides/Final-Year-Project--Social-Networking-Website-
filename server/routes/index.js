@@ -78,10 +78,24 @@ router.post('/getFile', async (req, res) => {
 
 /* Handle new messages */
 router.post('/sendMessage', async function (req, res) {
-  database.ref("/messages").push(
+  const uids = [req.body.from, req.body.to].sort()
+  const conversationRef = '/messages/'.concat(uids[0]).concat(uids[1]);
+  database.ref(conversationRef).push(
     {
       from: req.body.from,
       to: req.body.to,
+      message: req.body.message
+    }
+  );
+  res.sendStatus(200);
+});
+
+/* Handle new group messages */
+router.post('/sendGroupMessage', async function (req, res) {
+  const conversationRef = '/groupChats/'.concat(req.body.groupID).concat("/messages");
+  database.ref(conversationRef).push(
+    {
+      from: req.body.from,
       message: req.body.message
     }
   );
@@ -147,7 +161,7 @@ router.post('/createCommuntiy', async function (req, res) {
 
 /* Handle new community */
 router.post('/createGroup', async function (req, res) {
-  database.ref("/groups").push(
+  database.ref("/groupChats").push(
     {
       name: req.body.name,
       creator: req.body.creator,
@@ -174,7 +188,8 @@ router.post('/searchUsers', (req, res) => {
 
       listUsersResult.users.forEach((userRecord) => {
         if (userRecord.email.includes(searchInput) ||
-          userRecord.displayName.includes(searchInput)) {
+          userRecord.displayName.includes(searchInput) ||
+          userRecord.uid.includes(searchInput)) {
           users.push(userRecord);
         }
       });

@@ -3,14 +3,15 @@ import LazyLoadingMessages from "./LazyLoadingMessages.js";
 import MyChats from "./MyChats";
 import "./Messages.css";
 import UserSearch from "../Search/UserSearch.js";
+import MyGroupChats from "./MyGroupChats.js";
 
 function ChatList() {
 
-  const [email, setEmail] = useState();
+  const [uid, setUid] = useState();
   const [showChat, setShowChat] = useState(false);
-  const chatWith = (email) => {
-    setEmail(email);
-    if (email) {
+  const chatWith = (uid) => {
+    setUid(uid);
+    if (uid) {
       setshowBackButton(true);
       setShowChat(true);
     } else {
@@ -19,17 +20,14 @@ function ChatList() {
     }
   }
 
-  const [showMyChats, setShowMyChats] = useState(true);
   const handleSelectedUser = (user) => {
-    setShowMyChats(false);
-    chatWith(user.email);
+    chatWith(user.uid);
   }
 
   const [showBackButton, setshowBackButton] = useState(false);
   const handleBackButton = () => {
-    setEmail(null);
+    setUid(null);
     chatWith(null);
-    setShowMyChats(true);
   }
 
   return (
@@ -37,9 +35,10 @@ function ChatList() {
       <div className="messages_container">
         <UserSearch selectedUser={handleSelectedUser} />
         <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
-        {showMyChats && <MyChats />}
-        {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>back</button>}
-        {showChat && <LazyLoadingMessages email={email} />}
+        <MyChats />
+        <MyGroupChats />
+        {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}
+        {showChat && <LazyLoadingMessages uid={uid} />}
       </div>
     </>
   )

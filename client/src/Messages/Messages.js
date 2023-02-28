@@ -12,10 +12,12 @@ function Messages(props) {
 
   useEffect(() => {
     onChildAdded(messagesRef, (data) => {
-      if (((data.val().from) === user.email) && ((data.val().to) === props.email)) {
-        setConversation((conversation) => [...conversation, data.val()]);
-      } else if (((data.val().to) === user.email) && ((data.val().from) === props.email)) {
-        setConversation((conversation) => [...conversation, data.val()]);
+      const user1 = data.key.substring(0, Math.floor(data.key.length / 2));
+      const user2 = data.key.substring(Math.floor(data.key.length / 2));
+      if (((user1 === user.uid) && (user2 === props.uid)) || ((user2 === user.uid) && (user1 === props.uid))) {
+        data.forEach(message => {
+          setConversation((conversation) => [...conversation, message.val()]);
+        })
       }
     })
   }, []);
@@ -27,8 +29,8 @@ function Messages(props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: user.email,
-          to: props.email,
+          from: user.uid,
+          to: props.uid,
           message: inputRef.current.value
         })
       })
@@ -44,22 +46,22 @@ function Messages(props) {
 
   return (
     <>
-      {props.email}
       <div className="chat_container" ref={messagesContainerRef}>
         {conversation.map((AllMessages, index) => {
-          if (AllMessages.from === user.email) {
+          if (AllMessages.from === user.uid) {
             return (
               <>
                 <div className="sent_message">
-                  <div>{AllMessages.message}</div>
-                </div>
+                  {AllMessages.message}
+                </div><br /><br />
               </>
             )
           } else {
             return (
               <>
                 <div className="received_message">
-                  <div>{AllMessages.message}</div>
+                  <span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.from}</span><br />
+                  {AllMessages.message}
                 </div>
               </>
             )
@@ -67,7 +69,7 @@ function Messages(props) {
         })}
       </div><br />
       <div className="send_message_input">
-        <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => {if (e.key === 'Enter') {SendMessage()}}} /> <button className="send_button" onClick={SendMessage} >send</button >
+        <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => { if (e.key === 'Enter') { SendMessage() } }} /> <button className="send_button" onClick={SendMessage} >send</button >
       </div>
     </>
   )
