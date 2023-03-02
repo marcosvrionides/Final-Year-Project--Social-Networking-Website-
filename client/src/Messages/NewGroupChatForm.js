@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./Messages.css"
 import UserSearch from "../Search/UserSearch";
 import { UserAuth } from "../Context/AuthContext";
@@ -11,9 +11,15 @@ function NewGroupChatForm() {
     const groupName = useRef(null);
     const [usersInGroup, setUsersInGroup] = useState([]);
 
+    useEffect(() => {
+        if (user.uid !== undefined) {
+            setUsersInGroup([{ uid: user.uid, displayName: user.displayName }, ...usersInGroup])
+        }
+    }, [user])
+
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (groupName && usersInGroup) {
+        if (groupName && usersInGroup.length > 1) {
             fetch("/createGroup", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -31,11 +37,13 @@ function NewGroupChatForm() {
     }
 
     const handleSelectedUser = (user) => {
-        if (usersInGroup.includes(user.uid)) {
-            alert('You already added ' + user.displayName + ' to the group.');
-        } else {
-            setUsersInGroup([...usersInGroup, {uid: user.uid, displayName: user.displayName}])
+        for (let i = 0; i < usersInGroup.length; i++) {
+            if (usersInGroup[i].uid === user.uid) {
+                alert('You already added ' + user.displayName + ' to the group.');
+                return;
+            }
         }
+        setUsersInGroup([...usersInGroup, { uid: user.uid, displayName: user.displayName }])
     }
 
     return (
