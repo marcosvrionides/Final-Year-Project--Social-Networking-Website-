@@ -16,10 +16,10 @@ function MyChats() {
         if (user != null) {
             onChildAdded(messagesRef, (data) => {
                 data.forEach(message => {
-                    if ((message.val().from) === user.uid) {
+                    if ((message.val().fromUid) === user.uid) {
                         setMessages((messages) => [...messages, message.val().to]);
                     } else if ((message.val().to) === user.uid) {
-                        setMessages((messages) => [...messages, message.val().from]);
+                        setMessages((messages) => [...messages, message.val().fromUid]);
                     }
                 })
 
@@ -37,42 +37,45 @@ function MyChats() {
         setCleanedMessages(cleanedMessages);
     }, [messages])
 
-    const [uid, setUid] = useState();
+    const [uid, setUid] = useState(user.uid);
     const [showChat, setShowChat] = useState(false);
     const [showUsers, setShowUsers] = useState(true);
     const handleClick = (chatWith) => {
         setShowChat(current => !current);
-        setUid(chatWith.item);
+        setUid(chatWith);
         setShowUsers(current => !current);
     }
 
-
-    //need to make messages show displayName rather than uid
     const [namesList, setNamesList] = useState([]);
-    const getNameFromUid = (uid) => {
-        fetch("/searchUsers", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                searchInput: uid
+    useEffect(() => {
+        const promises = cleanedMessages.map((uid) =>
+            fetch("/searchUsers", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    searchInput: uid,
+                }),
+            }).then((response) => response.json())
+        );
+
+        Promise.all(promises)
+            .then((data) => {
+                const displayNames = data.map((userData) => userData[0].displayName);
+                setNamesList(displayNames);
             })
-        }).then(response => {
-            return response.json();
-        }).then(data => {
-            setNamesList(...namesList, data[0].displayName)
-        }).catch(error => {
-            console.error(error.message);
-        });
-    }
+            .catch((error) => {
+                console.error(error.message);
+            });
+    }, [cleanedMessages]);
 
     return (
         <>
             Direct Messages<br />
             {showUsers ?
                 <>
-                    {cleanedMessages.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
+                    {namesList.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
                         <div key={index}>
-                            <button className="user_list" onClick={() => handleClick({ item })}>{item}</button><br />
+                            <button className="user_list" onClick={() => handleClick(cleanedMessages[index])}>{item}</button><br />
                         </div>
                     ))}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}

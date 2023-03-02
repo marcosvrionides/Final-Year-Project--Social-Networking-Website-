@@ -16,11 +16,12 @@ function Messages(props) {
       const user2 = data.key.substring(Math.floor(data.key.length / 2));
       if (((user1 === user.uid) && (user2 === props.uid)) || ((user2 === user.uid) && (user1 === props.uid))) {
         data.forEach(message => {
-          setConversation((conversation) => [...conversation, message.val()]);
+          setConversation((conversation) => [...conversation, message.val()])
         })
       }
     })
   }, []);
+  console.log(conversation)
 
   const inputRef = useRef(null);
   const SendMessage = () => {
@@ -29,7 +30,8 @@ function Messages(props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: user.uid,
+          fromUid: user.uid,
+          fromDisplayName: user.displayName,
           to: props.uid,
           message: inputRef.current.value
         })
@@ -48,7 +50,7 @@ function Messages(props) {
     <>
       <div className="chat_container" ref={messagesContainerRef}>
         {conversation.map((AllMessages, index) => {
-          if (AllMessages.from === user.uid) {
+          if (AllMessages.fromUid === user.uid) {
             return (
               <>
                 <div className="sent_message">
@@ -60,7 +62,7 @@ function Messages(props) {
             return (
               <>
                 <div className="received_message">
-                  <span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.from}</span><br />
+                  <span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.fromDisplayName}</span><br />
                   {AllMessages.message}
                 </div>
               </>

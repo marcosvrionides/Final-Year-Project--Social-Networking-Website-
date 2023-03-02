@@ -15,10 +15,7 @@ function GroupMessages(props) {
             if (props.groupID === data.key) {
                 data.forEach(element => {
                     if (element.key === 'messages') {
-                        setConversation(prevConversation => [
-                            ...prevConversation,
-                            ...Object.values(element.val())
-                        ]);
+                        setConversation(prevConversation => [...prevConversation, ...Object.values(element.val())]);
                     }
                 });
             }
@@ -32,7 +29,8 @@ function GroupMessages(props) {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    from: user.uid,
+                    fromUid: user.uid,
+                    fromDisplayName: user.displayName,
                     groupID: props.groupID,
                     message: inputRef.current.value
                 })
@@ -51,7 +49,7 @@ function GroupMessages(props) {
         <>
             <div className="chat_container" ref={messagesContainerRef}>
                 {conversation.map((AllMessages, index) => {
-                    if (AllMessages.from === user.uid) {
+                    if (AllMessages.fromUid === user.uid) {
                         return (
                             <>
                                 <div className="sent_message">
@@ -63,7 +61,7 @@ function GroupMessages(props) {
                         return (
                             <>
                                 <div className="received_message">
-                                    <span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.from}</span><br />
+                                    <span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.fromDisplayName}</span><br />
                                     {AllMessages.message}
                                 </div>
                             </>

@@ -78,11 +78,12 @@ router.post('/getFile', async (req, res) => {
 
 /* Handle new messages */
 router.post('/sendMessage', async function (req, res) {
-  const uids = [req.body.from, req.body.to].sort()
+  const uids = [req.body.fromUid, req.body.to].sort()
   const conversationRef = '/messages/'.concat(uids[0]).concat(uids[1]);
   database.ref(conversationRef).push(
     {
-      from: req.body.from,
+      fromUid: req.body.fromUid,
+      fromDisplayName: req.body.fromDisplayName,
       to: req.body.to,
       message: req.body.message
     }
@@ -95,7 +96,8 @@ router.post('/sendGroupMessage', async function (req, res) {
   const conversationRef = '/groupChats/'.concat(req.body.groupID).concat("/messages");
   database.ref(conversationRef).push(
     {
-      from: req.body.from,
+      fromUid: req.body.fromUid,
+      fromDisplayName: req.body.fromDisplayName,
       message: req.body.message
     }
   );
@@ -178,7 +180,7 @@ router.post('/deletePost', (req, res) => {
   res.sendStatus(200);
 })
 
-/* Return a list of all users */
+/* Return a list of all users who match the search input */
 router.post('/searchUsers', (req, res) => {
   const searchInput = req.body.searchInput;
 
