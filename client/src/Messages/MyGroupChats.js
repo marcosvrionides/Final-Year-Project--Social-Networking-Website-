@@ -3,7 +3,7 @@ import { getDatabase, ref, onChildAdded, onValue } from "firebase/database";
 import LazyLoadingGroupMessages from "./LazyLoadingGroupMessages";
 import { UserAuth } from "../Context/AuthContext";
 
-function MyGroupChats() {
+function MyGroupChats({ showMyChats }) {
     const { user } = UserAuth();
     const db = getDatabase();
     const messagesRef = ref(db, '/messages');
@@ -57,6 +57,11 @@ function MyGroupChats() {
     const [showChat, setShowChat] = useState(false);
     const [showUsers, setShowUsers] = useState(true);
     const handleClick = (id) => {
+        if (!(id.length > 0)) {
+            showMyChats(true)
+        } else {
+            showMyChats(false);
+        }
         setShowChat(current => !current);
         setGroupID(id);
         setShowUsers(current => !current);

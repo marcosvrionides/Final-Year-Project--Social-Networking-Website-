@@ -21,7 +21,6 @@ function Messages(props) {
       }
     })
   }, []);
-  console.log(conversation)
 
   const inputRef = useRef(null);
   const SendMessage = () => {

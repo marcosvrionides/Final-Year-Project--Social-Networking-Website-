@@ -1,7 +1,10 @@
 import React, { useState } from "react"
 import './UserSearch.css'
+import { UserAuth } from "../Context/AuthContext";
 
 const UserSearch = ({ selectedUser }) => {
+    const { user } = UserAuth();
+    
     const [searchedUsers, setSearchedUsers] = useState([]);
     const [inputVal, setInputVal] = useState('');
 
@@ -45,9 +48,10 @@ const UserSearch = ({ selectedUser }) => {
             {searchedUsers.length > 0 &&
                 <div className="searched_users">
                     <strong>Search:</strong>
-                    {searchedUsers.map((user, index) => {
+                    {searchedUsers.map((searchedUser, index) => {
+                        if (searchedUser.displayName !== user.displayName)
                         return (
-                            <div key={index}><button className="searched_users_buttons" onClick={() => handleSelectedUser(user)}>{user.displayName}</button><br /></div>
+                            <div key={index}><button className="searched_users_buttons" onClick={() => handleSelectedUser(searchedUser)}>{searchedUser.displayName}</button><br /></div>
                         )
                     })}
                 </div>

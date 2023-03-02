@@ -30,13 +30,23 @@ function ChatList() {
     chatWith(null);
   }
 
+  const [showMyChats, setShowMyChats] = useState(true)
+  const toggleMyChats = (show) => {
+    setShowMyChats(show)
+  }
+
+  const [showMyGroupChats, setShowMyGroupChats] = useState(true)
+  const toggleMyGroupChats = (show) => {
+    setShowMyGroupChats(show)
+  }
+
   return (
     <>
       <div className="messages_container">
         <UserSearch selectedUser={handleSelectedUser} />
         <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
-        <MyChats />
-        <MyGroupChats />
+        {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats} />}
+        {showMyGroupChats && <MyGroupChats showMyChats={toggleMyChats} />}
         {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}
         {showChat && <LazyLoadingMessages uid={uid} />}
       </div>
