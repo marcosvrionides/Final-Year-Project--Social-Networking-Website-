@@ -17,6 +17,16 @@
     color: black;
 }
 
+@media (max-width: 600px) {
+    .searched_users {
+        position: absolute;
+        width: 100%;
+        left: 0;
+        border-radius: 0;
+        box-shadow: 0;
+    }
+}
+
 .searched_users_buttons {
     width: 100%;
     border: 0.1em solid #bbbbbb;
@@ -36,7 +46,8 @@
     margin: 0 auto;
 }
 
-.users_posts, .users_about {
+.users_posts,
+.users_about {
     width: 100%;
     border: 1px solid black;
     text-align: center;

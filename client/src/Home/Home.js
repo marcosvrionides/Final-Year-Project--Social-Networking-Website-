@@ -142,11 +142,11 @@ function Home() {
                                 </>
                             </CSSTransition>
                             {!toggle_left_sidebar &&
-                                <div className="middlePart">
+                                <div style={{width: '100%'}}>
                                     {user.emailVerified && (
                                         <>
                                             <StickyBox offsetTop={80} offsetBottom={1000}>
-                                                <NewPost />
+                                                <NewPost style={{zindex: 1}}/>
                                             </StickyBox>
                                         </>
                                     )}
