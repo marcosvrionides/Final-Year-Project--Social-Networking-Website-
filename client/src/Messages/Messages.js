@@ -13,6 +13,7 @@ function Messages(props) {
 
   useEffect(() => {
     onChildAdded(messagesRef, (data) => {
+      setConversation([]);
       const user1 = data.key.substring(0, Math.floor(data.key.length / 2));
       const user2 = data.key.substring(Math.floor(data.key.length / 2));
       if (((user1 === user.uid) && (user2 === props.uid)) || ((user2 === user.uid) && (user1 === props.uid))) {

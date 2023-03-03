@@ -12,6 +12,7 @@ function GroupMessages(props) {
     const [updateMessages, setUpdateMessages] = useState();
 
     useEffect(() => {
+        setConversation([]);
         onChildAdded(groupsRef, (data) => {
             if (props.groupID === data.key) {
                 data.forEach(element => {
