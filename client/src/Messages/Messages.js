@@ -59,7 +59,7 @@ function Messages(props) {
               <>
                 <div className="sent_message">
                   {AllMessages.message}
-                </div><br /><br />
+                </div>
               </>
             )
           } else {

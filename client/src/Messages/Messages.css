@@ -30,8 +30,8 @@
 }
 
 .sent_message {
-    float: right;
     width: fit-content;
+    margin-left: auto;
     max-width: 100%;
     background-color: #eaf0de;
     text-align: right;
@@ -51,7 +51,6 @@
     width: fit-content;
     max-width: 100%;
     background-color: #def0fa;
-    text-align: left;
     padding: 3%;
     margin-block: 1%;
     color: #222;
