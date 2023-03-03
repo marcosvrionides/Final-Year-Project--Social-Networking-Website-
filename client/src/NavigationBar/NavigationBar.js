@@ -33,7 +33,7 @@ function Navigationbar(props) {
       <a className='flex_child' href='/home'>
         <button className='homepage_button'>Home</button>
       </a>
-      <a href={accountUrl}>
+      <a style={{flex: 1}} href={accountUrl}>
         <UserSearch selectedUser={handleSelectedUser} />
       </a>
       <a className='flex_child' id='logout' href="/login">
