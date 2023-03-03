@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { UserAuth } from "../Context/AuthContext";
-import { getDatabase, ref, onChildAdded } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
 
 function GroupMessages(props) {
 
@@ -9,6 +9,7 @@ function GroupMessages(props) {
     const [conversation, setConversation] = useState([]);
     const db = getDatabase();
     const groupsRef = ref(db, '/groupChats');
+    const [updateMessages, setUpdateMessages] = useState();
 
     useEffect(() => {
         onChildAdded(groupsRef, (data) => {
@@ -20,7 +21,10 @@ function GroupMessages(props) {
                 });
             }
         })
-    }, []);
+        onChildChanged(groupsRef, (data) => {
+          setUpdateMessages(data)
+        })
+    }, [updateMessages]);
 
     const inputRef = useRef(null);
     const SendMessage = () => {

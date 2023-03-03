@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { UserAuth } from "../Context/AuthContext";
-import { getDatabase, ref, onChildAdded } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
 
 function Messages(props) {
 
@@ -9,6 +9,7 @@ function Messages(props) {
   const [conversation, setConversation] = useState([]);
   const db = getDatabase();
   const messagesRef = ref(db, '/messages');
+  const [updateMessages, setUpdateMessages] = useState();
 
   useEffect(() => {
     onChildAdded(messagesRef, (data) => {
@@ -20,7 +21,11 @@ function Messages(props) {
         })
       }
     })
-  }, []);
+    onChildChanged(messagesRef, (data) => {
+      setUpdateMessages(data)
+    })
+  }, [updateMessages]);
+
 
   const inputRef = useRef(null);
   const SendMessage = () => {
