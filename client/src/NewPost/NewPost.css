@@ -43,8 +43,10 @@
     border: 0.1em solid #bbbbbb;
 }
 
-.post_button {
+.post_button,
+.removeInputedFileButton {
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     padding-inline: 1em;
+    margin-inline: 1em;
 }
