@@ -82,6 +82,11 @@ function Feed() {
         }
     }
 
+    const handlePostDelete = (postId) => {
+        setPosts((prevPosts) => prevPosts.filter((post) => post[3] !== postId));
+        setShowSettings("");
+    };
+
     return (
         <>
             {posts.map((AllPosts, index) => {
@@ -110,7 +115,12 @@ function Feed() {
                             </div>
                         }
 
-                        {showSettings === AllPosts[3] && <><div style={{ backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%' }}><PostSettings postID={AllPosts[3]} /></div></>}
+                        {showSettings === AllPosts[3] && (
+                            <div style={{ backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%' }}>
+                                <PostSettings postID={AllPosts[3]} onDelete={handlePostDelete} />
+                            </div>
+                        )}
+
                     </div>
                 )
             })}

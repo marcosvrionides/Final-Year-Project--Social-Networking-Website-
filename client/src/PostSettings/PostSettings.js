@@ -4,8 +4,10 @@ import './PostSettings.css'
 function PostSettings(props) {
 
   const postID = props.postID;
+  const onDelete = props.onDelete;
 
   const deletePost = () => {
+    onDelete(postID);
     fetch("/deletePost", {
       method: "POST",
       headers: {
