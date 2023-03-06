@@ -4,8 +4,11 @@ import MyChats from "./MyChats";
 import "./Messages.css";
 import UserSearch from "../Search/UserSearch.js";
 import MyGroupChats from "./MyGroupChats.js";
+import { UserAuth } from "../Context/AuthContext.js";
 
 function ChatList() {
+
+  const { user } = UserAuth();
 
   const [uid, setUid] = useState();
   const [showChat, setShowChat] = useState(false);
@@ -43,12 +46,17 @@ function ChatList() {
   return (
     <>
       <div className="messages_container">
-        <UserSearch selectedUser={handleSelectedUser} />
-        <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
-        {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats} />}
-        {showMyGroupChats && <MyGroupChats showMyChats={toggleMyChats} />}
-        {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}
-        {showChat && <LazyLoadingMessages uid={uid} />}
+        {user.emailVerified ? (
+          <>
+            <UserSearch selectedUser={handleSelectedUser} />
+            <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
+            {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats} />}
+            {showMyGroupChats && <MyGroupChats showMyChats={toggleMyChats} />}
+            {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}
+            {showChat && <LazyLoadingMessages uid={uid} />}
+          </>
+        ) : <strong>Please verify your email to send messages</strong>
+        }
       </div>
     </>
   )

@@ -29,7 +29,7 @@ function Home() {
 
     const { user } = UserAuth();
     useEffect(() => {
-        if (user == null) {
+        if (user === null) {
             navigate('/login');
         }
     }, [user])
@@ -73,13 +73,9 @@ function Home() {
                             {/*Middle part*/}
                             <div className="middlePart">
                                 {/*New post*/}
-                                {user.emailVerified &&
-                                    <>
-                                        <StickyBox offsetTop={100} offsetBottom={1000}>
-                                            <NewPost />
-                                        </StickyBox>
-                                    </>
-                                }
+                                <StickyBox offsetTop={100} offsetBottom={1000}>
+                                    <NewPost />
+                                </StickyBox>
                                 {/*Feed*/}
                                 <div style={{ marginTop: "100px" }}>
                                     <Feed />
@@ -89,7 +85,7 @@ function Home() {
                             {/*Right sidebar*/}
                             <div className="rightSidebar">
                                 <StickyBox offsetTop={100}>
-                                    {user.emailVerified && <UserList />}
+                                    <UserList />
                                     <CommunityDescription />
                                 </StickyBox>
                             </div>
@@ -103,7 +99,7 @@ function Home() {
                                 <StickyBox offsetTop={90}>
                                     <Profile />
                                     <br />
-                                    {user.emailVerified && <><UserList /><br /></>}
+                                    <UserList /><br />
                                     <CommunitiesSideBar />
                                 </StickyBox>
                             </div>
@@ -111,13 +107,9 @@ function Home() {
                             {/*Middle part*/}
                             <div className="middlePart">
                                 {/*New post*/}
-                                {user.emailVerified &&
-                                    <>
-                                        <StickyBox offsetTop={90} offsetBottom={1000}>
-                                            <NewPost />
-                                        </StickyBox>
-                                    </>
-                                }
+                                <StickyBox offsetTop={90} offsetBottom={1000}>
+                                    <NewPost />
+                                </StickyBox>
                                 {/*Feed*/}
                                 <div style={{ marginTop: "90px" }}>
                                     <Feed />
@@ -135,21 +127,17 @@ function Home() {
                             >
                                 <>
                                     <div className="smallScreenSidebar">
-                                        {user.emailVerified && <UserList />}
+                                        <UserList />
                                         <CommunitiesSideBar />
                                         <a className="smallScreenLogoutButton" href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
                                     </div>
                                 </>
                             </CSSTransition>
                             {!toggle_left_sidebar &&
-                                <div style={{width: '100%'}}>
-                                    {user.emailVerified && (
-                                        <>
-                                            <StickyBox offsetTop={80} offsetBottom={1000}>
-                                                <NewPost style={{zindex: 1}}/>
-                                            </StickyBox>
-                                        </>
-                                    )}
+                                <div style={{ width: '100%' }}>
+                                    <StickyBox offsetTop={80} offsetBottom={1000}>
+                                        <NewPost style={{ zindex: 1 }} />
+                                    </StickyBox>
                                     <div style={{ marginTop: "80px" }}>
                                         <Feed />
                                     </div>

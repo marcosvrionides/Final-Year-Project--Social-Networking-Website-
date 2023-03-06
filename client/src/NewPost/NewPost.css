@@ -10,7 +10,6 @@
 .post_content {
     border-radius: 1em;
     width: 100%;
-    margin-bottom: 3%;
     background-color: #ffffff;
     border: 0.1em solid #bbbbbb;
     padding: 0.5em;
@@ -30,6 +29,9 @@
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     transition: background-color 0.2s;
+    flex: 1;
+    margin-right: 1em;
+    min-width: none;
 }
 
 .community_input:hover {
@@ -43,10 +45,21 @@
     border: 0.1em solid #bbbbbb;
 }
 
-.post_button,
-.removeInputedFileButton {
+.post_button {
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     padding-inline: 1em;
-    margin-inline: 1em;
+}
+
+.removeInputedFileButton {
+    background-color: #eeeeee;
+    color: #bbbbbb;
+    border-radius: 1em;
+    border: 0.1em solid #bbbbbb;
+    padding-inline: 0.5em;
+    margin-left: 1em;
+}
+
+.file_input {
+    max-width: 65%;
 }
