@@ -10,7 +10,14 @@ function AllComments(props) {
 
     useEffect(() => {
         onChildAdded(commentsRef, (snapshot) => {
-            setComments((comments) => [...comments, { commentID: snapshot.key, commenter: snapshot.val().commenter, comment: snapshot.val().comment, date: snapshot.val().date }]);
+            setComments((comments) => [...comments,
+                {
+                    commentID: snapshot.key,
+                    commenter: snapshot.val().commenter,
+                    comment: snapshot.val().comment,
+                    date: snapshot.val().date
+                }
+            ]);
         })
     }, []);
     
