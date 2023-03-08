@@ -85,7 +85,8 @@ router.post('/sendMessage', async function (req, res) {
       fromUid: req.body.fromUid,
       fromDisplayName: req.body.fromDisplayName,
       to: req.body.to,
-      message: req.body.message
+      message: req.body.message,
+      timestamp: admin.database.ServerValue.TIMESTAMP
     }
   );
   res.sendStatus(200);
@@ -98,7 +99,8 @@ router.post('/sendGroupMessage', async function (req, res) {
     {
       fromUid: req.body.fromUid,
       fromDisplayName: req.body.fromDisplayName,
-      message: req.body.message
+      message: req.body.message,
+      timestamp: admin.database.ServerValue.TIMESTAMP
     }
   );
   res.sendStatus(200);

@@ -16,7 +16,7 @@ function Messages(props) {
       setConversation([]);
       const user1 = data.key.substring(0, Math.floor(data.key.length / 2));
       const user2 = data.key.substring(Math.floor(data.key.length / 2));
-      if (((user1 === user.uid) && (user2 === props.uid)) || ((user2 === user.uid) && (user1 === props.uid))) {
+      if ((user1 === user.uid && user2 === props.uid) || (user2 === user.uid && user1 === props.uid)) {
         data.forEach(message => {
           setConversation((conversation) => [...conversation, message.val()])
         })
@@ -54,32 +54,45 @@ function Messages(props) {
   return (
     <>
       <div className="chat_container" ref={messagesContainerRef}>
-        {conversation.map((AllMessages, index) => {
-          if (AllMessages.fromUid === user.uid) {
-            return (
-              <>
-                <div className="sent_message">
-                  {AllMessages.message}
+        {conversation.map((message, index) => {
+          const isSentByCurrentUser = message.fromUid === user.uid;
+          const newMessageDate = new Date(message.timestamp).toLocaleDateString();
+          const prevMessageDate = index > 0 ? new Date(conversation[index - 1].timestamp).toLocaleDateString() : null;
+          const showDate = prevMessageDate !== newMessageDate;
+          return (
+            <div key={index}>
+              {showDate && (<div style={{ textAlign: "center", marginBottom: "10px" }}>{newMessageDate}</div>)}
+              <div className={isSentByCurrentUser ? "sent_message" : "received_message"}>
+                {!isSentByCurrentUser && (
+                  <><span style={{ fontSize: "12px", color: "grey" }}>{message.fromDisplayName}</span><br /></>
+                )}
+                <div style={{ display: "flex", flexDirection: "column", alignItems: isSentByCurrentUser ? "flex-end" : "flex-start" }}>
+                  <span style={{ marginBottom: "4px" }}>{message.message}</span>
+                  <span style={{ fontSize: "12px", color: "grey", alignSelf: "flex-end" }}>{new Date(message.timestamp).toLocaleTimeString([], { hour12: false }).substring(0, 5)}</span>
                 </div>
-              </>
-            )
-          } else {
-            return (
-              <>
-                <div className="received_message">
-                  <span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.fromDisplayName}</span><br />
-                  {AllMessages.message}
-                </div>
-              </>
-            )
-          }
+              </div>
+            </div>
+          );
         })}
-      </div><br />
+      </div>
+      <br />
       <div className="send_message_input">
-        <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => { if (e.key === 'Enter') { SendMessage() } }} /> <button className="send_button" onClick={SendMessage} >send</button >
+        <input
+          className="message"
+          ref={inputRef}
+          placeholder="message..."
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              SendMessage();
+            }
+          }}
+        />{" "}
+        <button className="send_button" onClick={SendMessage}>
+          send
+        </button>{" "}
       </div>
     </>
-  )
+  );
 }
 
-export default Messages
+export default Messages;
