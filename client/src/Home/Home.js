@@ -54,97 +54,99 @@ function Home() {
     if (user) {
         return (
             <>
-                {/*Header*/}
-                <div className="NavigationBar">
-                    <Navigationbar onChange={handleClick} />
-                </div>
-                {/*Home page*/}
-                <div style={{ display: "flex", justifyContent: "center" }}>
-                    {windowWidth > 1000 && (
-                        <>
-                            {/*Left sidebar*/}
-                            <div className="leftSidebar">
-                                <StickyBox offsetTop={100}>
-                                    <Profile />
-                                    <CommunitiesSideBar />
-                                </StickyBox>
-                            </div>
-
-                            {/*Middle part*/}
-                            <div className="middlePart">
-                                {/*New post*/}
-                                <StickyBox offsetTop={100} offsetBottom={1000}>
-                                    <NewPost />
-                                </StickyBox>
-                                {/*Feed*/}
-                                <div style={{ marginTop: "100px" }}>
-                                    <Feed />
-                                </div>
-                            </div>
-
-                            {/*Right sidebar*/}
-                            <div className="rightSidebar">
-                                <StickyBox offsetTop={100}>
-                                    <UserList />
-                                    <CommunityDescription />
-                                </StickyBox>
-                            </div>
-                        </>
-                    )}
-
-                    {windowWidth <= 1000 && windowWidth > 600 && (
-                        <>
-                            {/*Left sidebar*/}
-                            <div className="leftSidebar">
-                                <StickyBox offsetTop={90}>
-                                    <Profile />
-                                    <br />
-                                    <UserList /><br />
-                                    <CommunitiesSideBar />
-                                </StickyBox>
-                            </div>
-
-                            {/*Middle part*/}
-                            <div className="middlePart">
-                                {/*New post*/}
-                                <StickyBox offsetTop={90} offsetBottom={1000}>
-                                    <NewPost />
-                                </StickyBox>
-                                {/*Feed*/}
-                                <div style={{ marginTop: "90px" }}>
-                                    <Feed />
-                                </div>
-                            </div>
-                        </>
-                    )}
-
-                    {windowWidth <= 600 && (
-                        <>
-                            <CSSTransition
-                                in={toggle_left_sidebar}
-                                timeout={1000}
-                                classNames="menu-transition"
-                            >
-                                <>
-                                    <div className="smallScreenSidebar">
-                                        <UserList />
+                <div className="body">
+                    {/*Header*/}
+                    <div className="NavigationBar">
+                        <Navigationbar onChange={handleClick} />
+                    </div>
+                    {/*Home page*/}
+                    <div style={{ display: "flex", justifyContent: "center" }}>
+                        {windowWidth > 1000 && (
+                            <>
+                                {/*Left sidebar*/}
+                                <div className="leftSidebar">
+                                    <StickyBox offsetTop={100}>
+                                        <Profile />
                                         <CommunitiesSideBar />
-                                        <a className="smallScreenLogoutButton" href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
-                                    </div>
-                                </>
-                            </CSSTransition>
-                            {!toggle_left_sidebar &&
-                                <div style={{ width: '100%' }}>
-                                    <StickyBox offsetTop={80} offsetBottom={1000}>
-                                        <NewPost style={{ zindex: 1 }} />
                                     </StickyBox>
-                                    <div style={{ marginTop: "80px" }}>
+                                </div>
+
+                                {/*Middle part*/}
+                                <div className="middlePart">
+                                    {/*New post*/}
+                                    <StickyBox offsetTop={100} offsetBottom={1000}>
+                                        <NewPost />
+                                    </StickyBox>
+                                    {/*Feed*/}
+                                    <div style={{ marginTop: "100px" }}>
                                         <Feed />
                                     </div>
                                 </div>
-                            }
-                        </>
-                    )}
+
+                                {/*Right sidebar*/}
+                                <div className="rightSidebar">
+                                    <StickyBox offsetTop={100}>
+                                        <UserList />
+                                        <CommunityDescription />
+                                    </StickyBox>
+                                </div>
+                            </>
+                        )}
+
+                        {windowWidth <= 1000 && windowWidth > 600 && (
+                            <>
+                                {/*Left sidebar*/}
+                                <div className="leftSidebar">
+                                    <StickyBox offsetTop={90}>
+                                        <Profile />
+                                        <br />
+                                        <UserList /><br />
+                                        <CommunitiesSideBar />
+                                    </StickyBox>
+                                </div>
+
+                                {/*Middle part*/}
+                                <div className="middlePart">
+                                    {/*New post*/}
+                                    <StickyBox offsetTop={90} offsetBottom={1000}>
+                                        <NewPost />
+                                    </StickyBox>
+                                    {/*Feed*/}
+                                    <div style={{ marginTop: "90px" }}>
+                                        <Feed />
+                                    </div>
+                                </div>
+                            </>
+                        )}
+
+                        {windowWidth <= 600 && (
+                            <>
+                                <CSSTransition
+                                    in={toggle_left_sidebar}
+                                    timeout={1000}
+                                    classNames="menu-transition"
+                                >
+                                    <>
+                                        <div className="smallScreenSidebar">
+                                            <UserList />
+                                            <CommunitiesSideBar />
+                                            <a className="smallScreenLogoutButton" href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
+                                        </div>
+                                    </>
+                                </CSSTransition>
+                                {!toggle_left_sidebar &&
+                                    <div style={{ width: '100%' }}>
+                                        <StickyBox offsetTop={80} offsetBottom={1000}>
+                                            <NewPost style={{ zindex: 1 }} />
+                                        </StickyBox>
+                                        <div style={{ marginTop: "80px" }}>
+                                            <Feed />
+                                        </div>
+                                    </div>
+                                }
+                            </>
+                        )}
+                    </div>
                 </div>
             </>
         )

@@ -5,6 +5,22 @@ import "./Communities.css"
 import { UserAuth } from "../Context/AuthContext.js";
 
 const CommunitiesSideBar = () => {
+
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        const storedDarkMode = localStorage.getItem('isDarkMode');
+        setIsDarkMode(storedDarkMode === 'true');
+    }, [])
+
+    useEffect(() => {
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDarkMode]);
+
     const db = getDatabase();
     const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);

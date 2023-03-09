@@ -1,10 +1,26 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import AllComments from "./AllComments";
 import "./Comments.css";
 import { UserAuth } from "../Context/AuthContext";
 
-function CommentSection(props) {
-    const {user} = UserAuth();
+const CommentSection = (props) => {
+
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        const storedDarkMode = localStorage.getItem('isDarkMode');
+        setIsDarkMode(storedDarkMode === 'true');
+    }, [])
+
+    useEffect(() => {
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDarkMode]);
+
+    const { user } = UserAuth();
 
     const inputRef = useRef(null);
     const [commentsUpdated, setCommentsUpdated] = useState(true);
@@ -28,7 +44,6 @@ function CommentSection(props) {
         }
         inputRef.current.value = "";
 
-        // trigger a re-render of the AllComments component
         setCommentsUpdated(false);
         setTimeout(() => setCommentsUpdated(true), 500);
     }

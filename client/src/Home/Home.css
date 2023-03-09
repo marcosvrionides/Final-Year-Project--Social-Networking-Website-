@@ -1,3 +1,9 @@
+@import url('../DarkMode.css');
+
+.body {
+    background-color: var(--secondary-background-color);
+}
+
 .NavigationBar {
     position: fixed;
     width: 100%;

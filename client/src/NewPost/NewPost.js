@@ -3,7 +3,7 @@ import "./NewPost.css"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { UserAuth } from "../Context/AuthContext";
 
-function NewPost() {
+const NewPost = () => {
 
     const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -13,7 +13,6 @@ function NewPost() {
     }, [])
 
     useEffect(() => {
-        console.log(isDarkMode)
         if (isDarkMode) {
             document.documentElement.classList.add('dark');
         } else {

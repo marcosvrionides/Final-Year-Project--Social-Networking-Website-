@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import "./Comments.css";
 
-function AllComments(props) {
+const AllComments = (props) => {
 
     const db = getDatabase();
     const commentsRef = ref(db, '/comments/' + props.postID);

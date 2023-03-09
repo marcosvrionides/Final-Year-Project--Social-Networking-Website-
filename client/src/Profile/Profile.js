@@ -5,6 +5,21 @@ import { UserAuth } from '../Context/AuthContext'
 
 function Profile(props) {
 
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        const storedDarkMode = localStorage.getItem('isDarkMode');
+        setIsDarkMode(storedDarkMode === 'true');
+    }, [])
+
+    useEffect(() => {
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDarkMode]);
+
     const userID = props.userID;
     const { user } = UserAuth();
 

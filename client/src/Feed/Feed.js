@@ -7,7 +7,7 @@ import "../App.css"
 import { UserAuth } from '../Context/AuthContext';
 import PostSettings from '../PostSettings/PostSettings';
 
-function Feed() {
+const Feed = () => {
 
     const [isDarkMode, setIsDarkMode] = useState(false);
     
@@ -17,7 +17,6 @@ function Feed() {
     }, [])
 
     useEffect(() => {
-        console.log(isDarkMode)
         if (isDarkMode) {
             document.documentElement.classList.add('dark');
         } else {

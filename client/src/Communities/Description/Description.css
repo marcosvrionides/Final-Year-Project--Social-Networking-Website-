@@ -1,10 +1,13 @@
+@import url('../../DarkMode.css');
+
 .description_container {
     border-radius: 1em;
-    border: 0.1em solid #bbbbbb;
+    border: var(--border);
     padding: 2%;
-    background-color: #ffffff;
+    background-color: var(--background-color);
+    color: var(--text-color);
     margin: 3%;
-    box-shadow: 0px 0px 50px rgb(180, 180, 180);
+    box-shadow: var(--box-shadow);
 }
 
 #description_name {
@@ -16,6 +19,6 @@
 }
 
 #description_creator {
-    color: grey;
+    color: var(--sub-text-color);
 }
 

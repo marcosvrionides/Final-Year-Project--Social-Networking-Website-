@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import LazyLoadingMessages from "./LazyLoadingMessages.js";
 import MyChats from "./MyChats";
 import "./Messages.css";
@@ -7,6 +7,21 @@ import MyGroupChats from "./MyGroupChats.js";
 import { UserAuth } from "../Context/AuthContext.js";
 
 function ChatList() {
+
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+      const storedDarkMode = localStorage.getItem('isDarkMode');
+      setIsDarkMode(storedDarkMode === 'true');
+  }, [])
+
+  useEffect(() => {
+      if (isDarkMode) {
+          document.documentElement.classList.add('dark');
+      } else {
+          document.documentElement.classList.remove('dark');
+      }
+  }, [isDarkMode]);
 
   const { user } = UserAuth();
 
@@ -48,7 +63,7 @@ function ChatList() {
       <div className="messages_container">
         {user.emailVerified ? (
           <>
-            <UserSearch selectedUser={handleSelectedUser} />
+            <div style={{marginBottom: '1%'}}><UserSearch selectedUser={handleSelectedUser} /></div>
             <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
             {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats} />}
             {showMyGroupChats && <MyGroupChats showMyChats={toggleMyChats} />}

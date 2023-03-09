@@ -1,10 +1,24 @@
-import React from 'react';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState }from 'react';
 import "./Description.css";
 import { useParams } from 'react-router-dom';
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 
 function Description() {
+
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+      const storedDarkMode = localStorage.getItem('isDarkMode');
+      setIsDarkMode(storedDarkMode === 'true');
+  }, [])
+
+  useEffect(() => {
+      if (isDarkMode) {
+          document.documentElement.classList.add('dark');
+      } else {
+          document.documentElement.classList.remove('dark');
+      }
+  }, [isDarkMode]);
 
   const urlparams = useParams();
 

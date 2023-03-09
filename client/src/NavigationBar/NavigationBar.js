@@ -1,9 +1,24 @@
 import './NavigationBar.css';
-import React, { useState, Component } from 'react';
+import React, { useState, useEffect, Component } from 'react';
 import { UserAuth } from '../Context/AuthContext';
 import UserSearch from '../Search/UserSearch';
 
 function Navigationbar(props) {
+
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const storedDarkMode = localStorage.getItem('isDarkMode');
+    setIsDarkMode(storedDarkMode === 'true');
+  }, [])
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
 
   const { logOut } = UserAuth();
 
@@ -33,7 +48,7 @@ function Navigationbar(props) {
       <a className='flex_child' id='home' href='/home'>
         <button className='homepage_button'>Home</button>
       </a>
-      <a style={{flex: 1}} href={accountUrl}>
+      <a style={{ flex: 1 }} href={accountUrl}>
         <UserSearch selectedUser={handleSelectedUser} />
       </a>
       <a className='flex_child' id='logout' href="/login">
