@@ -1,14 +1,13 @@
-body {
-    background-color: #eff1f3;
-}
+@import url('./DarkMode.css');
 
 .feed {
     margin: 3%;
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     padding: 2%;
-    background-color: #ffffff;
-    box-shadow: 0px 0px 50px rgb(180, 180, 180);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    box-shadow: var(--box-shadow);
 }
 
 .verification_screen {
@@ -50,7 +49,8 @@ body {
     transform: translateY(-115%);
 }
 
-.post_settings_button{
+.post_settings_button {
     border: none;
-    background-color: white;
+    background-color: var(--background-color);
+    color: var(--text-color);
 }

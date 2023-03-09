@@ -4,6 +4,23 @@ import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { UserAuth } from "../Context/AuthContext";
 
 function NewPost() {
+
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        const storedDarkMode = localStorage.getItem('isDarkMode');
+        setIsDarkMode(storedDarkMode === 'true');
+    }, [])
+
+    useEffect(() => {
+        console.log(isDarkMode)
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDarkMode]);
+
     const { user } = UserAuth();
 
     const [content, setContent] = useState(""); //content inputed by user

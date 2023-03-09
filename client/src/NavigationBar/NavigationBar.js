@@ -16,7 +16,7 @@ function Navigationbar(props) {
   }
 
   const [toggle_left_sidebar, set_toggle_left_sidebar] = useState(false);
-  const handleClick = () => {
+  const handleMenuButtonClick = () => {
     set_toggle_left_sidebar(!toggle_left_sidebar);
     props.onChange(toggle_left_sidebar);
   }
@@ -30,7 +30,7 @@ function Navigationbar(props) {
 
   return (
     <div className='navbar_container'>
-      <a className='flex_child' href='/home'>
+      <a className='flex_child' id='home' href='/home'>
         <button className='homepage_button'>Home</button>
       </a>
       <a style={{flex: 1}} href={accountUrl}>
@@ -39,8 +39,11 @@ function Navigationbar(props) {
       <a className='flex_child' id='logout' href="/login">
         <button className='logout_button' onClick={handleSignOut}>Logout</button>
       </a>
-      <a className='flex_child'>
-        <button className='menu_button' onClick={handleClick}>Menu</button>
+      <a className='flex_child' id='menu'>
+        <button className='menu_button' onClick={handleMenuButtonClick}>Menu</button>
+      </a>
+      <a className='flex_child' id='settings' href='/settings'>
+        <button className='settings_button'>Settings</button>
       </a>
     </div>
   );

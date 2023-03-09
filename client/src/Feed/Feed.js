@@ -8,6 +8,23 @@ import { UserAuth } from '../Context/AuthContext';
 import PostSettings from '../PostSettings/PostSettings';
 
 function Feed() {
+
+    const [isDarkMode, setIsDarkMode] = useState(false);
+    
+    useEffect(() => {
+        const storedDarkMode = localStorage.getItem('isDarkMode');
+        setIsDarkMode(storedDarkMode === 'true');
+    }, [])
+
+    useEffect(() => {
+        console.log(isDarkMode)
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDarkMode]);
+
     const db = getDatabase();
     const postsRef = ref(db, '/posts');
     const [posts, setPosts] = useState([]);
