@@ -3,7 +3,7 @@ import { UserAuth } from "../Context/AuthContext";
 import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
 import { AiOutlineSend } from 'react-icons/ai';
 
-function Messages(props) {
+const Messages = (props) => {
 
   const { user } = UserAuth();
 
@@ -14,7 +14,6 @@ function Messages(props) {
 
   useEffect(() => {
     onChildAdded(messagesRef, (data) => {
-      setConversation([]);
       const user1 = data.key.substring(0, Math.floor(data.key.length / 2));
       const user2 = data.key.substring(Math.floor(data.key.length / 2));
       if ((user1 === user.uid && user2 === props.uid) || (user2 === user.uid && user1 === props.uid)) {
@@ -87,10 +86,8 @@ function Messages(props) {
               SendMessage();
             }
           }}
-        />{" "}
-        <button className="send_button" onClick={SendMessage}>
-          <AiOutlineSend />
-        </button>{" "}
+        />
+        <button className="send_button" onClick={SendMessage}><AiOutlineSend /></button>
       </div>
     </>
   );
