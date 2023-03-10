@@ -2,6 +2,8 @@ import './NavigationBar.css';
 import React, { useState, useEffect, Component } from 'react';
 import { UserAuth } from '../Context/AuthContext';
 import UserSearch from '../Search/UserSearch';
+import { FiSettings, FiMenu } from 'react-icons/fi';
+import { BiLogOut, BiHomeAlt2 } from 'react-icons/bi';
 
 function Navigationbar(props) {
 
@@ -46,19 +48,19 @@ function Navigationbar(props) {
   return (
     <div className='navbar_container'>
       <a className='flex_child' id='home' href='/home'>
-        <button className='homepage_button'>Home</button>
+        <button className='homepage_button'><BiHomeAlt2 /><br />Home</button>
       </a>
       <a style={{ flex: 1 }} href={accountUrl}>
         <UserSearch selectedUser={handleSelectedUser} />
       </a>
       <a className='flex_child' id='logout' href="/login">
-        <button className='logout_button' onClick={handleSignOut}>Logout</button>
+        <button className='logout_button' onClick={handleSignOut}><BiLogOut /><br />Logout</button>
       </a>
       <a className='flex_child' id='menu'>
-        <button className='menu_button' onClick={handleMenuButtonClick}>Menu</button>
+        <button className='menu_button' onClick={handleMenuButtonClick}><FiMenu /></button>
       </a>
       <a className='flex_child' id='settings' href='/settings'>
-        <button className='settings_button'>Settings</button>
+        <button className='settings_button'><FiSettings /><br />Settings</button>
       </a>
     </div>
   );

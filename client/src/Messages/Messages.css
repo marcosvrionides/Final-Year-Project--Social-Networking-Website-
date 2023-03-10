@@ -89,15 +89,14 @@
 }
 
 .send_button {
-    border-radius: 1em;
-    border: 0.1em solid #bbbbbb;
+    border: none;
     margin-right: 0.5em;
-    background-color: #eaf0de;
+    background-color: transparent;
 }
 
 .back_button {
-    border-radius: 1em;
-    border: 0.1em solid #bbbbbb;
+    border: none;
+    background-color: transparent;
     margin: 0.5em;
     padding-inline: 1em;
 }

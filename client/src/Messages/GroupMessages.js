@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { UserAuth } from "../Context/AuthContext";
 import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
+import { AiOutlineSend } from 'react-icons/ai';
 
 function GroupMessages(props) {
 
@@ -76,7 +77,7 @@ function GroupMessages(props) {
                 })}
             </div><br />
             <div className="send_message_input">
-                <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => { if (e.key === 'Enter') { SendMessage() } }} /> <button className="send_button" onClick={SendMessage} >send</button >
+                <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => { if (e.key === 'Enter') { SendMessage() } }} /> <button className="send_button" onClick={SendMessage} ><AiOutlineSend /></button >
             </div>
         </>
     )

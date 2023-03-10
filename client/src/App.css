@@ -54,3 +54,15 @@
     background-color: var(--background-color);
     color: var(--text-color);
 }
+
+.like_button, .comments_button, .close_comments_button {
+    border: none;
+    color: var(--text-color);
+    background-color: transparent;
+}
+
+.close_comments_button {
+    position: absolute;
+    right: 5%;
+    top: 1%;
+}

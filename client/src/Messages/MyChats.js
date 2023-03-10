@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import LazyLoadingMessages from "./LazyLoadingMessages";
 import { UserAuth } from "../Context/AuthContext";
+import { BiArrowBack } from 'react-icons/bi';
 
 function MyChats( {showMyGroupChats} ) {
 
@@ -85,7 +86,7 @@ function MyChats( {showMyGroupChats} ) {
                     ))}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
                 </>
-                : <button className="back_button" onClick={() => handleClick({})}>Close</button>
+                : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
             }
             {showChat && <LazyLoadingMessages uid={uid} />}
         </>

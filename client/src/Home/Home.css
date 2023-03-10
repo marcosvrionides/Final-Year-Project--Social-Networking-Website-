@@ -43,6 +43,10 @@
 
 #logoutButton {
     margin: auto;
+    background-color: var(--background-color);
+    border: var(--border);
+    border-radius: 1em;
+    color: var(--text-color);
 }
 
 /* menu enter */

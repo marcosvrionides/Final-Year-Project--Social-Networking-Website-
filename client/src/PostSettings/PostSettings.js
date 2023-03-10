@@ -1,5 +1,5 @@
-import React from 'react'
-import './PostSettings.css'
+import React from 'react';
+import './PostSettings.css';
 
 function PostSettings(props) {
 

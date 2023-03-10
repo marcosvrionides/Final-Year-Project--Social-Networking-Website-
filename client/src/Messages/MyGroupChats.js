@@ -1,17 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { getDatabase, ref, onChildAdded, onValue } from "firebase/database";
+import { getDatabase, ref, onValue } from "firebase/database";
 import LazyLoadingGroupMessages from "./LazyLoadingGroupMessages";
 import { UserAuth } from "../Context/AuthContext";
+import { BiArrowBack } from 'react-icons/bi';
 
-function MyGroupChats({ showMyChats }) {
+const MyGroupChats = ({ showMyChats }) => {
     const { user } = UserAuth();
     const db = getDatabase();
-    const messagesRef = ref(db, '/messages');
     const groupChatsRef = ref(db, '/groupChats');
     const [groupChats, setGroupChats] = useState([])
-    const [messages, setMessages] = useState([]);
-    const [cleanedMessages, setCleanedMessages] = useState([]);
-    const [showAll, setShowAll] = useState(false);
 
     useEffect(() => {
         if (user != null) {
@@ -30,28 +27,6 @@ function MyGroupChats({ showMyChats }) {
             });
         }
     }, [user]);
-
-    useEffect(() => {
-        if (user != null) {
-            onChildAdded(messagesRef, (data) => {
-                if ((data.val().from) === user.email) {
-                    setMessages((messages) => [...messages, data.val().to]);
-                } else if ((data.val().to) === user.email) {
-                    setMessages((messages) => [...messages, data.val().from]);
-                }
-            })
-        }
-    }, [user]);
-
-    useEffect(() => {
-        let cleanedMessages = [];
-        for (let i = 0; i < messages.length; i++) {
-            if (!cleanedMessages.includes(messages[i])) {
-                cleanedMessages = [messages[i], ...cleanedMessages];
-            }
-        }
-        setCleanedMessages(cleanedMessages);
-    }, [messages])
 
     const [groupID, setGroupID] = useState();
     const [showChat, setShowChat] = useState(false);
@@ -78,7 +53,7 @@ function MyGroupChats({ showMyChats }) {
                         </div>
                     ))}
                 </>
-                : <button className="back_button" onClick={() => handleClick({})}>Close</button>
+                : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
             }
             {showChat && <LazyLoadingGroupMessages groupID={groupID} />}
         </>

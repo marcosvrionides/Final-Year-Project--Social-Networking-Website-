@@ -114,7 +114,7 @@ const NewPost = () => {
                                 <div className='post_community'>
                                     <div style={{ display: 'flex', justifyContent: 'space-around' }}>
                                         <input className='community_input' placeholder="Add to a community?..." type="text" value={communityInput} onChange={searchCommunities} />
-                                        <input className='post_button' type="submit" value={"Post"} /> <br />
+                                        <input className='post_button' type="submit" value={"Post"}></input><br />
                                     </div>
                                     {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
                                         return (

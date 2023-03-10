@@ -6,11 +6,14 @@ import CommentSection from '../Comments/CommentSection';
 import "../App.css"
 import { UserAuth } from '../Context/AuthContext';
 import PostSettings from '../PostSettings/PostSettings';
+import { AiOutlineClose } from 'react-icons/ai';
+import { FaRegComment } from 'react-icons/fa';
+import { CiMenuKebab } from 'react-icons/ci';
 
 const Feed = () => {
 
     const [isDarkMode, setIsDarkMode] = useState(false);
-    
+
     useEffect(() => {
         const storedDarkMode = localStorage.getItem('isDarkMode');
         setIsDarkMode(storedDarkMode === 'true');
@@ -74,21 +77,6 @@ const Feed = () => {
         setCommentsToggle((current) => (!current))
     }
 
-    useEffect(() => {
-        const handleClickOutsideCommentSection = (e) => {
-            if (commentSectionRef.current && !commentSectionRef.current.contains(e.target) && e.target.tagName !== 'BUTTON') {
-                setCommentsToggle(false);
-            }
-        }
-        if (commentsToggle) {
-            document.addEventListener('click', handleClickOutsideCommentSection)
-        }
-
-        return () => {
-            document.removeEventListener('click', handleClickOutsideCommentSection);
-        };
-    }, [commentsToggle])
-
     const [showSettings, setShowSettings] = useState("");
     const toggleSettings = (e) => {
         if (showSettings.length > 0) {
@@ -110,7 +98,11 @@ const Feed = () => {
                     <div key={index} className='feed'>
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <p>{AllPosts[2]} / {AllPosts[1]}</p>{user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}>...</button>}
+                                <div>
+                                    {AllPosts[2] && <>{AllPosts[2]}<br /></>}
+                                    {AllPosts[1]}
+                                </div>
+                                {user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}><CiMenuKebab /></button>}
                             </div>
                             <h2>{AllPosts[0]}</h2>
                             {(
@@ -123,10 +115,11 @@ const Feed = () => {
                                 ) : null
                                 )
                             )}
-                            <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button onClick={() => handleClick(index)}>Comments</button>
+                            <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /></button>
                         </div>
                         {commentsToggle && index === postIndex &&
                             <div className='comments-master-container' ref={commentSectionRef}>
+                                <button className='close_comments_button' onClick={() => setCommentsToggle(!commentsToggle)}><AiOutlineClose /></button>
                                 <CommentSection postID={AllPosts[3]} />
                             </div>
                         }

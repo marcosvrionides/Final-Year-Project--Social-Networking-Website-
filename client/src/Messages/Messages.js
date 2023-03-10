@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { UserAuth } from "../Context/AuthContext";
 import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
+import { AiOutlineSend } from 'react-icons/ai';
 
 function Messages(props) {
 
@@ -88,7 +89,7 @@ function Messages(props) {
           }}
         />{" "}
         <button className="send_button" onClick={SendMessage}>
-          send
+          <AiOutlineSend />
         </button>{" "}
       </div>
     </>
