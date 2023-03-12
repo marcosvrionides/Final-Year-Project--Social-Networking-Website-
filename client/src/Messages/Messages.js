@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { UserAuth } from "../Context/AuthContext";
-import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged, update } from "firebase/database";
 import { AiOutlineSend } from 'react-icons/ai';
 
 const Messages = (props) => {
@@ -18,6 +18,10 @@ const Messages = (props) => {
       const user2 = data.key.substring(Math.floor(data.key.length / 2));
       if ((user1 === user.uid && user2 === props.uid) || (user2 === user.uid && user1 === props.uid)) {
         data.forEach(message => {
+          if (message.val().fromUid !== user.uid) {
+            const readReceiptRef = ref(db, `/messages/${data.key}/${message.key}/`);
+            update(readReceiptRef, { read: 'read' });
+          }
           setConversation((conversation) => [...conversation, message.val()])
         })
       }
@@ -68,7 +72,10 @@ const Messages = (props) => {
                 )}
                 <div style={{ display: "flex", flexDirection: "column", alignItems: isSentByCurrentUser ? "flex-end" : "flex-start" }}>
                   <span style={{ marginBottom: "4px" }}>{message.message}</span>
-                  <span style={{ fontSize: "12px", color: "grey", alignSelf: "flex-end" }}>{new Date(message.timestamp).toLocaleTimeString([], { hour12: false }).substring(0, 5)}</span>
+                  <span style={{ fontSize: "12px", color: "grey", alignSelf: "flex-end" }}>
+                    {new Date(message.timestamp).toLocaleTimeString([], { hour12: false }).substring(0, 5)}
+                    {isSentByCurrentUser && ' | '.concat(message.read)}
+                  </span>
                 </div>
               </div>
             </div>

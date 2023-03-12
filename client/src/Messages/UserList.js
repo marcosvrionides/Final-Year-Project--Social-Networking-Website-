@@ -65,7 +65,7 @@ function ChatList() {
           <>
             <div style={{marginBottom: '1%'}}><UserSearch selectedUser={handleSelectedUser} /></div>
             <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
-            {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats} />}
+            {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats}/>}
             {showMyGroupChats && <MyGroupChats showMyChats={toggleMyChats} />}
             {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}
             {showChat && <LazyLoadingMessages uid={uid} />}

@@ -4,7 +4,7 @@ import LazyLoadingMessages from "./LazyLoadingMessages";
 import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
 
-function MyChats( {showMyGroupChats} ) {
+function MyChats(props) {
 
     const { user } = UserAuth();
     const db = getDatabase();
@@ -19,6 +19,12 @@ function MyChats( {showMyGroupChats} ) {
                 data.forEach(message => {
                     if ((message.val().fromUid) === user.uid) {
                         setMessages((messages) => [...messages, message.val().to]);
+
+                        // const messageRef = ref(db, `/messages/${data.key}/${message.key}/`);
+                        // if (showChat) {
+                        //     console.log('test')
+                        //     update(messageRef, { read: delivery });
+                        // }
                     } else if ((message.val().to) === user.uid) {
                         setMessages((messages) => [...messages, message.val().fromUid]);
                     }
@@ -43,9 +49,9 @@ function MyChats( {showMyGroupChats} ) {
     const [showUsers, setShowUsers] = useState(true);
     const handleClick = (chatWith) => {
         if (!(chatWith.length > 0)) {
-            showMyGroupChats(true)
+            props.showMyGroupChats(true)
         } else {
-            showMyGroupChats(false);
+            props.showMyGroupChats(false);
         }
         setShowChat(current => !current);
         setUid(chatWith);
@@ -88,7 +94,7 @@ function MyChats( {showMyGroupChats} ) {
                 </>
                 : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
             }
-            {showChat && <LazyLoadingMessages uid={uid} />}
+            {showChat && <LazyLoadingMessages uid={uid} read={true} />}
         </>
     )
 }
