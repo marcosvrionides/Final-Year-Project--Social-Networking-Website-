@@ -36,16 +36,22 @@
     margin-inline: 1%;
 }
 
-.smallScreenLogoutButton {
-    width: 100%;
+.additional_buttons {
     display: flex;
+    justify-content: center;
+    
 }
 
 #logoutButton {
-    margin: auto;
     background-color: var(--background-color);
     border: var(--border);
     border-radius: 1em;
+    color: var(--text-color);
+}
+
+#settingsButton {
+    background-color: transparent;
+    border: none;
     color: var(--text-color);
 }
 

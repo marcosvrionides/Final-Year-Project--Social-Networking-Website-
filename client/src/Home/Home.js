@@ -12,6 +12,7 @@ import "./Home.css";
 import { UserAuth } from "../Context/AuthContext";
 import CommunityDescription from "../Communities/Description/Description.js";
 import { CSSTransition } from "react-transition-group";
+import { FiSettings } from 'react-icons/fi';
 
 function Home() {
 
@@ -130,7 +131,10 @@ function Home() {
                                         <div className="smallScreenSidebar">
                                             <UserList />
                                             <CommunitiesSideBar />
-                                            <a className="smallScreenLogoutButton" href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
+                                            <div className="additional_buttons">
+                                                <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
+                                                <a href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
+                                            </div>
                                         </div>
                                     </>
                                 </CSSTransition>
