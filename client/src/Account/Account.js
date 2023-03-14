@@ -48,7 +48,10 @@ function Account() {
         <>
             <br />
             <Profile userID={userID} />
-            <div style={{ display: 'flex', justifyContent: 'space-evenly', marginTop: "5%" }}>
+            <div className='master_container'>
+                <div className='users_about'>
+                    <About userID={userID}/>
+                </div>
                 <div className='users_posts'>
                     {viewingUserPosts.map((viewingUserPosts, index) => (
                         <div key={index} className='post_container'>
@@ -57,9 +60,6 @@ function Account() {
                             <p>{viewingUserPosts.likes} likes</p>
                         </div>
                     ))}
-                </div>
-                <div className='users_about'>
-                    <About />
                 </div>
             </div>
         </>

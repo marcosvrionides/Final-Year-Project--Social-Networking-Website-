@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import './Settings.css';
+import { UserAuth } from '../Context/AuthContext';
 
 function Settings() {
+    const { user } = UserAuth();
+
     const [isDarkMode, setIsDarkMode] = useState(false);
 
     useEffect(() => {
@@ -24,7 +27,8 @@ function Settings() {
     
     return (
         <div className='container'>
-            <button onClick={() => handleSetDarkMode()}>Toggle Dark Mode</button>
+            <button onClick={() => handleSetDarkMode()}>Toggle Dark Mode</button><br />
+            <a href={'/account/'.concat(user.uid)}><button>Profile</button></a>
         </div>
     );
 }

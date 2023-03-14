@@ -148,10 +148,26 @@ router.post('/setUser', (req, res) => {
     if (users && Object.values(users).some(user => user.email === email)) {
       return res.status(200).send({ error: 'Email already exists' });
     }
-    usersRef.push({ email, uid, displayName });
+    usersRef.child(uid).set({ email, displayName });
     res.sendStatus(200);
   });
 });
+
+/* Set user's about info */
+router.post('/saveAbout', (req, res) => {
+  const uid = req.body.uid;
+  const about = req.body.about;
+  const usersRef = database.ref(`/users/${uid}`);
+  usersRef.update({ about })
+    .then(() => {
+      res.sendStatus(200);
+    })
+    .catch((error) => {
+      console.error(error);
+      res.status(500).send({ error: 'Failed to set about info' });
+    });
+});
+
 
 /* Handle new community */
 router.post('/createCommuntiy', async function (req, res) {
@@ -205,6 +221,17 @@ router.post('/searchUsers', (req, res) => {
       console.log('Error fetching user data:', error);
       res.sendStatus('404')
     });
+});
+
+/* Handle save about */
+router.post('/saveAbout', async function (req, res) {
+  database.ref("/users").push(
+    {
+      about: req.body.text,
+      uid: req.body.uid
+    }
+  );
+  res.sendStatus(200);
 });
 
 
