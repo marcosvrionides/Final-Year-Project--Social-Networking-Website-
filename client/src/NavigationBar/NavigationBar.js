@@ -38,11 +38,9 @@ function Navigationbar(props) {
     props.onChange(toggle_left_sidebar);
   }
 
-  const [selectedUser, setSelectedUser] = useState({})
   const [accountUrl, setAccountUrl] = useState()
   const handleSelectedUser = (user) => {
-    setSelectedUser(user);
-    setAccountUrl('account/'.concat(selectedUser.uid))
+    setAccountUrl('account/'.concat(user.uid))
   }
 
   return (

@@ -38,9 +38,20 @@
     margin: 0 auto;
 }
 
-.users_posts, .users_about {
+.users_posts,
+.users_about {
     width: 100%;
     border: 1px solid black;
     text-align: center;
     margin-inline: 1%;
+}
+
+.post_container {
+    margin: 3%;
+    border-radius: 1em;
+    border: var(--border);
+    padding: 2%;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    box-shadow: var(--box-shadow);
 }

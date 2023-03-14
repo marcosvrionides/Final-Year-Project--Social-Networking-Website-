@@ -19,12 +19,6 @@ function MyChats(props) {
                 data.forEach(message => {
                     if ((message.val().fromUid) === user.uid) {
                         setMessages((messages) => [...messages, message.val().to]);
-
-                        // const messageRef = ref(db, `/messages/${data.key}/${message.key}/`);
-                        // if (showChat) {
-                        //     console.log('test')
-                        //     update(messageRef, { read: delivery });
-                        // }
                     } else if ((message.val().to) === user.uid) {
                         setMessages((messages) => [...messages, message.val().fromUid]);
                     }
