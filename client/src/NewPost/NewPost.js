@@ -25,10 +25,15 @@ const NewPost = () => {
     const [content, setContent] = useState(""); //content inputed by user
     const [communitySelection, setCommunitySelection] = useState(""); //community selected by user
     const [communityInput, setCommunityInput] = useState(""); //community inputed by user
+    const [charsLeft, setCharsLeft] = useState(200);
 
     const db = getDatabase();
     const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);
+
+    useEffect(() => {
+        setCharsLeft(200 - content.length)
+    }, [content])
 
     useEffect(() => {
         onChildAdded(communitiesRef, (data) => {
@@ -95,10 +100,16 @@ const NewPost = () => {
 
     const [deleteFileButton, setDeleteFileButton] = useState(false);
     const handleFileInput = (e) => {
-        formData.append("uploadedFile", e.target.files[0]);
-        setDeleteFileButton(true);
+        const file = e.target.files[0];
+        if (file.size > 1048576 * 240) {
+            handleDeleteFile();
+            alert("File too large. Max size 240MB.");
+        } else {
+            formData.append("uploadedFile", e.target.files[0]);
+            setDeleteFileButton(true);
+        }
     }
-
+    
     return (
         <>
             <div className='post_container'>
@@ -106,14 +117,15 @@ const NewPost = () => {
                     <>
                         <form onSubmit={handleSubmit}>
                             <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                <input className='post_content' placeholder="Say something..." type="text" value={content} onChange={(e) => setContent(e.target.value)} />
+                                <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
+                                <p style={{ position: 'absolute', right: '8%', top: '15%', fontSize: '0.75em', color: "grey" }}>{charsLeft}/200</p>
                                 <div style={{ display: 'flex', marginBlock: '0.5em' }}>
                                     <input className="file_input" id="file-input" type="file" onChange={handleFileInput} />
                                     {deleteFileButton && <button className="removeInputedFileButton" type="button" onClick={handleDeleteFile}>X</button>}
                                 </div>
                                 <div className='post_community'>
                                     <div style={{ display: 'flex', justifyContent: 'space-around' }}>
-                                        <input className='community_input' placeholder="Add to a community?..." type="text" value={communityInput} onChange={searchCommunities} />
+                                        <input className='community_input' placeholder="Add to a community?..." type="text" maxLength={60} value={communityInput} onChange={searchCommunities} />
                                         <input className='post_button' type="submit" value={"Post"}></input><br />
                                     </div>
                                     {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
