@@ -120,11 +120,17 @@ router.post('/setLike', (req, res) => {
     if (req.body.like) {
       return currentLikes + 1;
     } else {
-      return currentLikes - 1;
+      if (currentLikes > 0) {
+        return currentLikes - 1;
+      } else {
+        likesRef.remove();
+        return currentLikes;
+      }
     }
   })
   res.sendStatus(200);
 })
+
 
 /* Set comment */
 router.post('/sendComment', (req, res) => {
@@ -203,7 +209,6 @@ router.post('/deletePost', (req, res) => {
 /* Return a list of all users who match the search input */
 router.post('/searchUsers', (req, res) => {
   const searchInput = req.body.searchInput;
-
   admin.auth().listUsers()
     .then((listUsersResult) => {
       const users = [];

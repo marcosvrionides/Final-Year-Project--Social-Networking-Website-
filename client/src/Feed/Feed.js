@@ -1,4 +1,4 @@
-import LikeButton from '../LikeButton';
+import LikeButton from '../Likes/LikeButton';
 import React, { useState, useEffect, useRef } from "react"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { useParams } from 'react-router-dom';
@@ -115,7 +115,8 @@ const Feed = () => {
                                 ) : null
                                 )
                             )}
-                            <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} /> <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /></button>
+                            <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} />
+                            <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /></button>
                         </div>
                         {commentsToggle && index === postIndex &&
                             <div className='comments-master-container' ref={commentSectionRef}>
