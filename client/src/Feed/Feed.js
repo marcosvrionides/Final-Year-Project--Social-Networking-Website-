@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { useParams } from 'react-router-dom';
 import CommentSection from '../Comments/CommentSection';
-import "../App.css"
+import "./Feed.css"
 import { UserAuth } from '../Context/AuthContext';
 import PostSettings from '../PostSettings/PostSettings';
 import { AiOutlineClose } from 'react-icons/ai';
@@ -37,7 +37,7 @@ const Feed = () => {
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
             if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
-                var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().likes, data.val().file]
+                var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().Likes, data.val().file, data.val().timestamp]
                 setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
             }
@@ -68,7 +68,6 @@ const Feed = () => {
         })
     }, []);
 
-
     const [postIndex, setPostIndex] = useState();
     const [commentsToggle, setCommentsToggle] = useState(false);
     const commentSectionRef = useRef(null);
@@ -91,9 +90,24 @@ const Feed = () => {
         setShowSettings("");
     };
 
+    const [sortBy, setSortBy] = useState('Newest');
+
     return (
         <>
-            {posts.map((AllPosts, index) => {
+            <div className="sort_dropdown_container">
+                <button className="dropdown_button">Sort by: {sortBy}</button>
+                <div className="dropdown_content">
+                    <button onClick={() => setSortBy('Likes')}>{sortBy === 'Likes' ? ('> Likes') : ('Likes')}</button><br />
+                    <button onClick={() => setSortBy('Newest')}>{sortBy === 'Newest' ? ('> Newest') : ('Newest')}</button>
+                </div>
+            </div>
+            {posts.sort((a, b) => {
+                if (sortBy === 'Likes') {
+                    return b[4] - a[4];
+                } else if (sortBy === 'Newest') {
+                    return b[6] - a[6];
+                }
+            }).map((AllPosts, index) => {
                 return (
                     <div key={index} className='feed'>
                         <div>
@@ -107,7 +121,7 @@ const Feed = () => {
                             <h2>{AllPosts[0]}</h2>
                             {(
                                 (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
-                                    <div style={{display: 'flex', justifyContent: 'center'}}><img src={postFiles[AllPosts[3]]} alt="loading..." style={{marginBottom: '10px', maxWidth: '100%', maxHeight: '60vh' }} /> <br /></div>
+                                    <div style={{ display: 'flex', justifyContent: 'center' }}><img src={postFiles[AllPosts[3]]} alt="loading..." style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '60vh' }} /> <br /></div>
                                 ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
                                     <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '50vh' }} /> <br /></>
                                 ) : (AllPosts[5] !== 'no file') ? (
@@ -115,8 +129,21 @@ const Feed = () => {
                                 ) : null
                                 )
                             )}
-                            <LikeButton postID={AllPosts[3]} likes={AllPosts[4]} />
-                            <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /></button>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                <div>
+                                    <LikeButton postID={AllPosts[3]} />
+                                    <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /></button>
+                                </div>
+                                {new Date(AllPosts[6]).toLocaleString('en-GB', {
+                                    timeZone: 'UTC',
+                                    hour12: false,
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                    day: '2-digit',
+                                    month: '2-digit',
+                                    year: '2-digit'
+                                })}
+                            </div>
                         </div>
                         {commentsToggle && index === postIndex &&
                             <div className='comments-master-container' ref={commentSectionRef}>

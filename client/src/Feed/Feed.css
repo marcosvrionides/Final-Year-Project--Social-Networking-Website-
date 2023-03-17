@@ -1,0 +1,91 @@
+@import url('../DarkMode.css');
+
+.feed {
+    margin: 3%;
+    border-radius: 1em;
+    border: var(--border);
+    padding: 2%;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    box-shadow: var(--box-shadow);
+}
+
+::placeholder {
+    text-align: center;
+}
+
+/* comments enter */
+
+.comments-transition-enter {
+    transform: translateY(-115%);
+}
+
+.comments-transition-enter-active {
+    transform: translateY(0);
+    transition: transform 1000ms;
+}
+
+.comments-transition-enter-done {
+    transform: translateY(0);
+}
+
+/* comments exit */
+
+.comments-transition-exit {
+    transform: translateY(0);
+}
+
+.comments-transition-exit-active {
+    transform: translateY(-115%);
+    transition: transform 1000ms;
+}
+
+.comments-transition-exit-done {
+    transform: translateY(-115%);
+}
+
+.post_settings_button {
+    border: none;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.like_button,
+.comments_button,
+.close_comments_button {
+    border: none;
+    color: var(--text-color);
+    background-color: transparent;
+}
+
+.close_comments_button {
+    position: absolute;
+    right: 5%;
+    top: 1%;
+}
+
+.sort_dropdown_container {
+    width: fit-content;
+    margin-left: 10%;
+    background-color: var(--background-color);
+    border: var(--border);
+}
+
+.dropdown_button, .dropdown_content button {
+    border: 0;
+    width: 100%;
+    text-align: left;
+}
+
+.dropdown_content button:hover {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.dropdown_content {
+    display: none;
+}
+
+.sort_dropdown_container:hover .dropdown_content {
+    display: block;
+}

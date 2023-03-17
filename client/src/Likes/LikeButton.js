@@ -12,18 +12,24 @@ const LikeButton = (props) => {
 
   const db = getDatabase();
   const likesRef = ref(db, '/likes/'.concat(props.postID));
-  const [likes, setLikes] = useState(props.likes);
+  const [likes, setLikes] = useState(0);
   const [isClicked, setIsClicked] = useState(false);
   const [likers, setLikers] = useState([])
 
   useEffect(() => {
+    setLikers([]);
+    setIsClicked(false);
     onChildAdded(likesRef, (snapshot) => {
       setLikers((likers) => [...likers, snapshot.key])
       if (snapshot.key === user.uid) {
         setIsClicked(snapshot.val());
       }
     })
-  }, []);
+  }, [props]);
+
+  useEffect(() => {
+    setLikes(likers.length)
+  }, [likers])
 
   const handleClick = () => {
     if (isClicked) {
