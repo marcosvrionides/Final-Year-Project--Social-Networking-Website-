@@ -22,8 +22,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
-    "serverStart": "node app.js",
+    "build": "react-scripts build && node -e \"const fs=require('fs'); let html = fs.readFileSync('build/index.html').toString(); html = html.replace(/<head>/i, '$&<base href=\\\"/\\\">'); fs.writeFileSync('build/index.html', html);\"",
+    "serverStart": "node ../server/app.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
