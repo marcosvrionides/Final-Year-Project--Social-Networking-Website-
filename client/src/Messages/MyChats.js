@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { getDatabase, ref, onChildAdded } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
 import LazyLoadingMessages from "./LazyLoadingMessages";
 import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
+import { MdMarkChatUnread } from 'react-icons/md';
 
 function MyChats(props) {
 
@@ -13,29 +14,47 @@ function MyChats(props) {
     const [cleanedMessages, setCleanedMessages] = useState([]);
     const [showAll, setShowAll] = useState(false);
 
+    const [updateMessages, setUpdateMessages] = useState(false);
     useEffect(() => {
+        setUpdateMessages(false);
         if (user != null) {
-            onChildAdded(messagesRef, (data) => {
-                data.forEach(message => {
+            onChildAdded(messagesRef, (chat) => {
+                chat.forEach(message => {
                     if ((message.val().fromUid) === user.uid) {
-                        setMessages((messages) => [...messages, message.val().to]);
+                        setMessages((messages) => [...messages, { uid: message.val().to, read: message.val().read, fromCurrentUser: true }]);
                     } else if ((message.val().to) === user.uid) {
-                        setMessages((messages) => [...messages, message.val().fromUid]);
+                        setMessages((messages) => [...messages, { uid: message.val().fromUid, read: message.val().read, fromCurrentUser: false }]);
                     }
                 })
 
             })
         }
-    }, [user]);
+    }, [user, updateMessages]);
 
     useEffect(() => {
-        let cleanedMessages = [];
-        for (let i = 0; i < messages.length; i++) {
-            if (!cleanedMessages.includes(messages[i])) {
-                cleanedMessages = [messages[i], ...cleanedMessages];
+        onChildChanged(messagesRef, () => {
+            setUpdateMessages(true);
+        })
+    }, [])
+
+    useEffect(() => {
+        let cleanedMessage = [];
+        for (let i = messages.length - 1; i >= 0; i--) {
+            let included = false;
+            let read = 'read';
+            if (!messages[i].fromCurrentUser) {
+                read = messages[i].read;
+            }
+            for (let j = 0; j < cleanedMessage.length; j++) {
+                if (cleanedMessage[j].uid === messages[i].uid) {
+                    included = true;
+                }
+            }
+            if (!included) {
+                cleanedMessage = [...cleanedMessage, { uid: messages[i].uid, read: read }]
             }
         }
-        setCleanedMessages(cleanedMessages);
+        setCleanedMessages(cleanedMessage);
     }, [messages])
 
     const [uid, setUid] = useState(user.uid);
@@ -47,6 +66,12 @@ function MyChats(props) {
         } else {
             props.showMyGroupChats(false);
         }
+        for (let i = 0; i < namesList.length; i++) {
+            if (namesList[i].uid === chatWith) {
+                namesList[i].read = 'read';
+                break;
+            }
+        }
         setShowChat(current => !current);
         setUid(chatWith);
         setShowUsers(current => !current);
@@ -54,19 +79,23 @@ function MyChats(props) {
 
     const [namesList, setNamesList] = useState([]);
     useEffect(() => {
-        const promises = cleanedMessages.map((uid) =>
+        const promises = cleanedMessages.map((message) =>
             fetch("/searchUsers", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    searchInput: uid,
+                    searchInput: message.uid,
                 }),
             }).then((response) => response.json())
+                .then((res) => {
+                    res[0].read = message.read;
+                    return res;
+                })
         );
 
         Promise.all(promises)
             .then((data) => {
-                const displayNames = data.map((userData) => userData[0].displayName);
+                const displayNames = data.map((userData) => userData[0]);
                 setNamesList(displayNames);
             })
             .catch((error) => {
@@ -81,7 +110,7 @@ function MyChats(props) {
                 <>
                     {namesList.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
                         <div key={index}>
-                            <button className="user_list" onClick={() => handleClick(cleanedMessages[index])}>{item}</button><br />
+                            <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>{item.displayName}{item.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}</button><br />
                         </div>
                     ))}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
