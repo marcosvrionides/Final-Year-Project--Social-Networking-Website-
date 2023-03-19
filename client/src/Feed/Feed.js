@@ -37,7 +37,7 @@ const Feed = () => {
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
             if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
-                var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().Likes, data.val().file, data.val().timestamp]
+                var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().likes, data.val().file, data.val().timestamp]
                 setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
             }
