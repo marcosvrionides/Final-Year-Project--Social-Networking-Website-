@@ -1,30 +1,25 @@
 import React, { useState, useRef, useEffect } from "react";
 import { UserAuth } from "../Context/AuthContext";
-import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged, update } from "firebase/database";
 import { AiOutlineSend } from 'react-icons/ai';
 
-function GroupMessages(props) {
+const GroupMessages = (props) => {
 
     const { user } = UserAuth();
 
     const [conversation, setConversation] = useState([]);
     const db = getDatabase();
-    const groupsRef = ref(db, '/groupChats');
-    const [updateMessages, setUpdateMessages] = useState();
+    const groupMessagesRef = ref(db, '/groupChats/'.concat(props.groupID).concat('/messages'));
+    const [updateMessages, setUpdateMessages] = useState(false);
 
     useEffect(() => {
+        setUpdateMessages(false)
         setConversation([]);
-        onChildAdded(groupsRef, (data) => {
-            if (props.groupID === data.key) {
-                data.forEach(element => {
-                    if (element.key === 'messages') {
-                        setConversation(prevConversation => [...prevConversation, ...Object.values(element.val())]);
-                    }
-                });
-            }
+        onChildAdded(groupMessagesRef, (message) => {
+            setConversation((prevConversation) => [...prevConversation, message.val()]);
         })
-        onChildChanged(groupsRef, (data) => {
-            setUpdateMessages(data)
+        onChildChanged(groupMessagesRef, () => {
+            setUpdateMessages(true)
         })
     }, [updateMessages]);
 
@@ -55,6 +50,7 @@ function GroupMessages(props) {
         <>
             <div className="chat_container" ref={messagesContainerRef}>
                 {conversation.map((AllMessages, index) => {
+
                     const isSentByCurrentUser = AllMessages.fromUid === user.uid;
                     const newMessageDate = new Date(AllMessages.timestamp).toLocaleDateString();
                     const prevMessageDate = index > 0 ? new Date(conversation[index - 1].timestamp).toLocaleDateString() : null;
@@ -68,8 +64,10 @@ function GroupMessages(props) {
                                     <><span style={{ fontSize: "12px", color: "grey" }}>{AllMessages.fromDisplayName}</span><br /></>
                                 )}
                                 <div style={{ display: "flex", flexDirection: "column", alignItems: isSentByCurrentUser ? "flex-end" : "flex-start" }}>
-                                  <span style={{ marginBottom: "4px" }}>{AllMessages.message}</span>
-                                  <span style={{ fontSize: "12px", color: "grey", alignSelf: "flex-end" }}>{new Date(AllMessages.timestamp).toLocaleTimeString([], { hour12: false }).substring(0, 5)}</span>
+                                    <span style={{ marginBottom: "4px" }}>{AllMessages.message}</span>
+                                    <span style={{ fontSize: "12px", color: "grey", alignSelf: "flex-end" }}>
+                                        {new Date(AllMessages.timestamp).toLocaleTimeString([], { hour12: false }).substring(0, 5)}
+                                    </span>
                                 </div>
                             </div>
                         </div>

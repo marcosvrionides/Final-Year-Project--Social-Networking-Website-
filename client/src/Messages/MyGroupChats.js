@@ -5,6 +5,7 @@ import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
 
 const MyGroupChats = ({ showMyChats }) => {
+    
     const { user } = UserAuth();
     const db = getDatabase();
     const groupChatsRef = ref(db, '/groupChats');

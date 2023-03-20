@@ -5,7 +5,7 @@ import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
 import { MdMarkChatUnread } from 'react-icons/md';
 
-function MyChats(props) {
+const MyChats = (props) => {
 
     const { user } = UserAuth();
     const db = getDatabase();

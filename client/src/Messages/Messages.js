@@ -13,6 +13,7 @@ const Messages = (props) => {
   const [updateMessages, setUpdateMessages] = useState();
 
   useEffect(() => {
+    setConversation([]);
     onChildAdded(messagesRef, (data) => {
       const user1 = data.key.substring(0, Math.floor(data.key.length / 2));
       const user2 = data.key.substring(Math.floor(data.key.length / 2));
