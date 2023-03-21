@@ -3,11 +3,9 @@
 .post_container {
     border-radius: 1em;
     border: var(--border);
-    padding: 2%;
     background-color: var(--background-color);
     box-shadow: var(--box-shadow);
     color: var(--text-color);
-    margin-inline: 3%;
 }
 
 .post_content {

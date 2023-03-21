@@ -109,7 +109,7 @@ const NewPost = () => {
             setDeleteFileButton(true);
         }
     }
-    
+
     return (
         <>
             <div className='post_container'>
@@ -117,9 +117,9 @@ const NewPost = () => {
                     <>
                         <form onSubmit={handleSubmit}>
                             <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
-                                <p style={{ position: 'absolute', right: '8%', top: '15%', fontSize: '0.75em', color: "grey" }}>{charsLeft}/200</p>
-                                <div style={{ display: 'flex', marginBlock: '0.5em' }}>
+                                <input  className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
+                                <p style={{ fontSize: '0.75em', color: "grey", marginBottom: '1em' }}>{charsLeft}/200 Characters left</p>
+                                <div style={{ display: 'flex', marginBottom: '0.5em' }}>
                                     <input className="file_input" id="file-input" type="file" onChange={handleFileInput} />
                                     {deleteFileButton && <button className="removeInputedFileButton" type="button" onClick={handleDeleteFile}>X</button>}
                                 </div>
@@ -142,7 +142,6 @@ const NewPost = () => {
                 ) : <strong>Please verify your email to make posts</strong>
                 }
             </div>
-            <br></br>
         </>
     )
 

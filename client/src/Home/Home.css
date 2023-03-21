@@ -2,25 +2,37 @@
 
 .body {
     background-color: var(--secondary-background-color);
+    display: flex;
+    flex-direction: column;
 }
 
 .NavigationBar {
-    position: fixed;
+    position: sticky;
+    top: 0;
     width: 100%;
     z-index: 1;
 }
 
 .leftSidebar {
+    position: sticky;
+    top: 95px;
+    height: fit-content;
     margin-inline: 1%;
     width: 25em;
 }
 
 .middlePart {
+    position: sticky;
+    top: 95px;
+    height: fit-content;
     margin-inline: 1%;
     width: 50em;
 }
 
 .rightSidebar {
+    position: sticky;
+    top: 95px;
+    height: fit-content;
     margin-inline: 1%;
     width: 25em;
 }
