@@ -7,7 +7,6 @@ function CommunitiesList() {
     const db = getDatabase();
     const communitiesRef = ref(db, '/communities');
     const [communities, setCommunities] = useState([]);
-    const [showAll, setShowAll] = useState(false);
 
     useEffect(() => {
         onChildAdded(communitiesRef, (data) => {
@@ -26,21 +25,21 @@ function CommunitiesList() {
 
     return (
         <>
-            {noDuplicatesCommunities.slice(0, showAll ? noDuplicatesCommunities.length : 5).map((AllCommunities, index) => {
-                const url = "/home/".concat(AllCommunities);
-                return (
-                    <div key={index}>
-                        <a href={url}><button className="communities_list">{AllCommunities}</button></a><br />
-                    </div>
-                )
-            })}
-            {noDuplicatesCommunities.length > 5 && (
-                <div>
-                    {!showAll && (
-                        <button className="show_all" onClick={() => setShowAll(true)}>Show All Communities: {noDuplicatesCommunities.length}</button>
-                    )}
-                </div>
-            )}
+            Communities
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gap: '0.25em'
+            }}>
+                {noDuplicatesCommunities.slice(0, 4).map((AllCommunities, index) => {
+                    const url = "/home/".concat(AllCommunities);
+                    return (
+                        <a key={index} href={url}>
+                            <button className="communities_list">{AllCommunities}</button>
+                        </a>
+                    );
+                })}
+            </div>
         </>
     )
 }

@@ -26,7 +26,7 @@ const CommunitiesSideBar = () => {
     const [communities, setCommunities] = useState([]);
 
     const { user } = UserAuth();
-    
+
     useEffect(() => {
         onChildAdded(communitiesRef, (data) => {
             setCommunities((communities) => [...communities, data.val().name])
@@ -46,30 +46,35 @@ const CommunitiesSideBar = () => {
     const [showAllCommunities, setShowAllCommunities] = useState(true);
     const [cleanedSearchedCommunities, setCleanedSearchedCommunities] = useState([]);
     const searchCommunities = (e) => {
-        setShowAllCommunities(false);
-        searchedCommunities = [];
-        for (let i = 0; i < noDuplicatesCommunities.length; i++) {
-            if (noDuplicatesCommunities[i].toLowerCase().includes((e.target.value).toLowerCase())) {
-                searchedCommunities = [...searchedCommunities, noDuplicatesCommunities[i]]
+        if (e.target.value.length > 0) {
+            setShowAllCommunities(false);
+            searchedCommunities = [];
+            for (let i = 0; i < noDuplicatesCommunities.length; i++) {
+                if (noDuplicatesCommunities[i].toLowerCase().includes((e.target.value).toLowerCase())) {
+                    searchedCommunities = [...searchedCommunities, noDuplicatesCommunities[i]]
+                }
             }
-        }
-        setCleanedSearchedCommunities([]);
-        for (let i = 0; i < searchedCommunities.length; i++) {
-            setCleanedSearchedCommunities((cleanedSearchedCommunities) => [...cleanedSearchedCommunities, searchedCommunities[i]])
+            setCleanedSearchedCommunities([]);
+            for (let i = 0; i < searchedCommunities.length; i++) {
+                setCleanedSearchedCommunities((cleanedSearchedCommunities) => [...cleanedSearchedCommunities, searchedCommunities[i]])
+            }
+        } else {
+            setShowAllCommunities(true);
+            setCleanedSearchedCommunities([]);
         }
     }
 
     return (
         <>
             <div className="communities_container">
-                <input className="search_bar" type="text" placeholder="search communities..." onChange={searchCommunities}></input><br />
+                <input className="search_bar" type="text" placeholder="Search communities..." onChange={searchCommunities}></input><br />
                 {user.emailVerified && <><a href="/new_community"><button className="new_community_button">+ Create new</button></a> <br /></>}
                 {showAllCommunities && <CommunitiesList />}
                 {cleanedSearchedCommunities.map((AllCommunities, index) => {
                     const url = "/home/".concat(AllCommunities);
                     return (
                         <>
-                            <a key={index} href={url}><button className="communities_list">{AllCommunities}</button></a><br />
+                            <a key={index} href={url}><button className="communities_list">{AllCommunities}</button></a>
                         </>
                     )
                 })}

@@ -16,9 +16,14 @@
 .leftSidebar {
     position: sticky;
     top: 95px;
-    height: fit-content;
+    height: 90vh;
     margin-inline: 1%;
     width: 25em;
+    overflow-y: auto;
+}
+
+.leftSidebar::-webkit-scrollbar {
+    display: none;
 }
 
 .middlePart {
