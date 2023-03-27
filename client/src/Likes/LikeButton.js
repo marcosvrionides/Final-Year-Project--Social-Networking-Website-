@@ -62,8 +62,8 @@ const LikeButton = (props) => {
 
   return (
     <>
-      <button className="like_button" onClick={handleClick}>{isClicked ? <FcLike /> : <AiOutlineHeart />} | {likes}</button>
-      <button className="like_button" onClick={() => setShowLikers(!showLikers)}>Likes</button>
+      <button className="like_button" onClick={handleClick}>{isClicked ? <FcLike /> : <AiOutlineHeart />}</button>
+      <button className="like_button" onClick={() => setShowLikers(!showLikers)}>{likes}{likes === 1 ? <> Like</> : <> Likes</>}</button>
       {showLikers &&
         <div className="likers_master_container">
           <button className='close_like_button' onClick={() => setShowLikers(!showLikers)}><AiOutlineClose /></button>

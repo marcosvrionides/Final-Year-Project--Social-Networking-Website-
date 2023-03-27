@@ -26,3 +26,9 @@
     color: var(--text-color);
     background-color: transparent;
 }
+
+.like_button {
+    border: none;
+    color: var(--text-color);
+    background-color: transparent;
+}

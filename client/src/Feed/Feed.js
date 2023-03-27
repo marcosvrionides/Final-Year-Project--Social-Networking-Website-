@@ -114,7 +114,16 @@ const Feed = () => {
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                                 <div>
                                     {AllPosts[2] && <>{AllPosts[2]}<br /></>}
-                                    {AllPosts[1]}
+                                    {AllPosts[1]}<br />
+                                    {new Date(AllPosts[6]).toLocaleString('en-GB', {
+                                        timeZone: 'UTC',
+                                        hour12: false,
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                        day: '2-digit',
+                                        month: '2-digit',
+                                        year: '2-digit'
+                                    })}
                                 </div>
                                 {user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}><CiMenuKebab /></button>}
                             </div>
@@ -130,19 +139,8 @@ const Feed = () => {
                                 )
                             )}
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                <div>
-                                    <LikeButton postID={AllPosts[3]} />
-                                    <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /></button>
-                                </div>
-                                {new Date(AllPosts[6]).toLocaleString('en-GB', {
-                                    timeZone: 'UTC',
-                                    hour12: false,
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                    day: '2-digit',
-                                    month: '2-digit',
-                                    year: '2-digit'
-                                })}
+                                <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
+                                <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /> Comments</button>
                             </div>
                         </div>
                         {commentsToggle && index === postIndex &&

@@ -50,10 +50,16 @@
     color: var(--text-color);
 }
 
-.like_button,
-.comments_button,
 .close_comments_button {
     border: none;
+    color: var(--text-color);
+    background-color: transparent;
+}
+
+.likes,
+.comments_button {
+    border: var(--border);
+    border-radius: 1em;
     color: var(--text-color);
     background-color: transparent;
 }
