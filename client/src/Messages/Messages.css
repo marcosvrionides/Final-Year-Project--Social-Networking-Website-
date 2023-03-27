@@ -26,10 +26,18 @@
     margin-bottom: 1%;
     background-color: #ffffff;
     border-radius: 0.5em;
+    text-align: left;
+    background: linear-gradient(to left, #ffffff 50%, grey 50%) right;
+    background-size: 200% 100%;
+    transition: .5s ease-out;
 }
 
-.user_list:hover, .search_bar:hover, .searched_users_list {
+.user_list:hover,
+.search_bar:hover,
+.searched_users_list {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+    background-position: left;
+    color: white;
 }
 
 .sent_message {
@@ -67,7 +75,7 @@
 }
 
 .chat_container {
-    max-height: 10em;
+    height: 10em;
     overflow-y: scroll;
     word-wrap: break-word;
     background-color: lightgrey;

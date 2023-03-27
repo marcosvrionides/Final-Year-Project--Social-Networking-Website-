@@ -11,16 +11,16 @@ function ChatList() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-      const storedDarkMode = localStorage.getItem('isDarkMode');
-      setIsDarkMode(storedDarkMode === 'true');
+    const storedDarkMode = localStorage.getItem('isDarkMode');
+    setIsDarkMode(storedDarkMode === 'true');
   }, [])
 
   useEffect(() => {
-      if (isDarkMode) {
-          document.documentElement.classList.add('dark');
-      } else {
-          document.documentElement.classList.remove('dark');
-      }
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
   }, [isDarkMode]);
 
   const { user } = UserAuth();
@@ -39,11 +39,15 @@ function ChatList() {
   }
 
   const handleSelectedUser = (user) => {
+    setShowMyChats(false);
+    setShowMyGroupChats(false);
     chatWith(user.uid);
   }
 
   const [showBackButton, setshowBackButton] = useState(false);
   const handleBackButton = () => {
+    setShowMyChats(true);
+    setShowMyGroupChats(true);
     setUid(null);
     chatWith(null);
   }
@@ -63,10 +67,19 @@ function ChatList() {
       <div className="messages_container">
         {user.emailVerified ? (
           <>
-            <div style={{marginBottom: '1%'}}><UserSearch selectedUser={handleSelectedUser} /></div>
-            <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
-            {showMyChats && <MyChats showMyGroupChats={toggleMyGroupChats}/>}
-            {showMyGroupChats && <MyGroupChats showMyChats={toggleMyChats} />}
+            {showMyChats &&
+              <>
+                <div style={{ marginBottom: '1%' }}><UserSearch selectedUser={handleSelectedUser} /></div>
+                <MyChats showMyGroupChats={toggleMyGroupChats} />
+              </>
+            }
+            <hr />
+            {showMyGroupChats &&
+              <>
+                <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
+                <MyGroupChats showMyChats={toggleMyChats} />
+              </>
+            }
             {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}
             {showChat && <LazyLoadingMessages uid={uid} />}
           </>

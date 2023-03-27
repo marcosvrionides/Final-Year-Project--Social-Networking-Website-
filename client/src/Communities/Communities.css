@@ -23,14 +23,19 @@
 .communities_list {
     width: 100%;
     height: 100px;
+    word-break: break-all;
     border: 0.1em solid #bbbbbb;
     margin-bottom: 1em;
     background-color: #ffffff;
     border-radius: 0.5em;
+    background-size: 200% 100%;
+    transition: .5s ease-out;
 }
 
 .communities_list:hover, .search_bar:hover {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+    background-color: grey;
+    color: white;
 }
 
 .new_community_button {

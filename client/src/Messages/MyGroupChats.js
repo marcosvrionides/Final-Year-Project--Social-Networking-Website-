@@ -3,9 +3,10 @@ import { getDatabase, ref, onValue } from "firebase/database";
 import LazyLoadingGroupMessages from "./LazyLoadingGroupMessages";
 import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
+import { MdOutlineSpeakerGroup } from "react-icons/md";
 
 const MyGroupChats = ({ showMyChats }) => {
-    
+
     const { user } = UserAuth();
     const db = getDatabase();
     const groupChatsRef = ref(db, '/groupChats');
@@ -43,22 +44,24 @@ const MyGroupChats = ({ showMyChats }) => {
         setShowUsers(current => !current);
     }
 
-    return (
-        <>
-            Group Chats<br />
-            {showUsers ?
-                <>
-                    {groupChats.map((chat) => (
-                        <div key={chat.id}>
-                            <button className="user_list" onClick={() => handleClick(chat.id)}>{chat.name}</button><br />
-                        </div>
-                    ))}
-                </>
-                : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
-            }
-            {showChat && <LazyLoadingGroupMessages groupID={groupID} />}
-        </>
-    )
+    if (groupChats.length) {
+        return (
+            <>
+                Group Chats<br />
+                {showUsers ?
+                    <>
+                        {groupChats.map((chat) => (
+                            <div key={chat.id}>
+                                <button className="user_list" onClick={() => handleClick(chat.id)}>{chat.name}</button><br />
+                            </div>
+                        ))}
+                    </>
+                    : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
+                }
+                {showChat && <LazyLoadingGroupMessages groupID={groupID} />}
+            </>
+        )
+    }
 }
 
 export default MyGroupChats

@@ -108,11 +108,13 @@ const MyChats = (props) => {
             Direct Messages<br />
             {showUsers ?
                 <>
-                    {namesList.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
-                        <div key={index}>
-                            <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>{item.displayName}{item.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}</button><br />
-                        </div>
-                    ))}
+                    {namesList.length > 0 ? (
+                        namesList.slice(0, showAll ? cleanedMessages.length : 5).map((item, index) => (
+                            <div key={index}>
+                                <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>{item.displayName}{item.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}</button><br />
+                            </div>
+                        ))
+                    ) : <p>No messagges</p>}
                     {cleanedMessages.length > 5 && !showAll && <button className="show_all" onClick={() => setShowAll(true)}>All Conversations: {cleanedMessages.length}</button>}
                 </>
                 : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
