@@ -15,7 +15,7 @@ const UserSearch = ({ selectedUser }) => {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    searchInput: e.target.value
+                    searchInput: e.target.value.toLowerCase()
                 })
             })
                 .then((response) => {
@@ -44,7 +44,12 @@ const UserSearch = ({ selectedUser }) => {
 
     return (
         <>
-            <input className='users_search_bar' value={inputVal} placeholder='Search users...' onChange={searchUsers} />
+            <input
+                className='users_search_bar'
+                value={inputVal}
+                placeholder='Search users...'
+                onChange={searchUsers}
+            />
             {searchedUsers.length > 0 &&
                 <div className="searched_users">
                     <strong>Search:</strong>
@@ -52,7 +57,10 @@ const UserSearch = ({ selectedUser }) => {
                         if (searchedUser.displayName !== user.displayName)
                             return (
                                 <div key={index}>
-                                    <button className="searched_users_buttons" onClick={() => handleSelectedUser(searchedUser)}>
+                                    <button
+                                        className="searched_users_buttons"
+                                        onClick={() => handleSelectedUser(searchedUser)}
+                                    >
                                         {searchedUser.displayName}
                                     </button>
                                     <br />

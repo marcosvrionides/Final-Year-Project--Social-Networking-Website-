@@ -220,9 +220,9 @@ router.post('/searchUsers', (req, res) => {
       const users = [];
 
       listUsersResult.users.forEach((userRecord) => {
-        if (userRecord.email.includes(searchInput) ||
-          userRecord.displayName.includes(searchInput) ||
-          userRecord.uid.includes(searchInput)) {
+        if (userRecord.email.toLowerCase().includes(searchInput) ||
+          userRecord.displayName.toLowerCase().includes(searchInput) ||
+          userRecord.uid.toLowerCase().includes(searchInput)) {
           users.push(userRecord);
         }
       });
