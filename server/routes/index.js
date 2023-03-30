@@ -128,9 +128,14 @@ router.post('/setLike', (req, res) => {
         return currentLikes;
       }
     }
-  })
-  res.sendStatus(200);
-})
+  }, (error, committed, snapshot) => {
+    if (!error) {
+      const updatedLikes = snapshot.val();
+      res.status(200).send({ likes: updatedLikes });
+    }
+  });
+});
+
 
 
 /* Set comment */
