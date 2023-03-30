@@ -214,7 +214,7 @@ router.post('/deletePost', (req, res) => {
 
 /* Return a list of all users who match the search input */
 router.post('/searchUsers', (req, res) => {
-  const searchInput = req.body.searchInput;
+  const searchInput = req.body.searchInput.toLowerCase();
   admin.auth().listUsers()
     .then((listUsersResult) => {
       const users = [];

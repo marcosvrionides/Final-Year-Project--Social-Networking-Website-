@@ -15,7 +15,7 @@ const UserSearch = ({ selectedUser }) => {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    searchInput: e.target.value.toLowerCase()
+                    searchInput: e.target.value
                 })
             })
                 .then((response) => {
