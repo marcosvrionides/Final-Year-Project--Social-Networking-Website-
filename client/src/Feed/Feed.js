@@ -97,8 +97,13 @@ const Feed = () => {
             <div className="sort_dropdown_container">
                 <button className="dropdown_button">Sort by: {sortBy}</button>
                 <div className="dropdown_content">
-                    <button onClick={() => setSortBy('Likes')}>{sortBy === 'Likes' ? ('> Likes') : ('Likes')}</button><br />
-                    <button onClick={() => setSortBy('Newest')}>{sortBy === 'Newest' ? ('> Newest') : ('Newest')}</button>
+                    <button onClick={() => setSortBy('Likes')}>
+                        {sortBy === 'Likes' ? ('> Likes') : ('Likes')}
+                    </button>
+                    <br />
+                    <button onClick={() => setSortBy('Newest')}>
+                        {sortBy === 'Newest' ? ('> Newest') : ('Newest')}
+                    </button>
                 </div>
             </div>
             {posts.sort((a, b) => {
@@ -125,27 +130,57 @@ const Feed = () => {
                                         year: '2-digit'
                                     })}
                                 </div>
-                                {user.email === AllPosts[1] && <button className='post_settings_button' onClick={() => toggleSettings(AllPosts[3])}><CiMenuKebab /></button>}
+                                {user.email === AllPosts[1] &&
+                                    <button
+                                        className='post_settings_button'
+                                        onClick={() => toggleSettings(AllPosts[3])}
+                                    >
+                                        <CiMenuKebab />
+                                    </button>}
                             </div>
                             <h2>{AllPosts[0]}</h2>
                             {(
-                                (AllPosts[5].endsWith('.jpg') || AllPosts[5].endsWith('.jpeg') || AllPosts[5].endsWith('.png')) ? (
-                                    <div style={{ display: 'flex', justifyContent: 'center' }}><img src={postFiles[AllPosts[3]]} alt="loading..." style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '60vh' }} /> <br /></div>
+                                (
+                                    AllPosts[5].endsWith('.jpg') ||
+                                    AllPosts[5].endsWith('.jpeg') ||
+                                    AllPosts[5].endsWith('.png')
+                                ) ? (
+                                    <div
+                                        style={{ display: 'flex', justifyContent: 'center' }}
+                                    >
+                                        <img
+                                            src={postFiles[AllPosts[3]]}
+                                            alt="loading..."
+                                            style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '60vh' }}
+                                        />
+                                        <br />
+                                    </div>
                                 ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
-                                    <><video controls src={postFiles[AllPosts[3]]} style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '50vh' }} /> <br /></>
+                                    <>
+                                        <video
+                                            controls
+                                            src={postFiles[AllPosts[3]]}
+                                            style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '50vh' }}
+                                        />
+                                        <br />
+                                    </>
                                 ) : (AllPosts[5] !== 'no file') ? (
-                                    <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a> <br /></>
+                                    <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a><br /></>
                                 ) : null
                                 )
                             )}
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                                 <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
-                                <button className='comments_button' onClick={() => handleClick(index)}><FaRegComment /> Comments</button>
+                                <button className='comments_button' onClick={() => handleClick(index)}>
+                                    <FaRegComment /> Comments
+                                </button>
                             </div>
                         </div>
                         {commentsToggle && index === postIndex &&
                             <div className='comments-master-container' ref={commentSectionRef}>
-                                <button className='close_comments_button' onClick={() => setCommentsToggle(!commentsToggle)}><AiOutlineClose /></button>
+                                <button className='close_comments_button' onClick={() => setCommentsToggle(!commentsToggle)}>
+                                    <AiOutlineClose />
+                                </button>
                                 <CommentSection postID={AllPosts[3]} />
                             </div>
                         }

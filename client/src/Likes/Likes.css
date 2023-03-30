@@ -8,7 +8,7 @@
     border: var(--border);
     border-radius: 1em;
     height: 80%;
-    width: 20%;
+    width: 40%;
     z-index: 1;
     background-color: var(--background-color);
     overflow-y: scroll;
@@ -31,4 +31,16 @@
     border: none;
     color: var(--text-color);
     background-color: transparent;
+}
+
+@media screen and (max-width: 1000px) {
+    .likers_master_container {
+        width: 60%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .likers_master_container {
+        width: 95%;
+    }
 }
