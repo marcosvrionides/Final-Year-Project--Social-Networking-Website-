@@ -7,10 +7,10 @@
     padding: 1%;
     background-color: var(--background-color);
     border: var(--border);
-    border-radius: 1em;
+    border-bottom-left-radius: 1em;
+    border-bottom-right-radius: 1em;
     gap: 10%;
     box-shadow: var(--box-shadow);
-    margin: 1%;
     margin-inline: 1.5%;
 }
 

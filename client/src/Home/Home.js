@@ -61,12 +61,12 @@ function Home() {
                         <Navigationbar onChange={handleClick} />
                     </div>
                     {/*Home page*/}
-                    <div style={{ display: "flex" }}>
+                    <div style={{ display: "flex", justifyContent: 'center' }}>
                         {windowWidth > 1000 && (
                             <>
                                 {/*Left sidebar*/}
                                 <div className="leftSidebar">
-                                    <Profile />
+                                    <Profile uid={user.uid}/>
                                     <CommunitiesSideBar />
                                 </div>
 
@@ -94,7 +94,7 @@ function Home() {
                             <>
                                 {/*Left sidebar*/}
                                 <div className="leftSidebar">
-                                    <Profile />
+                                    <Profile uid={user.uid} />
                                     <UserList />
                                     <CommunitiesSideBar />
                                 </div>

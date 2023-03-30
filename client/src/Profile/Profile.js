@@ -3,7 +3,7 @@ import { getDatabase, ref, onChildAdded } from "firebase/database";
 import './Profile.css'
 import { UserAuth } from '../Context/AuthContext'
 
-function Profile(props) {
+const Profile = (props) => {
 
     const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -20,28 +20,26 @@ function Profile(props) {
         }
     }, [isDarkMode]);
 
-    const userID = props.userID;
+    const userID = props.uid;
     const { user } = UserAuth();
 
     const db = getDatabase();
-    const usersRef = ref(db, '/users');
+    const usersRef = ref(db, '/users/'.concat(userID));
     const [userProfile, setUserProfile] = useState([]);
 
     useEffect(() => {
         onChildAdded(usersRef, (data) => {
-            if (data.val().uid === userID) {
-                setUserProfile(data.val());
-            }
+            setUserProfile((userProfile) => [...userProfile, data.val()])
         })
-    }, []);
+    }, [userID]);
+    console.log(userProfile)
 
     return (
         <>
             <div className='profile_container'>
-                <button className='profile_picture'>{!userID && <img src={user.photoURL} alt='Profile' referrerPolicy="no-referrer" />}</button><br />
+                <button className='profile_picture'>{userID === user.uid && !userProfile[3] && <img src={user.photoURL} alt='Profile' referrerPolicy="no-referrer" />}</button><br />
                 <hr style={{ width: "80%" }} />
-                {user && !userID && <p>{user.displayName}</p>}
-                {userID && <p>{userProfile.displayName}</p>}
+                <p>{userProfile[1]}</p>
             </div>
         </>
     )
