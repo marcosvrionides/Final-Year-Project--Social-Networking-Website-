@@ -37,7 +37,16 @@ const Feed = () => {
     useEffect(() => {
         onChildAdded(postsRef, (data) => {
             if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
-                var newChild = [data.val().content, data.val().email, data.val().community, data.ref.key, data.val().likes, data.val().file, data.val().timestamp]
+                var newChild = [
+                    data.val().content,
+                    data.val().email,
+                    data.val().community,
+                    data.ref.key,
+                    data.val().likes,
+                    data.val().file,
+                    data.val().timestamp,
+                    data.val().displayName
+                ]
                 setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
             }
@@ -119,7 +128,7 @@ const Feed = () => {
                             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                                 <div>
                                     {AllPosts[2] && <>{AllPosts[2]}<br /></>}
-                                    {AllPosts[1]}<br />
+                                    {`${AllPosts[7]} <${AllPosts[1]}>`}<br />
                                     {new Date(AllPosts[6]).toLocaleString('en-GB', {
                                         timeZone: 'UTC',
                                         hour12: false,
