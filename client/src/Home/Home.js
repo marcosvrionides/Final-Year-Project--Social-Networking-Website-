@@ -73,7 +73,7 @@ function Home() {
                                 {/*Middle part*/}
                                 <div className="middlePart">
                                     {/*New post*/}
-                                    <StickyBox offsetTop={80} offsetBottom={1000}>
+                                    <StickyBox offsetTop={80} offsetBottom={'100vh'}>
                                         <NewPost />
                                     </StickyBox>
                                     {/*Feed*/}
@@ -102,7 +102,7 @@ function Home() {
                                 {/*Middle part*/}
                                 <div className="middlePart">
                                     {/*New post*/}
-                                    <StickyBox offsetTop={80} offsetBottom={1000}>
+                                    <StickyBox offsetTop={80} offsetBottom={'100vh'}>
                                         <NewPost />
                                     </StickyBox>
                                     {/*Feed*/}
@@ -130,7 +130,7 @@ function Home() {
                                 {!toggle_left_sidebar &&
                                     <div>
                                         {/*New post*/}
-                                        <StickyBox offsetTop={80} offsetBottom={1000}>
+                                        <StickyBox offsetTop={70} offsetBottom={'100vh'}>
                                             <NewPost/>
                                         </StickyBox>
                                         {/*Feed*/}

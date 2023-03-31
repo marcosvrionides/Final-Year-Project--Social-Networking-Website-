@@ -125,29 +125,33 @@ const Feed = () => {
                 return (
                     <div key={index} className='feed'>
                         <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                                 <div>
-                                    {AllPosts[2] && <>{AllPosts[2]}<br /></>}
-                                    {`${AllPosts[7]} <${AllPosts[1]}>`}<br />
-                                    {new Date(AllPosts[6]).toLocaleString('en-GB', {
-                                        timeZone: 'UTC',
-                                        hour12: false,
-                                        hour: '2-digit',
-                                        minute: '2-digit',
-                                        day: '2-digit',
-                                        month: '2-digit',
-                                        year: '2-digit'
-                                    })}
+                                    {AllPosts[2] && <community style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '5px' }}>{AllPosts[2]}: </community>}
+                                    <user style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '5px' }}>{AllPosts[7]}</user><br />
+                                    <date style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
+                                        {new Date(AllPosts[6]).toLocaleString('en-GB', {
+                                            timeZone: 'UTC',
+                                            hour12: false,
+                                            hour: '2-digit',
+                                            minute: '2-digit',
+                                            day: '2-digit',
+                                            month: 'short',
+                                            year: 'numeric'
+                                        })}
+                                    </date>
                                 </div>
                                 {user.email === AllPosts[1] &&
                                     <button
                                         className='post_settings_button'
                                         onClick={() => toggleSettings(AllPosts[3])}
+                                        style={{ backgroundColor: 'transparent', border: 'none', cursor: 'pointer' }}
                                     >
                                         <CiMenuKebab />
                                     </button>}
                             </div>
-                            <h2>{AllPosts[0]}</h2>
+                            <content style={{ fontSize: '20px', lineHeight: '1.5' }}>{AllPosts[0]}</content>
+
                             {(
                                 (
                                     AllPosts[5].endsWith('.jpg') ||

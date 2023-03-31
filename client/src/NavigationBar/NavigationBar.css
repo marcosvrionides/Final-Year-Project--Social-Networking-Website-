@@ -36,6 +36,10 @@
     background: none;
 }
 
+.homepage_button {
+    color: rgb(180, 0, 0);
+}
+
 @media (max-width: 600px) {
 
     #search {
