@@ -1,9 +1,7 @@
 import './NavigationBar.css';
 import React, { useState, useEffect, Component } from 'react';
-import { UserAuth } from '../Context/AuthContext';
 import UserSearch from '../Search/UserSearch';
 import { FiSettings, FiMenu } from 'react-icons/fi';
-import { BiLogOut, BiHomeAlt2 } from 'react-icons/bi';
 
 function Navigationbar(props) {
 
@@ -22,16 +20,6 @@ function Navigationbar(props) {
     }
   }, [isDarkMode]);
 
-  const { logOut } = UserAuth();
-
-  const handleSignOut = async () => {
-    try {
-      await logOut();
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
   const [toggle_left_sidebar, set_toggle_left_sidebar] = useState(false);
   const handleMenuButtonClick = () => {
     set_toggle_left_sidebar(!toggle_left_sidebar);
@@ -46,13 +34,10 @@ function Navigationbar(props) {
   return (
     <div className='navbar_container'>
       <a className='flex_child' id='home' href='/home'>
-        <button className='homepage_button'><BiHomeAlt2 /><br />Home</button>
+        <button className='homepage_button'>StudentsThoughts</button>
       </a>
-      <a style={{ flex: 1 }} href={accountUrl}>
+      <a className='flex_child' id='search' href={accountUrl}>
         <UserSearch selectedUser={handleSelectedUser} />
-      </a>
-      <a className='flex_child' id='logout' href="/login">
-        <button className='logout_button' onClick={handleSignOut}><BiLogOut /><br />Logout</button>
       </a>
       <a className='flex_child' id='menu'>
         <button className='menu_button' onClick={handleMenuButtonClick}><FiMenu /></button>

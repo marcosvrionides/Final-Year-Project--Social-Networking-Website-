@@ -38,8 +38,7 @@
 
 @media (max-width: 600px) {
 
-    #home,
-    #logout {
+    #search {
         display: none;
     }
 

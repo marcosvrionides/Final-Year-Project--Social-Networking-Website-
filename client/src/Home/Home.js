@@ -123,13 +123,12 @@ function Home() {
                                             <CommunitiesSideBar />
                                             <div className="additional_buttons">
                                                 <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
-                                                <a href="/login"><button id="logoutButton" onClick={handleSignOut}>Logout</button></a>
                                             </div>
                                         </div>
                                     </>
                                 </CSSTransition>
                                 {!toggle_left_sidebar &&
-                                    <div style={{ width: '100%' }}>
+                                    <div>
                                         {/*New post*/}
                                         <StickyBox offsetTop={80} offsetBottom={1000}>
                                             <NewPost/>
