@@ -34,7 +34,7 @@ function Navigationbar(props) {
   return (
     <div className='navbar_container'>
       <a className='flex_child' id='home' href='/home'>
-        <button className='homepage_button'>StudentsThoughts</button>
+        <button className='homepage_button'>Home</button>
       </a>
       <a className='flex_child' id='search' href={accountUrl}>
         <UserSearch selectedUser={handleSelectedUser} />
