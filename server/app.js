@@ -19,7 +19,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 //Start the server
-app.listen(80, ()=>{
+app.listen(9000, ()=>{
   console.log('Server is up and running...');
 });
 
