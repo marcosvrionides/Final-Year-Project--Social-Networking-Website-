@@ -111,34 +111,52 @@ const NewPost = () => {
         }
     }
 
-    return (
-        <>
-            <div className='post_container'>
-                {user.emailVerified ? (
-                    <form onSubmit={handleSubmit}>
-                        <div>
-                            <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
-                            <div className='chars_left'>{charsLeft}/200 Characters left</div>
-                            <input className='community_input' placeholder="Community?..." type="text" maxLength={60} value={communityInput} onChange={searchCommunities} />
-                            <div className='community_dropdown_container'>
-                                {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
-                                    return (
-                                        <div key={index}>
-                                            <button className="communities_dropdown" type="button" onClick={() => setCommunitySelection(AllCommunities) & setCommunityInput(AllCommunities)}>{AllCommunities}</button>
-                                        </div>
-                                    )
-                                })}
-                            </div><br />
-                            <input className="file_input" id="file_input" type="file" onChange={handleFileInput} />
-                            {deleteFileButton && <button className="remove_inputed_file_button" type="button" onClick={handleDeleteFile}>X</button>}
-                            <input className='post_button' type="submit" value={"Post"}></input>
-                        </div>
-                    </form>
-                ) : <strong>Please verify your email to make posts</strong>
-                }
-            </div>
-        </>
-    )
+    if (charsLeft === 200) {
+        return (
+            <>
+                <div className='post_container'>
+                    {user.emailVerified ? (
+                        <form onSubmit={handleSubmit}>
+                            <div>
+                                <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
+                                <div className='chars_left'>{charsLeft}/200 Characters left</div>
+                            </div>
+                        </form>
+                    ) : <strong>Please verify your email to make posts</strong>
+                    }
+                </div>
+            </>
+        )
+    } else {
+        return (
+            <>
+                <div className='post_container'>
+                    {user.emailVerified ? (
+                        <form onSubmit={handleSubmit}>
+                            <div>
+                                <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
+                                <div className='chars_left'>{charsLeft}/200 Characters left</div>
+                                <input className='community_input' placeholder="Community?..." type="text" maxLength={60} value={communityInput} onChange={searchCommunities} />
+                                <div className='community_dropdown_container'>
+                                    {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
+                                        return (
+                                            <div key={index}>
+                                                <button className="communities_dropdown" type="button" onClick={() => setCommunitySelection(AllCommunities) & setCommunityInput(AllCommunities)}>{AllCommunities}</button>
+                                            </div>
+                                        )
+                                    })}
+                                </div><br />
+                                <input className="file_input" id="file_input" type="file" onChange={handleFileInput} />
+                                {deleteFileButton && <button className="remove_inputed_file_button" type="button" onClick={handleDeleteFile}>X</button>}
+                                <input className='post_button' type="submit" value={"Post"}></input>
+                            </div>
+                        </form>
+                    ) : <strong>Please verify your email to make posts</strong>
+                    }
+                </div>
+            </>
+        )
+    }
 
 }
 

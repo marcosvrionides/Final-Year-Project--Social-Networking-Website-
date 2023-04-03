@@ -14,36 +14,6 @@
     text-align: center;
 }
 
-/* comments enter */
-
-.comments-transition-enter {
-    transform: translateY(-115%);
-}
-
-.comments-transition-enter-active {
-    transform: translateY(0);
-    transition: transform 1000ms;
-}
-
-.comments-transition-enter-done {
-    transform: translateY(0);
-}
-
-/* comments exit */
-
-.comments-transition-exit {
-    transform: translateY(0);
-}
-
-.comments-transition-exit-active {
-    transform: translateY(-115%);
-    transition: transform 1000ms;
-}
-
-.comments-transition-exit-done {
-    transform: translateY(-115%);
-}
-
 .post_settings_button {
     border: none;
     background-color: var(--background-color);

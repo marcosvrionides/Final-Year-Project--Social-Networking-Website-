@@ -18,16 +18,6 @@ function Home() {
 
     const navigate = useNavigate()
 
-    const { logOut } = UserAuth();
-
-    const handleSignOut = async () => {
-        try {
-            await logOut();
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
     const { user } = UserAuth();
     useEffect(() => {
         if (user === null) {
@@ -54,94 +44,92 @@ function Home() {
 
     if (user) {
         return (
-            <>
-                <div className="body">
-                    {/*Header*/}
-                    <div className="NavigationBar">
-                        <Navigationbar onChange={handleClick} />
-                    </div>
-                    {/*Home page*/}
-                    <div style={{ display: "flex", justifyContent: 'center' }}>
-                        {windowWidth > 1000 && (
-                            <>
-                                {/*Left sidebar*/}
-                                <div className="leftSidebar">
-                                    <Profile uid={user.uid}/>
-                                    <CommunitiesSideBar />
-                                </div>
-
-                                {/*Middle part*/}
-                                <div className="middlePart">
-                                    {/*New post*/}
-                                    <StickyBox offsetTop={80} offsetBottom={'100vh'}>
-                                        <NewPost />
-                                    </StickyBox>
-                                    {/*Feed*/}
-                                    <Feed />
-                                </div>
-
-                                {/*Right sidebar*/}
-                                <div className="rightSidebar">
-                                    <StickyBox offsetTop={100}>
-                                        <UserList />
-                                        <CommunityDescription />
-                                    </StickyBox>
-                                </div>
-                            </>
-                        )}
-
-                        {windowWidth <= 1000 && windowWidth > 600 && (
-                            <>
-                                {/*Left sidebar*/}
-                                <div className="leftSidebar">
-                                    <Profile uid={user.uid} />
-                                    <UserList />
-                                    <CommunitiesSideBar />
-                                </div>
-
-                                {/*Middle part*/}
-                                <div className="middlePart">
-                                    {/*New post*/}
-                                    <StickyBox offsetTop={80} offsetBottom={'100vh'}>
-                                        <NewPost />
-                                    </StickyBox>
-                                    {/*Feed*/}
-                                    <Feed />
-                                </div>
-                            </>
-                        )}
-
-                        {windowWidth <= 600 && (
-                            <>
-                                <CSSTransition
-                                    in={toggle_left_sidebar}
-                                    timeout={1000}
-                                    classNames="menu-transition">
-                                    <>
-                                        <div className="smallScreenSidebar">
-                                            <UserList />
-                                            <CommunitiesSideBar />
-                                            <div className="additional_buttons">
-                                                <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
-                                            </div>
-                                        </div>
-                                    </>
-                                </CSSTransition>
-                                {!toggle_left_sidebar &&
-                                    <div>
-                                        {/*New post*/}
-                                        <StickyBox offsetTop={70} offsetBottom={'100vh'}>
-                                            <NewPost/>
-                                        </StickyBox>
-                                        {/*Feed*/}
-                                        <Feed />
-                                    </div>
-                                }
-                            </>
-                        )}
-                    </div>
+            <div className="home_body">
+                {/*Header*/}
+                <div className="NavigationBar">
+                    <Navigationbar onChange={handleClick} />
                 </div>
-            </>
+                {/*Home page*/}
+                <div style={{ display: "flex", justifyContent: 'center' }}>
+                    {windowWidth > 1000 && (
+                        <>
+                            {/*Left sidebar*/}
+                            <div className="leftSidebar">
+                                <Profile uid={user.uid} />
+                                <CommunitiesSideBar />
+                            </div>
+
+                            {/*Middle part*/}
+                            <div className="middlePart">
+                                {/*New post*/}
+                                <StickyBox offsetTop={80} offsetBottom={'100vh'}>
+                                    <NewPost />
+                                </StickyBox>
+                                {/*Feed*/}
+                                <Feed />
+                            </div>
+
+                            {/*Right sidebar*/}
+                            <div className="rightSidebar">
+                                <StickyBox offsetTop={100}>
+                                    <UserList />
+                                    <CommunityDescription />
+                                </StickyBox>
+                            </div>
+                        </>
+                    )}
+
+                    {windowWidth <= 1000 && windowWidth > 600 && (
+                        <>
+                            {/*Left sidebar*/}
+                            <div className="leftSidebar">
+                                <Profile uid={user.uid} />
+                                <UserList />
+                                <CommunitiesSideBar />
+                            </div>
+
+                            {/*Middle part*/}
+                            <div className="middlePart">
+                                {/*New post*/}
+                                <StickyBox offsetTop={80} offsetBottom={'100vh'}>
+                                    <NewPost />
+                                </StickyBox>
+                                {/*Feed*/}
+                                <Feed />
+                            </div>
+                        </>
+                    )}
+
+                    {windowWidth <= 600 && (
+                        <>
+                            <CSSTransition
+                                in={toggle_left_sidebar}
+                                timeout={1000}
+                                classNames="menu-transition">
+                                <>
+                                    <div className="smallScreenSidebar">
+                                        <UserList />
+                                        <CommunitiesSideBar />
+                                        <div className="additional_buttons">
+                                            <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
+                                        </div>
+                                    </div>
+                                </>
+                            </CSSTransition>
+                            {!toggle_left_sidebar &&
+                                <div className="smallScreenHomepage">
+                                    {/*New post*/}
+                                    <StickyBox offsetTop={70} offsetBottom={'100vh'}>
+                                        <NewPost />
+                                    </StickyBox>
+                                    {/*Feed*/}
+                                    <Feed />
+                                </div>
+                            }
+                        </>
+                    )}
+                </div>
+            </div>
         )
     }
 }

@@ -1,9 +1,10 @@
 @import url('../DarkMode.css');
 
-.body {
+.home_body {
     background-color: var(--secondary-background-color);
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 .NavigationBar {
@@ -47,6 +48,14 @@
     position: absolute;
     top: 75px;
     transform: translateY(-150%);
+}
+
+.smallScreenHomepage {
+    position: sticky;
+    top: 95px;
+    height: fit-content;
+    margin-inline: 1%;
+    width: 100vw;
 }
 
 .toggleSidebar {
