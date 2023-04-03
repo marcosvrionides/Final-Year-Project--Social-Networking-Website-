@@ -1,6 +1,6 @@
 .delete_button {
-    background-color: red;
-    border: none;
+    background-color: brown;
+    border-radius: 1em;
     width: 100%;
     color: white;
 }

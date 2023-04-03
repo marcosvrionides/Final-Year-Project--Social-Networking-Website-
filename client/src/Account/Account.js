@@ -45,24 +45,29 @@ function Account() {
     }, [viewingUser])
 
     return (
-        <>
-            <br />
+        <div className='account_body'>
             <Profile userID={userID} />
-            <div className='master_container'>
-                <div className='users_about'>
-                    <About userID={userID}/>
+            <div className='about_posts_container'>
+                <div className='about_master_container'>
+                    <h1 className='heading'>About</h1>
+                    <div className='users_about'>
+                        <About userID={userID} />
+                    </div>
                 </div>
-                <div className='users_posts'>
-                    {viewingUserPosts.map((viewingUserPosts, index) => (
-                        <div key={index} className='post_container'>
-                            <p>{viewingUserPosts.community}</p>
-                            <h2>{viewingUserPosts.content}</h2>
-                            <p>{viewingUserPosts.likes} likes</p>
-                        </div>
-                    ))}
+                <div className='posts_master_container'>
+                    <h1 className='heading'>Posts</h1>
+                    <div className='users_posts'>
+                        {viewingUserPosts.map((viewingUserPosts, index) => (
+                            <div key={index} className='post_container'>
+                                <p>{viewingUserPosts.community}</p>
+                                <h2>{viewingUserPosts.content}</h2>
+                                <p>{viewingUserPosts.likes} likes</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 

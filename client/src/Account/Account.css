@@ -1,11 +1,37 @@
 @import url('../DarkMode.css');
 
-.master_container {
-    display: flex;
+.account_body {
+    background-color: var(--background-color);
+    padding: 1em;
+    min-height: 100vh;
 }
 
-.users_posts, .users_about {
-    border: none;
+.about_posts_container {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 2em
+}
+
+.about_master_container,
+.posts_master_container {
+    flex: 1;
+}
+
+.heading {
+    margin-left: 1.5em;
+    color: var(--text-color);
+}
+
+.users_posts,
+.users_about {
+    color: var(--text-color);
+    background-color: grey;
+    border: 7px solid black;
+    border-bottom: 0;
+    border-top-right-radius: 3em;
+    border-top-left-radius: 3em;
+    padding: 3em;
+    min-height: 100vh;
 }
 
 .post_container {
@@ -14,14 +40,20 @@
     border: var(--border);
     padding: 2%;
     background-color: var(--background-color);
-    color: var(--text-color);
     box-shadow: var(--box-shadow);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1000px) {
+    .about_posts_container {
+        flex-direction: column;
+    }
+
     .users_posts {
-        max-height: 100vh;
-        overflow-y: auto;
+        border-radius: 0;
+    }
+
+    .users_about {
+        min-height: unset;
     }
 
     .master_container {

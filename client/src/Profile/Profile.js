@@ -20,7 +20,7 @@ const Profile = (props) => {
         }
     }, [isDarkMode]);
 
-    const userID = props.uid;
+    const userID = props.userID;
     const { user } = UserAuth();
 
     const db = getDatabase();
@@ -35,13 +35,14 @@ const Profile = (props) => {
     console.log(userProfile)
 
     return (
-        <>
-            <div className='profile_container'>
-                <button className='profile_picture'>{userID === user.uid && !userProfile[3] && <img src={user.photoURL} alt='Profile' referrerPolicy="no-referrer" />}</button><br />
-                <hr style={{ width: "80%" }} />
-                <p>{userProfile[1]}</p>
-            </div>
-        </>
+        <div className='profile_container'>
+            <button className='profile_picture'>
+                {userID === user.uid && !userProfile[3] &&
+                    <img src={user.photoURL} alt='Profile' referrerPolicy="no-referrer" />}
+            </button><br />
+            <hr style={{ width: "80%" }} />
+            <p>{userProfile[1]}</p>
+        </div>
     )
 }
 

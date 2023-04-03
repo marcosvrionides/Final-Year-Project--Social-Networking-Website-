@@ -18,9 +18,7 @@ function PostSettings(props) {
   }
 
   return (
-    <>
-      <button className='delete_button' onClick={deletePost}>Delete post</button>
-    </>
+    <button className='delete_button' onClick={deletePost}>Delete post</button>
   )
 }
 

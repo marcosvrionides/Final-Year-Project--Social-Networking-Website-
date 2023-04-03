@@ -72,8 +72,8 @@ const NewPost = () => {
                 content: content,
                 community: communitySelection
             }));
-            if (document.getElementById("file-input").files[0]) {
-                formData.append("uploadedFile", document.getElementById("file-input").files[0]);
+            if (document.getElementById("file_input").files[0]) {
+                formData.append("uploadedFile", document.getElementById("file_input").files[0]);
             }
             fetch("/newPost", {
                 method: "POST",
@@ -95,7 +95,7 @@ const NewPost = () => {
 
     const handleDeleteFile = () => {
         setDeleteFileButton(false);
-        document.getElementById("file-input").value = null; // clear the input value
+        document.getElementById("file_input").value = null; // clear the input value
         formData.delete("uploadedFile"); // remove the uploaded file from the form data
     }
 
@@ -115,31 +115,25 @@ const NewPost = () => {
         <>
             <div className='post_container'>
                 {user.emailVerified ? (
-                    <>
-                        <form onSubmit={handleSubmit}>
-                            <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                <input  className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
-                                <p style={{ fontSize: '0.75em', color: "grey", marginBottom: '1em' }}>{charsLeft}/200 Characters left</p>
-                                <div style={{ display: 'flex', marginBottom: '0.5em' }}>
-                                    <input className="file_input" id="file-input" type="file" onChange={handleFileInput} />
-                                    {deleteFileButton && <button className="removeInputedFileButton" type="button" onClick={handleDeleteFile}>X</button>}
-                                </div>
-                                <div className='post_community'>
-                                    <div style={{ display: 'flex', justifyContent: 'space-around' }}>
-                                        <input className='community_input' placeholder="Add to a community?..." type="text" maxLength={60} value={communityInput} onChange={searchCommunities} />
-                                        <input className='post_button' type="submit" value={"Post"}></input><br />
-                                    </div>
-                                    {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <button className="communities_dropdown" type="button" onClick={() => setCommunitySelection(AllCommunities) & setCommunityInput(AllCommunities)}>{AllCommunities}</button>
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            </div>
-                        </form>
-                    </>
+                    <form onSubmit={handleSubmit}>
+                        <div>
+                            <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
+                            <div className='chars_left'>{charsLeft}/200 Characters left</div>
+                            <input className='community_input' placeholder="Community?..." type="text" maxLength={60} value={communityInput} onChange={searchCommunities} />
+                            <div className='community_dropdown_container'>
+                                {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
+                                    return (
+                                        <div key={index}>
+                                            <button className="communities_dropdown" type="button" onClick={() => setCommunitySelection(AllCommunities) & setCommunityInput(AllCommunities)}>{AllCommunities}</button>
+                                        </div>
+                                    )
+                                })}
+                            </div><br />
+                            <input className="file_input" id="file_input" type="file" onChange={handleFileInput} />
+                            {deleteFileButton && <button className="remove_inputed_file_button" type="button" onClick={handleDeleteFile}>X</button>}
+                            <input className='post_button' type="submit" value={"Post"}></input>
+                        </div>
+                    </form>
                 ) : <strong>Please verify your email to make posts</strong>
                 }
             </div>
