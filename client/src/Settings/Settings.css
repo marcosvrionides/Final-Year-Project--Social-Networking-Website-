@@ -1,12 +1,21 @@
 @import url('../DarkMode.css');
 
 .settings_body {
+  display: flex;
+  flex-direction: column;
   background-color: var(--background-color);
   transition: background-color 0.3s ease-in-out;
   border: var(--border);
+  padding-inline: 5em;
 }
 
-.container {
+.title {
+  margin-top: 2em;
+  margin-left: 3em;
+  color: var(--text-color);
+}
+
+.settings_container {
   background-color: grey;
   border: 7px solid black;
   border-bottom: 0;
@@ -14,11 +23,6 @@
   border-top-left-radius: 3em;
   min-height: 100vh;
   padding: 3em;
-}
-.title {
-  margin-left: 4em;
-  margin-top: 2em;
-  color: var(--text-color);
 }
 
 .item {

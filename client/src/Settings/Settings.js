@@ -47,7 +47,7 @@ function Settings() {
         return (
             <div className='settings_body'>
                 <h1 className='title'>Settings</h1>
-                <div className='container'>
+                <div className='settings_container'>
                     <a href={'/account/'.concat(user.uid)}><button className='item'>Profile</button></a><br />
                     <button className='item' onClick={() => handleSignOut()}>Logout</button>
                     <button className='item' id='darkmode_toggle' onClick={() => handleSetDarkMode()}>
