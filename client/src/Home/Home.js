@@ -113,6 +113,7 @@ function Home() {
                                         <div className="additional_buttons">
                                             <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
                                         </div>
+                                        <br />
                                     </div>
                                 </>
                             </CSSTransition>

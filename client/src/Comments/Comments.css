@@ -36,7 +36,7 @@
 
 .comment-form {
     display: flex;
-    margin: 1em;
+    margin-inline: 1em;
 }
 
 .comment-input {

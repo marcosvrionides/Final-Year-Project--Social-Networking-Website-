@@ -5,13 +5,12 @@
   flex-direction: column;
   background-color: var(--background-color);
   transition: background-color 0.3s ease-in-out;
-  border: var(--border);
-  padding-inline: 5em;
+  padding-inline: 5%;
 }
 
 .title {
   margin-top: 2em;
-  margin-left: 3em;
+  margin-left: 2em;
   color: var(--text-color);
 }
 

@@ -44,6 +44,7 @@
 }
 
 .smallScreenSidebar {
+    background-color: var(--secondary-background-color);
     width: 100%;
     position: absolute;
     top: 75px;
