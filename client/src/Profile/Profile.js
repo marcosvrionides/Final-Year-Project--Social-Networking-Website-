@@ -32,7 +32,6 @@ const Profile = (props) => {
             setUserProfile((userProfile) => [...userProfile, data.val()])
         })
     }, [userID]);
-    console.log(userProfile)
 
     return (
         <div className='profile_container'>

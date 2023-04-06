@@ -55,7 +55,7 @@ function Home() {
                         <>
                             {/*Left sidebar*/}
                             <div className="leftSidebar">
-                                <Profile uid={user.uid} />
+                                <Profile userID={user.uid} />
                                 <CommunitiesSideBar />
                             </div>
 
@@ -83,7 +83,7 @@ function Home() {
                         <>
                             {/*Left sidebar*/}
                             <div className="leftSidebar">
-                                <Profile uid={user.uid} />
+                                <Profile userID={user.uid} />
                                 <UserList />
                                 <CommunitiesSideBar />
                             </div>
