@@ -69,6 +69,7 @@ const NewPost = () => {
             formData.append("content", JSON.stringify({
                 email: user.email,
                 displayName: user.displayName,
+                uid: user.uid,
                 content: content,
                 community: communitySelection
             }));

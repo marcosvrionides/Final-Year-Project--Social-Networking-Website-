@@ -34,7 +34,8 @@ router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
         displayName: data.displayName,
         community: data.community,
         file: fileNameToSave,
-        timestamp: admin.database.ServerValue.TIMESTAMP
+        timestamp: admin.database.ServerValue.TIMESTAMP,
+        uid: data.uid
       }
     )
 

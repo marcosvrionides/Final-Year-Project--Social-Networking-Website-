@@ -45,7 +45,8 @@ const Feed = () => {
                     data.val().likes,
                     data.val().file,
                     data.val().timestamp,
-                    data.val().displayName
+                    data.val().displayName,
+                    data.val().uid
                 ]
                 setPosts((posts) => [newChild, ...posts])
                 setCommentsToggle(false);
@@ -128,7 +129,7 @@ const Feed = () => {
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                                 <div>
                                     {AllPosts[2] && <community style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '5px' }}>{AllPosts[2]}: </community>}
-                                    <user style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '5px' }}>{AllPosts[7]}</user><br />
+                                    <a className='poster_name' href={'/account/'.concat(AllPosts[8])}>{AllPosts[7]}</a><br />
                                     <date style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
                                         {new Date(AllPosts[6]).toLocaleString('en-GB', {
                                             timeZone: 'UTC',
