@@ -67,7 +67,7 @@
 }
 
 .poster_name {
-    color: black;
+    color: var(--text-color);
     font-size: large;
     font-weight: bold;
     margin-bottom: 5px;
@@ -76,6 +76,6 @@
 }
 
 .poster_name:hover {
-    color: brown;
+    color: var(--accent-color);
     font-size: larger;
 }

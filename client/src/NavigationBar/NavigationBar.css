@@ -38,7 +38,7 @@
 }
 
 .homepage_button {
-    color: brown;
+    color: var(--accent-color);
 }
 
 @media (max-width: 600px) {

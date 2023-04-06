@@ -74,7 +74,7 @@ const CommunitiesSideBar = () => {
                     const url = "/home/".concat(AllCommunities);
                     return (
                         <>
-                            <a key={index} href={url}><button className="communities_list">{AllCommunities}</button></a>
+                            <a key={index} href={url}><button className={showAllCommunities ? "communities_list" : "show_all_communities_list"}>{AllCommunities}</button></a>
                         </>
                     )
                 })}

@@ -10,7 +10,7 @@ function CommunitiesList() {
 
     useEffect(() => {
         onChildAdded(communitiesRef, (data) => {
-            setCommunities((communities) => [...communities, data.val().name])
+            setCommunities((communities) => [data.val().name, ...communities])
         })
     }, []);
 
@@ -25,7 +25,7 @@ function CommunitiesList() {
 
     return (
         <>
-            Communities
+            New Communities
             <div style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',

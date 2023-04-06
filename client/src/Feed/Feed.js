@@ -152,7 +152,6 @@ const Feed = () => {
                                     </button>}
                             </div>
                             <content style={{ fontSize: '20px', lineHeight: '1.5' }}>{AllPosts[0]}</content>
-
                             {(
                                 (
                                     AllPosts[5].endsWith('.jpg') ||
@@ -183,7 +182,7 @@ const Feed = () => {
                                 ) : null
                                 )
                             )}
-                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1em' }}>
                                 <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
                                 <button className='comments_button' onClick={() => handleClick(index)}>
                                     <FaRegComment /> Comments
