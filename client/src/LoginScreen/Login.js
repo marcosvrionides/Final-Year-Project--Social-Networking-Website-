@@ -34,7 +34,7 @@ const Login = () => {
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    if (newPassword.length > 6) {
+    if (newPassword.length >= 6) {
       try {
         await signUp(newEmail, newPassword, DisplayName)
         navigate('/home');
