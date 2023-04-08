@@ -57,101 +57,206 @@ const Login = () => {
     }
   }, [user])
 
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth)
+  const setWindowDimensions = () => {
+    setWindowWidth(window.innerWidth)
+  }
+
+  useEffect(() => {
+    window.addEventListener('resize', setWindowDimensions);
+    return () => {
+      window.removeEventListener('resize', setWindowDimensions)
+    }
+  }, []);
+
   if (authMode === "signin") {
-    return (
-      <div className="Auth-form-container">
-        <form className="Auth-form" onSubmit={handleLogin}>
-          <div className="Auth-form-content">
-            <h3 className="Auth-form-title">Sign In</h3>
-            <div className="text-center">
-              Not registered yet?{" "}
-              <span className="link-primary" onClick={changeAuthMode}>
-                Sign Up
-              </span>
+    if (windowWidth > 600) {
+      return (
+        <div className="Auth-form-container">
+          <form className="Auth-form" onSubmit={handleLogin}>
+            <div className="Auth-form-content">
+              <h3 className="Auth-form-title">Sign In</h3>
+              <div className="text-center">
+                <>Not registered yet? </>
+                <span className="link-primary" onClick={changeAuthMode}>
+                  Sign Up
+                </span>
+              </div>
+              <div className="form-group mt-3">
+                <label>Email address</label>
+                <input
+                  type="email"
+                  className="form-control mt-1"
+                  placeholder="Enter email"
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div className="form-group mt-3">
+                <label>Password</label>
+                <input
+                  type="password"
+                  className="form-control mt-1"
+                  placeholder="Enter password"
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+              <div className="d-grid gap-2 mt-3">
+                <button type="submit" className="btn btn-primary">
+                  Submit
+                </button>
+              </div>
             </div>
-            <div className="form-group mt-3">
-              <label>Email address</label>
-              <input
-                type="email"
-                className="form-control mt-1"
-                placeholder="Enter email"
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            <div className="form-group mt-3">
-              <label>Password</label>
-              <input
-                type="password"
-                className="form-control mt-1"
-                placeholder="Enter password"
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-            <div className="d-grid gap-2 mt-3">
-              <button type="submit" className="btn btn-primary">
-                Submit
-              </button>
-            </div>
+          </form>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
+            <GoogleButton onClick={handleGoogleSignIn} />
           </div>
-        </form>
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
-          <GoogleButton onClick={handleGoogleSignIn} />
         </div>
-      </div>
-    )
+      )
+    } else {
+      return (
+        <div className="Auth-form-container-ss">
+          <form onSubmit={handleLogin}>
+            <h3 className="Auth-form-title-ss">Sign In</h3>
+            <div className="email-password">
+              <div>
+                <div className="form-group mt-3">
+                  <label>Email address</label>
+                  <input
+                    type="email"
+                    className="form-control mt-1"
+                    placeholder="Enter email"
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+                <div className="form-group mt-3">
+                  <label>Password</label>
+                  <input
+                    type="password"
+                    className="form-control mt-1"
+                    placeholder="Enter password"
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+                <button type="submit" className="submit-button">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </form>
+          <div className="change-auth-mode">
+            <GoogleButton onClick={handleGoogleSignIn} />
+            Not registered yet?
+            <span className="link-primary" onClick={changeAuthMode}>
+              Sign Up
+            </span>
+            <a style={{ display: "flex", justifyContent: "center", marginTop: "1em" }} href="/terms_and_conditions">Terms and Conditions</a>
+          </div>
+        </div>
+      )
+    }
   }
   if (authMode === "signup") {
-    return (
-      <div className="Auth-form-container">
-        <form className="Auth-form" onSubmit={handleRegister}>
-          <div className="Auth-form-content">
-            <h3 className="Auth-form-title">Register</h3>
-            <div className="text-center">
-              Already registered?{" "}
-              <span className="link-primary" onClick={changeAuthMode}>
-                Sign In
-              </span>
+    if (windowWidth > 600) {
+      return (
+        <div className="Auth-form-container">
+          <form className="Auth-form" onSubmit={handleRegister}>
+            <div className="Auth-form-content">
+              <h3 className="Auth-form-title">Register</h3>
+              <div className="text-center">
+                Already registered?{" "}
+                <span className="link-primary" onClick={changeAuthMode}>
+                  Sign In
+                </span>
+              </div>
+              <div className="form-group mt-3">
+                <label>Email address</label>
+                <input
+                  type="email"
+                  className="form-control mt-1"
+                  placeholder="Email Address"
+                  onChange={(e) => setNewEmail(e.target.value)}
+                />
+              </div>
+              <div className="form-group mt-3">
+                <label>Password</label>
+                <input
+                  type="password"
+                  className="form-control mt-1"
+                  placeholder="Password"
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+              </div>
+              <div className="form-group mt-3">
+                <label>Display Name</label>
+                <input
+                  type="text"
+                  className="form-control mt-1"
+                  placeholder="e.g Jane Doe"
+                  onChange={(e) => setDisplayName(e.target.value)}
+                />
+              </div>
+              <div className="d-grid gap-2 mt-3">
+                <button type="submit" className="btn btn-primary">
+                  Submit
+                </button>
+              </div>
             </div>
-            <div className="form-group mt-3">
-              <label>Email address</label>
-              <input
-                type="email"
-                className="form-control mt-1"
-                placeholder="Email Address"
-                onChange={(e) => setNewEmail(e.target.value)}
-              />
-            </div>
-            <div className="form-group mt-3">
-              <label>Password</label>
-              <input
-                type="password"
-                className="form-control mt-1"
-                placeholder="Password"
-                onChange={(e) => setNewPassword(e.target.value)}
-              />
-            </div>
-            <div className="form-group mt-3">
-              <label>Display Name</label>
-              <input
-                type="text"
-                className="form-control mt-1"
-                placeholder="e.g Jane Doe"
-                onChange={(e) => setDisplayName(e.target.value)}
-              />
-            </div>
-            <div className="d-grid gap-2 mt-3">
-              <button type="submit" className="btn btn-primary">
+          </form>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
+            <GoogleButton onClick={handleGoogleSignIn} />
+          </div>
+          <a style={{ display: "flex", justifyContent: "center", marginTop: "1em" }} href="/terms_and_conditions">Terms and Conditions</a>
+        </div>
+      )
+    } else {
+      return (
+        <div className="Auth-form-container-ss">
+          <form onSubmit={handleRegister}>
+            <h3 className="Auth-form-title-ss">Register</h3>
+            <div className="email-password">
+              <div className="form-group mt-3">
+                <label>Email address</label>
+                <input
+                  type="email"
+                  className="form-control mt-1"
+                  placeholder="Email Address"
+                  onChange={(e) => setNewEmail(e.target.value)}
+                />
+              </div>
+              <div className="form-group mt-3">
+                <label>Password</label>
+                <input
+                  type="password"
+                  className="form-control mt-1"
+                  placeholder="Password"
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+              </div>
+              <div className="form-group mt-3">
+                <label>Display Name</label>
+                <input
+                  type="text"
+                  className="form-control mt-1"
+                  placeholder="e.g Jane Doe"
+                  onChange={(e) => setDisplayName(e.target.value)}
+                />
+              </div>
+              <button type="submit" className="submit-button">
                 Submit
               </button>
             </div>
+          </form>
+          <div className="change-auth-mode">
+            <GoogleButton onClick={handleGoogleSignIn} />
+            Already registered?
+            <span className="link-primary" onClick={changeAuthMode}>
+              Sign In
+            </span>
+            <a style={{ display: "flex", justifyContent: "center", marginTop: "1em" }} href="/terms_and_conditions">Terms and Conditions</a>
           </div>
-        </form>
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "1em" }}>
-          <GoogleButton onClick={handleGoogleSignIn} />
         </div>
-        <a style={{ display: "flex", justifyContent: "center", marginTop: "1em" }} href="/terms_and_conditions">Terms and Conditions</a>
-      </div>
-    )
+      )
+    }
   }
 }
 
