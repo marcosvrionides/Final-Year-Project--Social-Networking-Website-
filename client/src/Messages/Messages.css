@@ -74,7 +74,7 @@
     height: 10em;
     overflow-y: scroll;
     word-wrap: break-word;
-    background-color: lightgrey;
+    background-color: var(--secondary-background-color);
     border-radius: 1em;
     padding: 2%;
 }
@@ -90,24 +90,30 @@
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     margin-right: 0.5em;
+    height: 1.75em;
 }
 
 .send_button {
-    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    border-radius: 1em;
     margin-right: 0.5em;
-    background-color: transparent;
+    height: 1.75em;
 }
 
 .back_button {
-    border: none;
-    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin: 0.5em;
-    padding-inline: 1em;
+    border-radius: 1em;
+    border: 0;
 }
 
 .back_button:hover {
-    background-color: #f0f0f4;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--box-shadow);
 }
 
 .show_all {
