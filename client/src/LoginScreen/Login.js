@@ -22,7 +22,7 @@ const Login = () => {
       await signIn(email, password);
       navigate('/home');
     } catch (error) {
-      console.log(error);
+      alert('Error, please try again.');
     }
   };
 
@@ -34,11 +34,15 @@ const Login = () => {
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    try {
-      await signUp(newEmail, newPassword, DisplayName)
-      navigate('/home');
-    } catch (error) {
-      console.log(error);
+    if (newPassword.length > 6) {
+      try {
+        await signUp(newEmail, newPassword, DisplayName)
+        navigate('/home');
+      } catch (error) {
+        console.log(error);
+      }
+    } else {
+      alert('Password must be at least 6 characters.')
     }
   }
 
