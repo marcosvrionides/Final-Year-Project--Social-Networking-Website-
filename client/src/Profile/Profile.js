@@ -1,36 +1,28 @@
 import React, { useState, useEffect } from 'react'
-import { getDatabase, ref, onChildAdded } from "firebase/database";
+import { getDatabase, ref, onValue } from "firebase/database";
 import './Profile.css'
 import { UserAuth } from '../Context/AuthContext'
 
 const Profile = (props) => {
 
-    const [isDarkMode, setIsDarkMode] = useState(false);
-
-    useEffect(() => {
-        const storedDarkMode = localStorage.getItem('isDarkMode');
-        setIsDarkMode(storedDarkMode === 'true');
-    }, [])
-
-    useEffect(() => {
-        if (isDarkMode) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    }, [isDarkMode]);
-
-    const userID = props.userID;
     const { user } = UserAuth();
+    const userID = props.userID != undefined ? props.userID : user.uid;
 
     const db = getDatabase();
     const usersRef = ref(db, '/users/'.concat(userID));
-    const [userProfile, setUserProfile] = useState([]);
+    const [userProfile, setUserProfile] = useState({ displayName: '', email: '', about: '' });
 
     useEffect(() => {
-        onChildAdded(usersRef, (data) => {
-            setUserProfile((userProfile) => [...userProfile, data.val()])
-        })
+        onValue(usersRef, (snapshot) => {
+            const userData = snapshot.val();
+            if (userData) {
+                setUserProfile({
+                    displayName: userData.displayName || '',
+                    email: userData.email || '',
+                    about: userData.about || ''
+                });
+            }
+        });
     }, [userID]);
 
     return (
@@ -38,9 +30,9 @@ const Profile = (props) => {
             <button className='profile_picture'>
                 {userID === user.uid && !userProfile[3] &&
                     <img src={user.photoURL} alt='Profile' referrerPolicy="no-referrer" />}
-            </button><br />
+            </button>
             <hr style={{ width: "80%" }} />
-            <p>{userProfile[1]}</p>
+            <p>{userProfile.displayName}</p>
         </div>
     )
 }
