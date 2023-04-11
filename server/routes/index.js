@@ -15,6 +15,31 @@ router.get('/', function (req, res, next) {
   res.render('index', { title: 'Express' });
 });
 
+/* Handle set new profile picture */
+router.post('/setProfilePicture', upload.array("profilePicture"), (req, res) => {
+  const profilePicture = req.files[0];
+  const uid = req.body.uid;
+
+  const file = bucket.file(uid);
+  const stream = file.createWriteStream({
+    metadata: {
+      contentType: profilePicture.mimetype
+    }
+  })
+
+  stream.on('error', (err) => {
+    console.error(err);
+    return res.sendStatus(500);
+  });
+
+  stream.on('finish', () => {
+    file.makePublic().then(() => {
+      res.sendStatus(200);
+    });
+  });
+
+  stream.end(profilePicture.buffer);
+})
 
 /* Handle new posts */
 router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
@@ -72,11 +97,15 @@ router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
 
 /* Get post's file */
 router.post('/getFile', async (req, res) => {
-  file = bucket.file(req.body.key)
-  file.createReadStream().on('error', (err) => {
-    console.error('Error reading file:', err.message);
-    res.status(500).send({ error: 'Error reading file' });
-  }).pipe(res);
+  try {
+    file = bucket.file(req.body.key)
+    file.createReadStream().on('error', (err) => {
+      console.error('Error reading file:', err.message);
+      res.status(500).send({ error: 'Error reading file' });
+    }).pipe(res);
+  } catch (error) {
+    console.log(error.message)
+  }
 })
 
 /* Handle new messages */
@@ -156,13 +185,14 @@ router.post('/setUser', (req, res) => {
   const email = req.body.user.email;
   const uid = req.body.user.uid;
   const displayName = req.body.user.displayName;
+  const profilePicture = req.body.user.photoURL;
   const usersRef = database.ref('/users');
   usersRef.once('value', snapshot => {
     const users = snapshot.val();
     if (users && Object.values(users).some(user => user.email === email)) {
       return res.status(200).send({ error: 'Email already exists' });
     }
-    usersRef.child(uid).set({ email, displayName });
+    usersRef.child(uid).set({ email, displayName, profilePicture });
     res.sendStatus(200);
   });
 });

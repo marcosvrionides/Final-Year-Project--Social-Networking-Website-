@@ -8,11 +8,10 @@
     margin-top: 1em;
 }
 
-.profile_picture {
+.profile_picture, .profile_picture img {
     border-radius: 50%;
     width: 100px;
     height: 100px;
-    font-size: 32px;
     box-shadow: var(--box-shadow);
 }
 
