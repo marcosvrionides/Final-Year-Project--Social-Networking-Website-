@@ -204,22 +204,6 @@ router.post('/setUser', (req, res) => {
   });
 });
 
-/* Set user's about info */
-router.post('/saveAbout', (req, res) => {
-  const uid = req.body.uid;
-  const about = req.body.about;
-  const usersRef = database.ref(`/users/${uid}`);
-  usersRef.update({ about })
-    .then(() => {
-      res.sendStatus(200);
-    })
-    .catch((error) => {
-      console.error(error);
-      res.status(500).send({ error: 'Failed to set about info' });
-    });
-});
-
-
 /* Handle new community */
 router.post('/createCommuntiy', async function (req, res) {
   database.ref("/communities").push(

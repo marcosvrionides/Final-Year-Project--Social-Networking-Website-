@@ -52,8 +52,8 @@ const MyGroupChats = ({ showMyChats }) => {
                 {showUsers ?
                     <>
                         {groupChats.slice(0, showAll ? groupChats.length : 3).map((chat) => (
-                            <div key={chat.id}>
-                                <button className="user_list" onClick={() => handleClick(chat.id)}>{chat.name}</button><br />
+                            <div key={chat.id} style={{marginBlock: '0.25em'}}>
+                                <button className="user_list" onClick={() => handleClick(chat.id)}>{chat.name}</button>
                             </div>
                         ))}
                         {groupChats.length > 3 &&

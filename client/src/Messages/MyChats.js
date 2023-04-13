@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getDatabase, ref, onChildAdded, onChildChanged } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged, get, onValue } from "firebase/database";
 import LazyLoadingMessages from "./LazyLoadingMessages";
 import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
@@ -12,7 +12,6 @@ const MyChats = (props) => {
     const messagesRef = ref(db, '/messages');
     const [messages, setMessages] = useState([]);
     const [cleanedMessages, setCleanedMessages] = useState([]);
-    const [showAll, setShowAll] = useState(false);
 
     const [updateMessages, setUpdateMessages] = useState(false);
     useEffect(() => {
@@ -103,6 +102,26 @@ const MyChats = (props) => {
             });
     }, [cleanedMessages]);
 
+    const [users, setUsers] = useState([])
+    useEffect(() => {
+        for (let i = 0; i < cleanedMessages.length; i++) {
+            const usersRef = ref(db, '/users/'.concat(cleanedMessages[i].uid))
+            onValue(usersRef, (user) => {
+                setUsers([...users, user.val()])
+            })
+        }
+    }, [cleanedMessages]);
+
+    useEffect(() => {
+        for (let i = 0; i < namesList.length; i++) {
+            for (let j = 0; j < users.length; j++) {
+                if (namesList[i].email === users[j].email) {
+                    namesList[i].photoURL = (users[j].profilePicture)
+                }
+            }
+        }
+    }, [cleanedMessages])
+
     return (
         <>
             Recent Messages<br />
@@ -110,8 +129,18 @@ const MyChats = (props) => {
                 <>
                     {namesList.length > 0 ? (
                         namesList.slice(0, 3).map((item, index) => (
-                            <div key={index} style={{paddingBlockStart: '0.25em'}}>
-                                <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>{item.displayName}{item.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}</button><br />
+                            <div key={index} style={{ paddingBlockStart: '0.25em' }}>
+                                <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>
+                                    {item.photoURL && <img
+                                        src={item.photoURL}
+                                        style={{
+                                            width: '2em',
+                                            borderRadius: '1em',
+                                            paddingBlock: '0.1em'
+                                        }}
+                                    />}
+                                    {item.displayName}{item.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}
+                                </button>
                             </div>
                         ))
                     ) : <p>No messagges</p>}
