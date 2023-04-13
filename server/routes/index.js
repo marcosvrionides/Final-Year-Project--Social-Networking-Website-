@@ -34,7 +34,14 @@ router.post('/setProfilePicture', upload.array("profilePicture"), (req, res) => 
 
   stream.on('finish', () => {
     file.makePublic().then(() => {
-      res.sendStatus(200);
+      const publicUrl = `https://storage.googleapis.com/${bucket.name}/${uid}`;
+      const userRef = database.ref(`/users/${uid}`);
+      userRef.update({ profilePicture: publicUrl })
+        .then(() => res.sendStatus(200))
+        .catch((err) => {
+          console.error(err);
+          res.sendStatus(500);
+        });
     });
   });
 

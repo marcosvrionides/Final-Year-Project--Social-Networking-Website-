@@ -34,7 +34,12 @@ const Profile = (props) => {
         }
     };
 
-    const [profilePictureUrl, setProfilePictureUrl] = useState('');
+    const [profilePictureUrl, setProfilePictureUrl] = useState(userProfile.photoURL);
+
+    useEffect(() => {
+        setProfilePictureUrl(userProfile.photoURL)
+    }, [userProfile])
+
     const handleProfilePictureUpload = (e) => {
         const profilePicture = e.target.files[0]
         const formData = new FormData();
@@ -44,51 +49,17 @@ const Profile = (props) => {
             method: "POST",
             body: formData
         })
-            .then((res) => {
-                if (res.ok) {
-                    getProfilePicture();
-                }
-            })
     }
-
-    const getProfilePicture = (() => {
-        if (currentUser && userProfile.photoURL != '') {
-            setProfilePictureUrl(userProfile.photoURL);
-        } else {
-            fetch("/getFile", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ key: userID })
-            })
-                .then(response => {
-                    if (response.ok) {
-                        return response.blob();
-                    }
-                }).then(blob => {
-                    const url = URL.createObjectURL(blob);
-                    setProfilePictureUrl(url)
-                }).catch((error) => {
-                    console.log(error)
-                })
-        }
-    })
-
-    useEffect(() => {
-        if (userID) {
-            getProfilePicture();
-        }
-    }, [userID, props])
 
     return (
         <div className='profile_container'>
             <button className="profile_picture" onClick={handleProfilePictureClick}>
-                <img
-                    src={profilePictureUrl}
-                    alt='Profile'
-                    referrerPolicy="no-referrer"
-                />
+                {profilePictureUrl &&
+                    <img
+                        src={userProfile.photoURL}
+                        alt='Profile'
+                        referrerPolicy="no-referrer"
+                    />}
             </button>
             <input
                 type='file'
