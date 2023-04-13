@@ -43,6 +43,10 @@
     box-shadow: var(--box-shadow);
 }
 
+.backButton {
+    font-size: large;
+}
+
 @media (max-width: 1000px) {
     .about_posts_container {
         flex-direction: column;

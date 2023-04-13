@@ -12,6 +12,8 @@
   margin-top: 2em;
   margin-left: 2em;
   color: var(--text-color);
+  display: flex;
+  gap: 1em;
 }
 
 .settings_container {

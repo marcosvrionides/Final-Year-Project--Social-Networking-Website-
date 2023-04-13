@@ -52,10 +52,9 @@ const Profile = (props) => {
     }
 
     const getProfilePicture = (() => {
-        if (userProfile.photoURL && userProfile.photoURL != '') {
+        if (currentUser && userProfile.photoURL != '') {
             setProfilePictureUrl(userProfile.photoURL);
         } else {
-            console.log('test')
             fetch("/getFile", {
                 method: "POST",
                 headers: {

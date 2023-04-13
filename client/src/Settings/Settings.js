@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './Settings.css';
 import { UserAuth } from '../Context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import BackButton from '../BackButton/BackButton';
 
 function Settings() {
     const { user } = UserAuth();
@@ -46,7 +47,7 @@ function Settings() {
     if (user !== null) {
         return (
             <div className='settings_body'>
-                <h1 className='title'>Settings</h1>
+                <h1 className='title'><BackButton/>Settings</h1>
                 <div className='settings_container'>
                     <a href={'/account/'.concat(user.uid)}><button className='item'>Profile</button></a><br />
                     <button className='item' onClick={() => handleSignOut()}>Logout</button>

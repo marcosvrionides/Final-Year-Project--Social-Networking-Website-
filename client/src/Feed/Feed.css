@@ -47,7 +47,8 @@
     border: var(--border);
 }
 
-.dropdown_button, .dropdown_content button {
+.dropdown_button,
+.dropdown_content button {
     border: 0;
     width: 100%;
     text-align: left;
@@ -66,16 +67,29 @@
     display: block;
 }
 
-.poster_name {
-    color: var(--text-color);
+.postCommunity {
     font-size: large;
     font-weight: bold;
-    margin-bottom: 5px;
+}
+
+.poster_name {
+    color: var(--sub-text-color);
     text-decoration: none;
     transition: all 0.25s;
 }
 
 .poster_name:hover {
     color: var(--accent-color);
-    font-size: larger;
+    font-size: large;
+}
+
+.postImage {
+    margin-bottom: 10px;
+    max-width: 100%;
+    max-height: 60vh;
+}
+
+.postText {
+    font-size: 20px;
+    line-height: 1;
 }

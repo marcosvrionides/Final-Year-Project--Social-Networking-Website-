@@ -5,7 +5,7 @@ import Profile from '../Profile/Profile'
 import { UserAuth } from '../Context/AuthContext';
 import About from './About';
 import { getDatabase, onChildAdded, ref } from "firebase/database";
-
+import BackButton from '../BackButton/BackButton';
 
 function Account() {
     const urlparams = useParams();
@@ -46,6 +46,7 @@ function Account() {
 
     return (
         <div className='account_body'>
+            <div className='backButton'><BackButton /></div>
             <Profile userID={userID} />
             <div className='about_posts_container'>
                 <div className='about_master_container'>

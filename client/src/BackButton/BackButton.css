@@ -1,0 +1,11 @@
+.backButton {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    transition: all 0.25s;
+}
+
+.backButton:hover {
+    font-size: larger;
+}

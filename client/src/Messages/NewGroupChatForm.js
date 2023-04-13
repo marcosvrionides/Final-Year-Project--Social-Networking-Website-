@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import "./Messages.css"
 import UserSearch from "../Search/UserSearch";
 import { UserAuth } from "../Context/AuthContext";
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
+import BackButton from "../BackButton/BackButton";
 
 function NewGroupChatForm() {
     const { user } = UserAuth();
@@ -49,7 +50,7 @@ function NewGroupChatForm() {
     return (
         <>
             <form className='new_group_chat_form' onSubmit={handleSubmit}>
-                <h1>Create a new group</h1>
+                <h1 style={{display: 'flex', gap: '1em'}}><BackButton />Create a new group</h1>
                 <div className='form_element'>
                     <label style={{ marginRight: '1em' }} htmlFor='group_name_input'>Group name:</label>
                     <input ref={groupName} id='group_name_input' type={'text'} placeholder='group name...'></input>

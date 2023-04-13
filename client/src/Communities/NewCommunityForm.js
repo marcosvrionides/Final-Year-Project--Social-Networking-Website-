@@ -3,6 +3,7 @@ import "./Communities.css"
 import { UserAuth } from "../Context/AuthContext";
 import { useNavigate } from 'react-router-dom'
 import { getDatabase, ref, onChildAdded } from "firebase/database";
+import BackButton from '../BackButton/BackButton.js'
 
 function NewCommunityForm() {
     const { user } = UserAuth();
@@ -36,8 +37,8 @@ function NewCommunityForm() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    name: communityName.current.value,
-                    description: communityDescription.current.value,
+                    name: communityName.current.value.trim(),
+                    description: communityDescription.current.value.trim(),
                     creator: user.email
                 })
             })
@@ -49,7 +50,7 @@ function NewCommunityForm() {
     return (
         <>
             <form className='new_community_form' onSubmit={handleSubmit}>
-                <h1>Create a new community</h1>
+                <h1 style={{display: 'flex', gap: '1em'}}><BackButton />Create a new community</h1>
                 <div className='form_element'>
                     <label style={{ marginRight: '1em' }} htmlFor='community_name_input'>Community name:</label>
                     <input

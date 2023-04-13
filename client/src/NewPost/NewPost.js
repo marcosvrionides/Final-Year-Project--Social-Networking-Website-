@@ -147,9 +147,11 @@ const NewPost = () => {
                                         )
                                     })}
                                 </div><br />
-                                <input className="file_input" id="file_input" type="file" onChange={handleFileInput} />
-                                {deleteFileButton && <button className="remove_inputed_file_button" type="button" onClick={handleDeleteFile}>X</button>}
-                                <input className='post_button' type="submit" value={"Post"}></input>
+                                <div className="file-post">
+                                    <input className="file_input" id="file_input" type="file" onChange={handleFileInput} />
+                                    {deleteFileButton && <button className="remove_inputed_file_button" type="button" onClick={handleDeleteFile}>X</button>}
+                                    <input className='post_button' type="submit" value={"Post"}></input>
+                                </div>
                             </div>
                         </form>
                     ) : <strong>Please verify your email to make posts</strong>

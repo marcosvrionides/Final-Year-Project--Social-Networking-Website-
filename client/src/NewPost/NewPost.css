@@ -68,7 +68,11 @@
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     padding-inline: 1em;
-    float: right;
+}
+
+.file-post {
+    display: flex;
+    justify-content: space-between;
 }
 
 .remove_inputed_file_button {

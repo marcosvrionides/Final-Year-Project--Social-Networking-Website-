@@ -128,9 +128,9 @@ const Feed = () => {
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                                 <div>
-                                    {AllPosts[2] && <community style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '5px' }}>{AllPosts[2]}: </community>}
+                                    {AllPosts[2] && <div className='postCommunity'>{AllPosts[2]}: </div>}
                                     <a className='poster_name' href={'/account/'.concat(AllPosts[8])}>{AllPosts[7]}</a><br />
-                                    <date style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
+                                    <div style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
                                         {new Date(AllPosts[6]).toLocaleString('en-GB', {
                                             timeZone: 'UTC',
                                             hour12: false,
@@ -140,7 +140,7 @@ const Feed = () => {
                                             month: 'short',
                                             year: 'numeric'
                                         })}
-                                    </date>
+                                    </div>
                                 </div>
                                 {user.email === AllPosts[1] &&
                                     <button
@@ -151,7 +151,7 @@ const Feed = () => {
                                         <CiMenuKebab />
                                     </button>}
                             </div>
-                            <content style={{ fontSize: '20px', lineHeight: '1.5' }}>{AllPosts[0]}</content>
+                            <div className="postText">{AllPosts[0]}</div>
                             {(
                                 (
                                     AllPosts[5].endsWith('.jpg') ||
@@ -162,9 +162,9 @@ const Feed = () => {
                                         style={{ display: 'flex', justifyContent: 'center' }}
                                     >
                                         <img
+                                        className='postImage'
                                             src={postFiles[AllPosts[3]]}
                                             alt="loading..."
-                                            style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '60vh' }}
                                         />
                                         <br />
                                     </div>
