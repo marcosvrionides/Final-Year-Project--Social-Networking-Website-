@@ -76,8 +76,20 @@ function ChatList() {
             <hr />
             {showMyGroupChats &&
               <>
-                <a href="/new_group_chat"><button className="new_group_chat_button">+ Create group chat</button></a><br />
-                <MyGroupChats showMyChats={toggleMyChats} />
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  paddingInline: '0.25em',
+                  marginBottom: '0.25em'
+                }}>
+                  <>My groups:</>
+                  <a href="/new_group_chat">
+                    <button className="new_group_chat_button">+ New</button>
+                  </a>
+                </div>
+                <div>
+                  <MyGroupChats showMyChats={toggleMyChats} />
+                </div>
               </>
             }
             {showBackButton && <button className="back_button" onClick={() => handleBackButton()}>Close</button>}

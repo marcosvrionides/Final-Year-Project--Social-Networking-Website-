@@ -44,17 +44,22 @@ const MyGroupChats = ({ showMyChats }) => {
         setShowUsers(current => !current);
     }
 
+    const [showAll, setShowAll] = useState(false);
+
     if (groupChats.length) {
         return (
             <>
-                Group Chats<br />
                 {showUsers ?
                     <>
-                        {groupChats.map((chat) => (
+                        {groupChats.slice(0, showAll ? groupChats.length : 3).map((chat) => (
                             <div key={chat.id}>
                                 <button className="user_list" onClick={() => handleClick(chat.id)}>{chat.name}</button><br />
                             </div>
                         ))}
+                        {groupChats.length > 3 &&
+                            <button className="show_all" onClick={() => setShowAll(!showAll)}>
+                                {showAll ? 'Hide' : 'Show all'}
+                            </button>}
                     </>
                     : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
                 }

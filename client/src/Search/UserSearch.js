@@ -47,7 +47,7 @@ const UserSearch = ({ selectedUser }) => {
             <input
                 className='users_search_bar'
                 value={inputVal}
-                placeholder='Search users...'
+                placeholder='Search...'
                 onChange={searchUsers}
             />
             {searchedUsers.length > 0 &&

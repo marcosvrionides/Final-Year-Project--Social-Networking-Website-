@@ -121,6 +121,7 @@
     border: 0.1em solid #bbbbbb;
     margin-bottom: 1%;
     background-color: #bbbbbb;
+    border-radius: 0.5em;
 }
 
 .new_group_chat_button {
