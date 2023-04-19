@@ -83,8 +83,15 @@
     font-size: large;
 }
 
-.postImage {
-    margin-bottom: 10px;
+.postContentContainer {
+    margin-top: 1em;
+    display: flex;
+    justify-content: center;
+    border: var(--border);
+    border-radius: 1em;
+}
+
+.postImageVideo {
     max-width: 100%;
     max-height: 60vh;
 }

@@ -159,25 +159,21 @@ const Feed = () => {
                                         AllPosts[5].endsWith('.jpeg') ||
                                         AllPosts[5].endsWith('.png')
                                     ) ? (
-                                        <div
-                                            style={{ display: 'flex', justifyContent: 'center' }}
-                                        >
+                                        <div className='postContentContainer'>
                                             <img
-                                                className='postImage'
+                                                className='postImageVideo'
                                                 src={postFiles[AllPosts[3]]}
                                                 alt="loading..."
                                             />
-                                            <br />
                                         </div>
                                     ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
-                                        <>
+                                        <div className='postContentContainer'>
                                             <video
+                                                className='postImageVideo'
                                                 controls
                                                 src={postFiles[AllPosts[3]]}
-                                                style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '50vh' }}
                                             />
-                                            <br />
-                                        </>
+                                        </div>
                                     ) : (AllPosts[5] !== 'no file') ? (
                                         <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a><br /></>
                                     ) : null
