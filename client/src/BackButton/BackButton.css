@@ -1,7 +1,8 @@
 .backButton {
     display: flex;
     align-items: center;
-    background: transparent;
+    background: var(--accent-color);
+    border-radius: 1em;
     border: none;
     transition: all 0.25s;
 }

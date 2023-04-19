@@ -13,6 +13,21 @@ function Account() {
     const { user } = UserAuth();
     const [viewingUser, setViewingUser] = useState({});
 
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    useEffect(() => {
+        const storedDarkMode = localStorage.getItem('isDarkMode');
+        setIsDarkMode(storedDarkMode === 'true');
+    }, []);
+
+    useEffect(() => {
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    }, [isDarkMode]);
+
     useEffect(() => {
         if (user.uid === userID) {
             setViewingUser(user)
@@ -46,7 +61,7 @@ function Account() {
 
     return (
         <div className='account_body'>
-            <div className='backButton'><BackButton /></div>
+            <h1 className='accountBackButton'><BackButton /></h1>
             <Profile userID={userID} />
             <div className='about_posts_container'>
                 <div className='about_master_container'>

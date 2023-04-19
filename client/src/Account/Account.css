@@ -19,7 +19,7 @@
 
 .heading {
     margin-left: 1.5em;
-    color: var(--text-color);
+    color: var(--accent-color);
 }
 
 .users_posts,
@@ -43,8 +43,10 @@
     box-shadow: var(--box-shadow);
 }
 
-.backButton {
-    font-size: large;
+.accountBackButton {
+    display: flex;
+    justify-content: center;
+    position: absolute;
 }
 
 @media (max-width: 1000px) {
