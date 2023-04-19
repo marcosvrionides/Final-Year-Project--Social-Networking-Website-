@@ -112,6 +112,11 @@ const NewPost = () => {
         }
     }
 
+    const removeCommunityInput = () => {
+        setCommunityInput("");
+        setCommunitySelection("");
+    }
+
     if (charsLeft === 200) {
         return (
             <>
@@ -144,13 +149,28 @@ const NewPost = () => {
                                     onChange={(e) => setContent(e.target.value)}
                                 />
                                 <div className='chars_left'>{charsLeft}/200 Characters left</div>
-                                <input className='community_input' placeholder="Add to community... (optional)" type="text" maxLength={60} value={communityInput} onChange={searchCommunities} />
+                                <div>
+                                    <input
+                                        className='community_input'
+                                        placeholder="Add to community... (optional)"
+                                        type="text"
+                                        maxLength={60}
+                                        value={communityInput}
+                                        onChange={searchCommunities}
+                                    />
+                                    <button
+                                        className="deleteSelectedCommunityButton"
+                                        type="button"
+                                        onClick={() => removeCommunityInput()}>
+                                        X
+                                    </button>
+                                </div>
                                 <div className='community_dropdown_container'>
                                     {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
                                         return (
                                             <div key={index}>
                                                 <button
-                                                    className="communities_dropdown"
+                                                    className={AllCommunities === communitySelection ? "selectedCommunity" : "communities_dropdown"}
                                                     type="button"
                                                     onClick={() => setCommunitySelection(AllCommunities) & setCommunityInput(AllCommunities)}
                                                 >
