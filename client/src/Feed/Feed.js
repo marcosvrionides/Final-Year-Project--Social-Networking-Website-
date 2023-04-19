@@ -102,113 +102,121 @@ const Feed = () => {
 
     const [sortBy, setSortBy] = useState('Newest');
 
-    return (
-        <>
-            <div className="sort_dropdown_container">
-                <button className="dropdown_button">Sort by: {sortBy}</button>
-                <div className="dropdown_content">
-                    <button onClick={() => setSortBy('Likes')}>
-                        {sortBy === 'Likes' ? ('> Likes') : ('Likes')}
-                    </button>
-                    <br />
-                    <button onClick={() => setSortBy('Newest')}>
-                        {sortBy === 'Newest' ? ('> Newest') : ('Newest')}
-                    </button>
-                </div>
-            </div>
-            {posts.sort((a, b) => {
-                if (sortBy === 'Likes') {
-                    return b[4] - a[4];
-                } else if (sortBy === 'Newest') {
-                    return b[6] - a[6];
-                }
-            }).map((AllPosts, index) => {
-                return (
-                    <div key={index} className='feed'>
-                        <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                                <div>
-                                    {AllPosts[2] && <div className='postCommunity'>{AllPosts[2]}: </div>}
-                                    <a className='poster_name' href={'/account/'.concat(AllPosts[8])}>{AllPosts[7]}</a><br />
-                                    <div style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
-                                        {new Date(AllPosts[6]).toLocaleString('en-GB', {
-                                            timeZone: 'UTC',
-                                            hour12: false,
-                                            hour: '2-digit',
-                                            minute: '2-digit',
-                                            day: '2-digit',
-                                            month: 'short',
-                                            year: 'numeric'
-                                        })}
-                                    </div>
-                                </div>
-                                {user.email === AllPosts[1] &&
-                                    <button
-                                        className='post_settings_button'
-                                        onClick={() => toggleSettings(AllPosts[3])}
-                                        style={{ backgroundColor: 'transparent', border: 'none', cursor: 'pointer' }}
-                                    >
-                                        <CiMenuKebab />
-                                    </button>}
-                            </div>
-                            <div className="postText">{AllPosts[0]}</div>
-                            {(
-                                (
-                                    AllPosts[5].endsWith('.jpg') ||
-                                    AllPosts[5].endsWith('.jpeg') ||
-                                    AllPosts[5].endsWith('.png')
-                                ) ? (
-                                    <div
-                                        style={{ display: 'flex', justifyContent: 'center' }}
-                                    >
-                                        <img
-                                        className='postImage'
-                                            src={postFiles[AllPosts[3]]}
-                                            alt="loading..."
-                                        />
-                                        <br />
-                                    </div>
-                                ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
-                                    <>
-                                        <video
-                                            controls
-                                            src={postFiles[AllPosts[3]]}
-                                            style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '50vh' }}
-                                        />
-                                        <br />
-                                    </>
-                                ) : (AllPosts[5] !== 'no file') ? (
-                                    <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a><br /></>
-                                ) : null
-                                )
-                            )}
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1em' }}>
-                                <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
-                                <button className='comments_button' onClick={() => handleClick(index)}>
-                                    <FaRegComment /> Comments
-                                </button>
-                            </div>
-                        </div>
-                        {commentsToggle && index === postIndex &&
-                            <div className='comments-master-container' ref={commentSectionRef}>
-                                <button className='close_comments_button' onClick={() => setCommentsToggle(!commentsToggle)}>
-                                    <AiOutlineClose />
-                                </button>
-                                <CommentSection postID={AllPosts[3]} />
-                            </div>
-                        }
-
-                        {showSettings === AllPosts[3] && (
-                            <div style={{ backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%' }}>
-                                <PostSettings postID={AllPosts[3]} onDelete={handlePostDelete} />
-                            </div>
-                        )}
-
+    if (posts.length > 0) {
+        return (
+            <>
+                <div className="sort_dropdown_container">
+                    <button className="dropdown_button">Sort by: {sortBy}</button>
+                    <div className="dropdown_content">
+                        <button onClick={() => setSortBy('Likes')}>
+                            {sortBy === 'Likes' ? ('> Likes') : ('Likes')}
+                        </button>
+                        <br />
+                        <button onClick={() => setSortBy('Newest')}>
+                            {sortBy === 'Newest' ? ('> Newest') : ('Newest')}
+                        </button>
                     </div>
-                )
-            })}
-        </>
-    );
+                </div>
+                {posts.sort((a, b) => {
+                    if (sortBy === 'Likes') {
+                        return b[4] - a[4];
+                    } else if (sortBy === 'Newest') {
+                        return b[6] - a[6];
+                    }
+                }).map((AllPosts, index) => {
+                    return (
+                        <div key={index} className='feed'>
+                            <div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                                    <div>
+                                        {AllPosts[2] && <div className='postCommunity'>{AllPosts[2]}: </div>}
+                                        <a className='poster_name' href={'/account/'.concat(AllPosts[8])}>{AllPosts[7]}</a><br />
+                                        <div style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
+                                            {new Date(AllPosts[6]).toLocaleString('en-GB', {
+                                                timeZone: 'UTC',
+                                                hour12: false,
+                                                hour: '2-digit',
+                                                minute: '2-digit',
+                                                day: '2-digit',
+                                                month: 'short',
+                                                year: 'numeric'
+                                            })}
+                                        </div>
+                                    </div>
+                                    {user.email === AllPosts[1] &&
+                                        <button
+                                            className='post_settings_button'
+                                            onClick={() => toggleSettings(AllPosts[3])}
+                                            style={{ backgroundColor: 'transparent', border: 'none', cursor: 'pointer' }}
+                                        >
+                                            <CiMenuKebab />
+                                        </button>}
+                                </div>
+                                <div className="postText">{AllPosts[0]}</div>
+                                {(
+                                    (
+                                        AllPosts[5].endsWith('.jpg') ||
+                                        AllPosts[5].endsWith('.jpeg') ||
+                                        AllPosts[5].endsWith('.png')
+                                    ) ? (
+                                        <div
+                                            style={{ display: 'flex', justifyContent: 'center' }}
+                                        >
+                                            <img
+                                                className='postImage'
+                                                src={postFiles[AllPosts[3]]}
+                                                alt="loading..."
+                                            />
+                                            <br />
+                                        </div>
+                                    ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
+                                        <>
+                                            <video
+                                                controls
+                                                src={postFiles[AllPosts[3]]}
+                                                style={{ marginBottom: '10px', maxWidth: '100%', maxHeight: '50vh' }}
+                                            />
+                                            <br />
+                                        </>
+                                    ) : (AllPosts[5] !== 'no file') ? (
+                                        <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a><br /></>
+                                    ) : null
+                                    )
+                                )}
+                                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1em' }}>
+                                    <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
+                                    <button className='comments_button' onClick={() => handleClick(index)}>
+                                        <FaRegComment /> Comments
+                                    </button>
+                                </div>
+                            </div>
+                            {commentsToggle && index === postIndex &&
+                                <div className='comments-master-container' ref={commentSectionRef}>
+                                    <button className='close_comments_button' onClick={() => setCommentsToggle(!commentsToggle)}>
+                                        <AiOutlineClose />
+                                    </button>
+                                    <CommentSection postID={AllPosts[3]} />
+                                </div>
+                            }
+
+                            {showSettings === AllPosts[3] && (
+                                <div style={{ backgroundColor: 'red', borderRadius: '1em', marginTop: '1%', padding: '1%' }}>
+                                    <PostSettings postID={AllPosts[3]} onDelete={handlePostDelete} />
+                                </div>
+                            )}
+
+                        </div>
+                    )
+                })}
+            </>
+        );
+    } else {
+        return (
+            <div className='noPosts'>
+                Its empty in here...
+            </div>
+        )
+    }
 }
 
 export default Feed;

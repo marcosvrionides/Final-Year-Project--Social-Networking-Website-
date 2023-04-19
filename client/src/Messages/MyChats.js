@@ -120,15 +120,16 @@ const MyChats = (props) => {
                 }
             }
         }
+
     }, [cleanedMessages])
 
     return (
         <>
-            Recent Messages<br />
+            Messages:<br />
             {showUsers ?
                 <>
                     {namesList.length > 0 ? (
-                        namesList.slice(0, 3).map((item, index) => (
+                        namesList.reverse()/*.slice(0, 3)*/.map((item, index) => (
                             <div key={index} style={{ paddingBlockStart: '0.25em' }}>
                                 <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>
                                     {item.photoURL && <img

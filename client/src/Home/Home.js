@@ -84,8 +84,8 @@ function Home() {
                             {/*Left sidebar*/}
                             <div className="leftSidebar">
                                 <Profile userID={user.uid} />
-                                <UserList />
                                 <CommunitiesSideBar />
+                                <UserList />
                             </div>
 
                             {/*Middle part*/}
@@ -108,8 +108,8 @@ function Home() {
                                 classNames="menu-transition">
                                 <>
                                     <div className="smallScreenSidebar">
-                                        <UserList />
                                         <CommunitiesSideBar />
+                                        <UserList />
                                         <div className="additional_buttons">
                                             <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
                                         </div>
