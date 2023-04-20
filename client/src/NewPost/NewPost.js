@@ -113,7 +113,6 @@ const NewPost = () => {
     }
 
     const removeCommunityInput = () => {
-        setCommunityInput("");
         setCommunitySelection("");
     }
 
@@ -158,28 +157,43 @@ const NewPost = () => {
                                         value={communityInput}
                                         onChange={searchCommunities}
                                     />
-                                    <button
-                                        className="deleteSelectedCommunityButton"
-                                        type="button"
-                                        onClick={() => removeCommunityInput()}>
-                                        X
-                                    </button>
+
                                 </div>
-                                <div className='community_dropdown_container'>
-                                    {communityInput.length > 0 && cleanedSearchedCommunities.map((AllCommunities, index) => {
-                                        return (
-                                            <div key={index}>
-                                                <button
-                                                    className={AllCommunities === communitySelection ? "selectedCommunity" : "communities_dropdown"}
-                                                    type="button"
-                                                    onClick={() => setCommunitySelection(AllCommunities) & setCommunityInput(AllCommunities)}
-                                                >
-                                                    {AllCommunities}
-                                                </button>
-                                            </div>
-                                        )
-                                    })}
-                                </div><br />
+                                {communityInput.length > 0 &&
+                                    <>
+                                        <div style={{ display: 'flex', gap: '1em' }}>
+                                            Select:
+                                            {communitySelection.length > 0 &&
+                                                <div className="slectedCommunity">
+                                                    <text id="name">{communitySelection}</text>
+                                                    <button
+                                                        className="deleteSelectedCommunityButton"
+                                                        type="button"
+                                                        onClick={() => removeCommunityInput()}>
+                                                        X
+                                                    </button>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div className='community_dropdown_container'>
+                                            {cleanedSearchedCommunities.map((AllCommunities, index) => {
+                                                return (
+                                                    <div key={index}>
+                                                        <button
+                                                            className={"communities_dropdown"}
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setCommunitySelection(AllCommunities)
+                                                            }}
+                                                        >
+                                                            {AllCommunities}
+                                                        </button>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                    </>
+                                }<br />
                                 <div className="file-post">
                                     <input className="file_input" id="file_input" type="file" onChange={handleFileInput} />
                                     {deleteFileButton && <button className="remove_inputed_file_button" type="button" onClick={handleDeleteFile}>X</button>}

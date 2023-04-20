@@ -64,13 +64,23 @@
     color: black;
 }
 
-.deleteSelectedCommunityButton {
-    position: absolute;
-    right: 3em;
-    background-color: #eeeeee;
-    color: #bbbbbb;
+.slectedCommunity {
+    display: flex;
+    gap: 0.5em;
+    background-color: blue;
     border-radius: 1em;
-    border: 0.1em solid #bbbbbb;
+    padding-inline: 0.5em;
+}
+
+.slectedCommunity #name {
+    color: white;
+    font-weight: bold;
+}
+
+.deleteSelectedCommunityButton {
+    background-color: transparent;
+    color: white;
+    border: none;
     padding-inline: 0.5em;
 }
 
