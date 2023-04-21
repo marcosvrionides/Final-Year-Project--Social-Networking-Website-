@@ -164,6 +164,7 @@ const Feed = () => {
                                                 className='postImageVideo'
                                                 src={postFiles[AllPosts[3]]}
                                                 alt="loading..."
+                                                // download={AllPosts[5]}
                                             />
                                         </div>
                                     ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
@@ -172,10 +173,15 @@ const Feed = () => {
                                                 className='postImageVideo'
                                                 controls
                                                 src={postFiles[AllPosts[3]]}
+                                                // download={AllPosts[5]}
                                             />
                                         </div>
                                     ) : (AllPosts[5] !== 'no file') ? (
-                                        <><a href={postFiles[AllPosts[3]]} download>{AllPosts[5]}</a><br /></>
+                                        <>
+                                            <a href={postFiles[AllPosts[3]]} download={AllPosts[5]}>
+                                                {AllPosts[5]}
+                                            </a><br />
+                                        </>
                                     ) : null
                                     )
                                 )}
