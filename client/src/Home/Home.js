@@ -47,8 +47,6 @@ function Home() {
         setRerender(true);
     }
 
-    console.log(rerender)
-    
     if (user) {
         return (
             <div className="home_body">
