@@ -3,7 +3,7 @@ import "./NewPost.css"
 import { getDatabase, ref, onChildAdded } from "firebase/database";
 import { UserAuth } from "../Context/AuthContext";
 
-const NewPost = () => {
+const NewPost = (props) => {
 
     const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -85,6 +85,7 @@ const NewPost = () => {
                     setCommunitySelection("");
                     setCommunityInput("");
                     handleDeleteFile();
+                    props.onChange(true);
                 })
                 .catch((error) => {
                     console.log(error);
@@ -92,12 +93,10 @@ const NewPost = () => {
         }
     }
 
-
-
     const handleDeleteFile = () => {
         setDeleteFileButton(false);
-        document.getElementById("file_input").value = null; // clear the input value
-        formData.delete("uploadedFile"); // remove the uploaded file from the form data
+        document.getElementById("file_input").value = null;
+        formData.delete("uploadedFile");
     }
 
     const [deleteFileButton, setDeleteFileButton] = useState(false);

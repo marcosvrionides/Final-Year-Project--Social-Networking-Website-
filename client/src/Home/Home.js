@@ -42,6 +42,13 @@ function Home() {
         set_toggle_left_sidebar(!toggle_left_sidebar);
     }
 
+    const [rerender, setRerender] = useState(false);
+    const handleRerender = () => {
+        setRerender(true);
+    }
+
+    console.log(rerender)
+    
     if (user) {
         return (
             <div className="home_body">
@@ -63,7 +70,7 @@ function Home() {
                             <div className="middlePart">
                                 {/*New post*/}
                                 <StickyBox offsetTop={80} offsetBottom={'100vh'}>
-                                    <NewPost />
+                                    <NewPost onChange={handleRerender} />
                                 </StickyBox>
                                 {/*Feed*/}
                                 <Feed />
@@ -92,7 +99,7 @@ function Home() {
                             <div className="middlePart">
                                 {/*New post*/}
                                 <StickyBox offsetTop={80} offsetBottom={'100vh'}>
-                                    <NewPost />
+                                    <NewPost onChange={handleRerender} />
                                 </StickyBox>
                                 {/*Feed*/}
                                 <Feed />
@@ -120,7 +127,7 @@ function Home() {
                             <div className="smallScreenHomepage">
                                 {/*New post*/}
                                 <StickyBox offsetTop={70} offsetBottom={'100vh'}>
-                                    <NewPost />
+                                    <NewPost onChange={handleRerender} />
                                 </StickyBox>
                                 {/*Feed*/}
                                 <Feed />
