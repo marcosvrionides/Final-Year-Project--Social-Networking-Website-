@@ -111,22 +111,20 @@ function Home() {
                                         <CommunitiesSideBar />
                                         <UserList />
                                         <div className="additional_buttons">
-                                            <a href='/settings'><button id="settingsButton"><FiSettings /></button></a>
+                                            <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
                                         </div>
                                         <br />
                                     </div>
                                 </>
                             </CSSTransition>
-                            {!toggle_left_sidebar &&
-                                <div className="smallScreenHomepage">
-                                    {/*New post*/}
-                                    <StickyBox offsetTop={70} offsetBottom={'100vh'}>
-                                        <NewPost />
-                                    </StickyBox>
-                                    {/*Feed*/}
-                                    <Feed />
-                                </div>
-                            }
+                            <div className="smallScreenHomepage">
+                                {/*New post*/}
+                                <StickyBox offsetTop={70} offsetBottom={'100vh'}>
+                                    <NewPost />
+                                </StickyBox>
+                                {/*Feed*/}
+                                <Feed />
+                            </div>
                         </>
                     )}
                 </div>

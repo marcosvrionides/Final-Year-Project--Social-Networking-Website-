@@ -11,7 +11,7 @@
     position: sticky;
     top: 0;
     width: 100%;
-    z-index: 1;
+    z-index: 2;
 }
 
 .leftSidebar {
@@ -44,7 +44,8 @@
 }
 
 .smallScreenSidebar {
-    background-color: var(--secondary-background-color);
+    z-index: 1;
+    background-color: transparent;
     width: 100%;
     position: absolute;
     top: 75px;
@@ -69,16 +70,11 @@
     
 }
 
-#logoutButton {
+#settingsButton {
     background-color: var(--background-color);
     border: var(--border);
     border-radius: 1em;
-    color: var(--text-color);
-}
-
-#settingsButton {
-    background-color: transparent;
-    border: none;
+    box-shadow: var(--box-shadow);
     color: var(--text-color);
 }
 
