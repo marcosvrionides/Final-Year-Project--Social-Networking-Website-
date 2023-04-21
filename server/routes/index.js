@@ -259,12 +259,10 @@ router.post('/searchUsers', (req, res) => {
 
 /* Handle save about */
 router.post('/saveAbout', async function (req, res) {
-  database.ref("/users").push(
-    {
-      about: req.body.text,
-      uid: req.body.uid
-    }
-  );
+  const uid = req.body.uid;
+  const about = req.body.about;
+  const aboutRef = database.ref(`/users/${uid}/about`);
+  await aboutRef.set(about);
   res.sendStatus(200);
 });
 
