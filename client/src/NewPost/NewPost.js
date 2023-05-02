@@ -122,7 +122,7 @@ const NewPost = (props) => {
                     {user.emailVerified ? (
                         <form onSubmit={handleSubmit}>
                             <div>
-                                <input className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
+                                <textarea className='post_content' placeholder="Say something..." type="text" maxLength={200} value={content} onChange={(e) => setContent(e.target.value)} />
                                 <div className='chars_left'>{charsLeft}/200 Characters left</div>
                             </div>
                         </form>
@@ -138,7 +138,7 @@ const NewPost = (props) => {
                     {user.emailVerified ? (
                         <form onSubmit={handleSubmit}>
                             <div>
-                                <input
+                                <textarea
                                     className='post_content'
                                     placeholder="Say something..."
                                     type="text"

@@ -18,6 +18,10 @@
     transition: background-color 0.2s;
 }
 
+.post_content::-webkit-scrollbar {
+    display: none;
+}
+
 .post_content:hover {
     background-color: #ebebeb;
 }
