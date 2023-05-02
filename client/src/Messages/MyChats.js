@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getDatabase, ref, onChildAdded, onChildChanged, get, onValue } from "firebase/database";
+import { getDatabase, ref, onChildAdded, onChildChanged, onValue } from "firebase/database";
 import LazyLoadingMessages from "./LazyLoadingMessages";
 import { UserAuth } from "../Context/AuthContext";
 import { BiArrowBack } from 'react-icons/bi';
@@ -56,27 +56,8 @@ const MyChats = (props) => {
         setCleanedMessages(cleanedMessage);
     }, [messages])
 
-    const [uid, setUid] = useState(user.uid);
-    const [showChat, setShowChat] = useState(false);
-    const [showUsers, setShowUsers] = useState(true);
-    const handleClick = (chatWith) => {
-        if (!(chatWith.length > 0)) {
-            props.showMyGroupChats(true)
-        } else {
-            props.showMyGroupChats(false);
-        }
-        for (let i = 0; i < namesList.length; i++) {
-            if (namesList[i].uid === chatWith) {
-                namesList[i].read = 'read';
-                break;
-            }
-        }
-        setShowChat(current => !current);
-        setUid(chatWith);
-        setShowUsers(current => !current);
-    }
 
-    const [namesList, setNamesList] = useState([]);
+    const [usersList, setUsersList] = useState([]); //list of objects of all users that the current user has messages with
     useEffect(() => {
         const promises = cleanedMessages.map((message) =>
             fetch("/searchUsers", {
@@ -94,57 +75,55 @@ const MyChats = (props) => {
 
         Promise.all(promises)
             .then((data) => {
-                const displayNames = data.map((userData) => userData[0]);
-                setNamesList(displayNames);
+                const users = data.map((userData) => userData[0]);
+                setUsersList(users);
             })
-            .catch((error) => {
-                console.error(error.message);
-            });
     }, [cleanedMessages]);
 
-    const [users, setUsers] = useState([])
-    useEffect(() => {
-        for (let i = 0; i < cleanedMessages.length; i++) {
-            const usersRef = ref(db, '/users/'.concat(cleanedMessages[i].uid))
-            onValue(usersRef, (user) => {
-                setUsers([...users, user.val()])
-            })
+    const [uid, setUid] = useState(user.uid);
+    const [showChat, setShowChat] = useState(false);
+    const [showUsers, setShowUsers] = useState(true);
+    const handleClick = (chatWith) => {
+        if (!chatWith.length > 0) {
+            props.showMyGroupChats(true)
+        } else {
+            props.showMyGroupChats(false);
         }
-    }, [cleanedMessages]);
-
-    useEffect(() => {
-        for (let i = 0; i < namesList.length; i++) {
-            for (let j = 0; j < users.length; j++) {
-                if (namesList[i].email === users[j].email) {
-                    namesList[i].photoURL = (users[j].profilePicture)
-                }
+        for (let i = 0; i < usersList.length; i++) {
+            if (usersList[i].uid === chatWith) {
+                usersList[i].read = 'read';
+                break;
             }
         }
-
-    }, [cleanedMessages])
+        setShowChat(current => !current);
+        setUid(chatWith);
+        setShowUsers(current => !current);
+    }
 
     return (
         <>
             Messages:<br />
             {showUsers ?
                 <>
-                    {namesList.length > 0 ? (
-                        namesList.reverse()/*.slice(0, 3)*/.map((item, index) => (
+                    {usersList.length > 0 ? (
+                        usersList.map((user, index) => (
                             <div key={index} style={{ paddingBlockStart: '0.25em' }}>
-                                <button className="user_list" onClick={() => handleClick(cleanedMessages[index].uid)}>
-                                    {item.photoURL && <img
-                                        src={item.photoURL}
-                                        style={{
-                                            width: '2em',
-                                            borderRadius: '1em',
-                                            paddingBlock: '0.1em'
-                                        }}
-                                    />}
-                                    {item.displayName}{item.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}
+                                <button className="user_list" onClick={() => handleClick(user.uid)}>
+                                    {user.photoURL &&
+                                        <img
+                                            src={user.photoURL}
+                                            style={{
+                                                width: '2em',
+                                                borderRadius: '1em',
+                                                paddingBlock: '0.1em'
+                                            }}
+                                        />
+                                    }
+                                    {user.displayName}{user.read === 'sent' && <MdMarkChatUnread style={{ marginLeft: '0.5em' }} />}
                                 </button>
                             </div>
                         ))
-                    ) : <p>No messagges</p>}
+                    ) : <button className="user_list"><strong>No messagges</strong></button>}
                 </>
                 : <button className="back_button" onClick={() => handleClick({})}><BiArrowBack /></button>
             }
