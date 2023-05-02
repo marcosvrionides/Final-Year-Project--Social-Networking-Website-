@@ -75,7 +75,7 @@ const GroupMessages = (props) => {
                 })}
             </div><br />
             <div className="send_message_input">
-                <input className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => { if (e.key === 'Enter') { SendMessage() } }} /> <button className="send_button" onClick={SendMessage} ><AiOutlineSend /></button >
+                <textarea className="message" ref={inputRef} placeholder="message..." onKeyDown={(e) => { if (e.key === 'Enter') { SendMessage() } }} /> <button className="send_button" onClick={SendMessage} ><AiOutlineSend /></button >
             </div>
         </>
     )

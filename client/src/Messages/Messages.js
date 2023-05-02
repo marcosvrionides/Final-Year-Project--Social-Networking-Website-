@@ -85,7 +85,7 @@ const Messages = (props) => {
       </div>
       <br />
       <div className="send_message_input">
-        <input
+        <textarea
           className="message"
           ref={inputRef}
           placeholder="message..."

@@ -93,7 +93,8 @@
     border-radius: 1em;
     border: 0.1em solid #bbbbbb;
     margin-right: 0.5em;
-    height: 1.75em;
+    resize: none;
+    height: 3em;
 }
 
 .send_button {
@@ -103,7 +104,7 @@
     border: 0;
     border-radius: 1em;
     margin-right: 0.5em;
-    height: 1.75em;
+    height: 3em;
 }
 
 .back_button {
@@ -163,4 +164,10 @@
     margin-top: 1%;
     background-color: #ffffff;
     border-radius: 0.5em;
+}
+
+@media (min-width: 600px) {
+    .message::-webkit-scrollbar {
+        display: none;
+    }
 }
