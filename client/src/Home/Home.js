@@ -107,22 +107,15 @@ function Home() {
 
                     {windowWidth <= 600 && (
                         <>
-                            <CSSTransition
-                                in={toggle_left_sidebar}
-                                timeout={1000}
-                                classNames="menu-transition">
-                                <>
-                                    <div className="smallScreenSidebar">
-                                        <CommunitiesSideBar />
-                                        <UserList />
-                                        <div className="additional_buttons">
-                                            <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
-                                        </div>
-                                        <br />
-                                    </div>
-                                </>
-                            </CSSTransition>
-                            <div className="smallScreenHomepage">
+                            <div className={toggle_left_sidebar ? "smallScreenSidebar" : "hideSmallScreenSidebar"}>
+                                <CommunitiesSideBar />
+                                <UserList />
+                                <div className="additional_buttons">
+                                    <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
+                                </div>
+                                <br />
+                            </div>
+                            <div className={toggle_left_sidebar ? "hideSmallScreenHomepage" : "smallScreenHomepage"}>
                                 {/*New post*/}
                                 <StickyBox offsetTop={70} offsetBottom={'100vh'}>
                                     <NewPost onChange={handleRerender} />
