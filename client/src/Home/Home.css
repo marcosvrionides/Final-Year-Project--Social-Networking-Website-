@@ -45,8 +45,20 @@
 
 .loginSidebar {
     position: fixed;
-    bottom: 2.5%;
-    right: 25%
+    top: 2em;
+    right: 2em;
+    width: 20em;
+    height: auto;
+    background-color: white;
+    border: 0.1em solid black;
+    border-radius: 1em;
+    padding: 1em;
+}
+
+.loginSidebar button {
+    background-color: transparent;
+    border: 0;
+    color: blue;
 }
 
 .smallScreenSidebar {

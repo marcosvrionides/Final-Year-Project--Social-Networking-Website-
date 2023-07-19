@@ -186,7 +186,7 @@ const Feed = () => {
                                     )
                                 )}
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1em' }}>
-                                    {user && <div className='likes'><LikeButton postID={AllPosts[3]} /></div>}
+                                    <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
                                     <button className='comments_button' onClick={() => handleClick(index)}>
                                         <FaRegComment /> Comments
                                     </button>

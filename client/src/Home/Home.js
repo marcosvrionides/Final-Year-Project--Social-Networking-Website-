@@ -12,18 +12,12 @@ import "./Home.css";
 import { UserAuth } from "../Context/AuthContext";
 import CommunityDescription from "../Communities/Description/Description.js";
 import { FiSettings } from 'react-icons/fi';
-import Login from "../LoginScreen/Login.js"
 
 function Home() {
 
     const navigate = useNavigate()
 
     const { user } = UserAuth();
-    // useEffect(() => {
-    //     if (user === null) {
-    //         navigate('/login');
-    //     }
-    // }, [user])
 
     const [windowWidth, setWindowWidth] = useState(window.innerWidth)
     const setWindowDimensions = () => {
@@ -85,7 +79,7 @@ function Home() {
                             </div>
                             :
                             <div className="loginSidebar">
-                                    <button onClick={() => navigate('/login')}>Sign In</button>
+                                Please <button onClick={() => navigate('/login')}>Sign In</button> to access the sites full feature set
                             </div>
                         }
                     </>
@@ -94,42 +88,60 @@ function Home() {
                 {windowWidth <= 1000 && windowWidth > 600 && (
                     <>
                         {/*Left sidebar*/}
-                        <div className="leftSidebar">
-                            <Profile userID={user.uid} />
-                            <CommunitiesSideBar />
-                            <UserList />
-                        </div>
+                        {user &&
+                            <div className="leftSidebar">
+                                <Profile userID={user.uid} />
+                                <CommunitiesSideBar />
+                                <UserList />
+                            </div>
+                        }
 
                         {/*Middle part*/}
                         <div className="middlePart">
                             {/*New post*/}
-                            <StickyBox offsetTop={80} offsetBottom={'100vh'}>
+                            {user && <StickyBox offsetTop={80} offsetBottom={'100vh'}>
                                 <NewPost onChange={handleRerender} />
                             </StickyBox>
+                            }
                             {/*Feed*/}
                             <Feed />
                         </div>
+                        {/*Login*/}
+                        {!user &&
+                            <div className="loginSidebar">
+                                Please <button onClick={() => navigate('/login')}>Sign In</button> to access the sites full feature set
+                            </div>
+                        }
                     </>
                 )}
 
                 {windowWidth <= 600 && (
                     <>
-                        <div className={toggle_left_sidebar ? "smallScreenSidebar" : "hideSmallScreenSidebar"}>
-                            <CommunitiesSideBar />
-                            <UserList />
-                            <div className="additional_buttons">
-                                <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
+                        {user &&
+                            <div className={toggle_left_sidebar ? "smallScreenSidebar" : "hideSmallScreenSidebar"}>
+                                <CommunitiesSideBar />
+                                <UserList />
+                                <div className="additional_buttons">
+                                    <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
+                                </div>
+                                <br />
                             </div>
-                            <br />
-                        </div>
+                        }
                         <div className={toggle_left_sidebar ? "hideSmallScreenHomepage" : "smallScreenHomepage"}>
                             {/*New post*/}
-                            <StickyBox offsetTop={70} offsetBottom={'100vh'}>
-                                <NewPost onChange={handleRerender} />
-                            </StickyBox>
+                            {user &&
+                                <StickyBox offsetTop={70} offsetBottom={'100vh'}>
+                                    <NewPost onChange={handleRerender} />
+                                </StickyBox>
+                            }
                             {/*Feed*/}
                             <Feed />
                         </div>
+                        {!user &&
+                            <div className="loginSidebar">
+                                Please <button onClick={() => navigate('/login')}>Sign In</button> to access the sites full feature set
+                            </div>
+                        }
                     </>
                 )}
             </div>

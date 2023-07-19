@@ -22,7 +22,7 @@ const LikeButton = (props) => {
     setIsClicked(false);
     onChildAdded(likesRef, (snapshot) => {
       setLikers((likers) => [...likers, snapshot.key])
-      if (snapshot.key === user.uid) {
+      if (user && snapshot.key === user.uid) {
         setIsClicked(snapshot.val());
       }
     })
@@ -51,9 +51,11 @@ const LikeButton = (props) => {
 
   return (
     <>
-      <button className="like_button" onClick={handleLike}>
-        {isClicked ? <FcLike /> : <AiOutlineHeart />}
-      </button>
+      {user &&
+        <button className="like_button" onClick={handleLike}>
+          {isClicked ? <FcLike /> : <AiOutlineHeart />}
+        </button>
+      }
       <button className="like_button" onClick={() => setShowLikers(!showLikers)}>
         {likes}
         {likes === 1
