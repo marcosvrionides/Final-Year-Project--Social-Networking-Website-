@@ -108,6 +108,7 @@ const Login = () => {
                 <button type="submit" className="btn btn-primary">
                   Submit
                 </button>
+                <button className="no-account-continue" onClick={() => navigate('/home')}>Continue without an account</button>
               </div>
             </div>
           </form>
@@ -144,6 +145,7 @@ const Login = () => {
                 <button type="submit" className="submit-button">
                   Submit
                 </button>
+                <button className="no-account-continue" onClick={() => navigate('/home')}>Continue without an account</button>
               </div>
             </div>
           </form>

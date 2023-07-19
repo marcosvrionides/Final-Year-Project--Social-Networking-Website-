@@ -45,8 +45,7 @@
 
 .loginSidebar {
     position: fixed;
-    top: 2em;
-    right: 2em;
+    bottom: 2em;
     width: 20em;
     height: auto;
     background-color: white;
