@@ -102,14 +102,20 @@ const NewPost = (props) => {
     const [deleteFileButton, setDeleteFileButton] = useState(false);
     const handleFileInput = (e) => {
         const file = e.target.files[0];
+        const fileType = file.type.split("/")[0];
+
         if (file.size > 1048576 * 240) {
             handleDeleteFile();
             alert("File too large. Max size 240MB.");
-        } else {
-            formData.append("uploadedFile", e.target.files[0]);
+        } else if (fileType === "image" || fileType === "video") {
+            formData.append("uploadedFile", file);
             setDeleteFileButton(true);
+        } else {
+            handleDeleteFile();
+            alert("Only photos and videos are allowed.");
         }
     }
+
 
     const removeCommunityInput = () => {
         setCommunitySelection("");
