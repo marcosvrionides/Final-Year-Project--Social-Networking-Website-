@@ -105,18 +105,20 @@ const Feed = () => {
     if (posts.length > 0) {
         return (
             <>
-                <div className="sort_dropdown_container">
-                    <button className="dropdown_button">Sort by: {sortBy}</button>
-                    <div className="dropdown_content">
-                        <button onClick={() => setSortBy('Likes')}>
-                            {sortBy === 'Likes' ? ('> Likes') : ('Likes')}
-                        </button>
-                        <br />
-                        <button onClick={() => setSortBy('Newest')}>
-                            {sortBy === 'Newest' ? ('> Newest') : ('Newest')}
-                        </button>
+                {user &&
+                    <div className="sort_dropdown_container">
+                        <button className="dropdown_button">Sort by: {sortBy}</button>
+                        <div className="dropdown_content">
+                            <button onClick={() => setSortBy('Likes')}>
+                                {sortBy === 'Likes' ? ('> Likes') : ('Likes')}
+                            </button>
+                            <br />
+                            <button onClick={() => setSortBy('Newest')}>
+                                {sortBy === 'Newest' ? ('> Newest') : ('Newest')}
+                            </button>
+                        </div>
                     </div>
-                </div>
+                }
                 {posts.sort((a, b) => {
                     if (sortBy === 'Likes') {
                         return b[4] - a[4];
@@ -130,7 +132,7 @@ const Feed = () => {
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                                     <div>
                                         {AllPosts[2] && <div className='postCommunity'>{AllPosts[2]}: </div>}
-                                        <a className='poster_name' href={'/account/'.concat(AllPosts[8])}>{AllPosts[7]}</a><br />
+                                        <a className='poster_name' href={user ? '/account/'.concat(AllPosts[8]) : '/home'}>{AllPosts[7]}</a><br />
                                         <div style={{ fontSize: '14px', color: 'gray', marginBottom: '5px' }}>
                                             {new Date(AllPosts[6]).toLocaleString('en-GB', {
                                                 timeZone: 'UTC',
@@ -143,7 +145,7 @@ const Feed = () => {
                                             })}
                                         </div>
                                     </div>
-                                    {user.email === AllPosts[1] &&
+                                    {user && user.email === AllPosts[1] &&
                                         <button
                                             className='post_settings_button'
                                             onClick={() => toggleSettings(AllPosts[3])}
@@ -164,7 +166,6 @@ const Feed = () => {
                                                 className='postImageVideo'
                                                 src={postFiles[AllPosts[3]]}
                                                 alt="loading..."
-                                                // download={AllPosts[5]}
                                             />
                                         </div>
                                     ) : (AllPosts[5].endsWith('.mp4') || AllPosts[5].endsWith('.webm') ? (
@@ -173,7 +174,6 @@ const Feed = () => {
                                                 className='postImageVideo'
                                                 controls
                                                 src={postFiles[AllPosts[3]]}
-                                                // download={AllPosts[5]}
                                             />
                                         </div>
                                     ) : (AllPosts[5] !== 'no file') ? (
@@ -186,7 +186,7 @@ const Feed = () => {
                                     )
                                 )}
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1em' }}>
-                                    <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
+                                    {user && <div className='likes'><LikeButton postID={AllPosts[3]} /></div>}
                                     <button className='comments_button' onClick={() => handleClick(index)}>
                                         <FaRegComment /> Comments
                                     </button>

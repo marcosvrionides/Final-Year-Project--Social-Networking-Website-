@@ -43,6 +43,12 @@
     width: 25em;
 }
 
+.loginSidebar {
+    position: fixed;
+    bottom: 2.5%;
+    right: 25%
+}
+
 .smallScreenSidebar {
     z-index: 1;
     background-color: transparent;

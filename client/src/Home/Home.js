@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css'
 import NewPost from "../NewPost/NewPost.js";
 import Navigationbar from "../NavigationBar/NavigationBar.js";
@@ -11,19 +11,19 @@ import Profile from "../Profile/Profile.js";
 import "./Home.css";
 import { UserAuth } from "../Context/AuthContext";
 import CommunityDescription from "../Communities/Description/Description.js";
-import { CSSTransition } from "react-transition-group";
 import { FiSettings } from 'react-icons/fi';
+import Login from "../LoginScreen/Login.js"
 
 function Home() {
 
     const navigate = useNavigate()
 
     const { user } = UserAuth();
-    useEffect(() => {
-        if (user === null) {
-            navigate('/login');
-        }
-    }, [user])
+    // useEffect(() => {
+    //     if (user === null) {
+    //         navigate('/login');
+    //     }
+    // }, [user])
 
     const [windowWidth, setWindowWidth] = useState(window.innerWidth)
     const setWindowDimensions = () => {
@@ -47,88 +47,94 @@ function Home() {
         setRerender(true);
     }
 
-    if (user) {
-        return (
-            <div className="home_body">
-                {/*Header*/}
-                <div className="NavigationBar">
-                    <Navigationbar onChange={handleClick} />
-                </div>
-                {/*Home page*/}
-                <div style={{ display: "flex", justifyContent: 'center' }}>
-                    {windowWidth > 1000 && (
-                        <>
-                            {/*Left sidebar*/}
-                            <div className="leftSidebar">
-                                <Profile userID={user.uid} />
-                                <CommunitiesSideBar />
-                            </div>
+    return (
+        <div className="home_body">
+            {/*Header*/}
+            <div className="NavigationBar">
+                {user && <Navigationbar onChange={handleClick} />}
+            </div>
+            {/*Home page*/}
+            <div style={{ display: "flex", justifyContent: 'center' }}>
+                {windowWidth > 1000 && (
+                    <>
+                        {/*Left sidebar*/}
+                        {user && <div className="leftSidebar">
+                            <Profile userID={user.uid} />
+                            <CommunitiesSideBar />
+                        </div>}
 
-                            {/*Middle part*/}
-                            <div className="middlePart">
-                                {/*New post*/}
+                        {/*Middle part*/}
+                        <div className="middlePart">
+                            {/*New post*/}
+                            {user &&
                                 <StickyBox offsetTop={80} offsetBottom={'100vh'}>
                                     <NewPost onChange={handleRerender} />
                                 </StickyBox>
-                                {/*Feed*/}
-                                <Feed />
-                            </div>
+                            }
+                            {/*Feed*/}
+                            <Feed />
+                        </div>
 
-                            {/*Right sidebar*/}
+                        {/*Right sidebar*/}
+                        {user ?
                             <div className="rightSidebar">
                                 <StickyBox offsetTop={100}>
                                     <UserList />
                                     <CommunityDescription />
                                 </StickyBox>
                             </div>
-                        </>
-                    )}
+                            :
+                            <div className="loginSidebar">
+                                    <button onClick={() => navigate('/login')}>Sign In</button>
+                            </div>
+                        }
+                    </>
+                )}
 
-                    {windowWidth <= 1000 && windowWidth > 600 && (
-                        <>
-                            {/*Left sidebar*/}
-                            <div className="leftSidebar">
-                                <Profile userID={user.uid} />
-                                <CommunitiesSideBar />
-                                <UserList />
-                            </div>
+                {windowWidth <= 1000 && windowWidth > 600 && (
+                    <>
+                        {/*Left sidebar*/}
+                        <div className="leftSidebar">
+                            <Profile userID={user.uid} />
+                            <CommunitiesSideBar />
+                            <UserList />
+                        </div>
 
-                            {/*Middle part*/}
-                            <div className="middlePart">
-                                {/*New post*/}
-                                <StickyBox offsetTop={80} offsetBottom={'100vh'}>
-                                    <NewPost onChange={handleRerender} />
-                                </StickyBox>
-                                {/*Feed*/}
-                                <Feed />
-                            </div>
-                        </>
-                    )}
+                        {/*Middle part*/}
+                        <div className="middlePart">
+                            {/*New post*/}
+                            <StickyBox offsetTop={80} offsetBottom={'100vh'}>
+                                <NewPost onChange={handleRerender} />
+                            </StickyBox>
+                            {/*Feed*/}
+                            <Feed />
+                        </div>
+                    </>
+                )}
 
-                    {windowWidth <= 600 && (
-                        <>
-                            <div className={toggle_left_sidebar ? "smallScreenSidebar" : "hideSmallScreenSidebar"}>
-                                <CommunitiesSideBar />
-                                <UserList />
-                                <div className="additional_buttons">
-                                    <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
-                                </div>
-                                <br />
+                {windowWidth <= 600 && (
+                    <>
+                        <div className={toggle_left_sidebar ? "smallScreenSidebar" : "hideSmallScreenSidebar"}>
+                            <CommunitiesSideBar />
+                            <UserList />
+                            <div className="additional_buttons">
+                                <a href='/settings'><button id="settingsButton"><FiSettings /><> Settings</></button></a>
                             </div>
-                            <div className={toggle_left_sidebar ? "hideSmallScreenHomepage" : "smallScreenHomepage"}>
-                                {/*New post*/}
-                                <StickyBox offsetTop={70} offsetBottom={'100vh'}>
-                                    <NewPost onChange={handleRerender} />
-                                </StickyBox>
-                                {/*Feed*/}
-                                <Feed />
-                            </div>
-                        </>
-                    )}
-                </div>
+                            <br />
+                        </div>
+                        <div className={toggle_left_sidebar ? "hideSmallScreenHomepage" : "smallScreenHomepage"}>
+                            {/*New post*/}
+                            <StickyBox offsetTop={70} offsetBottom={'100vh'}>
+                                <NewPost onChange={handleRerender} />
+                            </StickyBox>
+                            {/*Feed*/}
+                            <Feed />
+                        </div>
+                    </>
+                )}
             </div>
-        )
-    }
+        </div>
+    )
 }
 
 export default Home
