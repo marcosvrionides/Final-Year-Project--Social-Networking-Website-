@@ -243,10 +243,13 @@ router.post('/searchUsers', (req, res) => {
       const users = [];
 
       listUsersResult.users.forEach((userRecord) => {
-        if (userRecord.email.toLowerCase().includes(searchInput) ||
-          userRecord.displayName.toLowerCase().includes(searchInput) ||
-          userRecord.uid.toLowerCase().includes(searchInput)) {
-          users.push(userRecord);
+        console.log(userRecord)
+        if (userRecord.emailVerified === true) {
+          if (userRecord.email.toLowerCase().includes(searchInput) ||
+            userRecord.displayName.toLowerCase().includes(searchInput) ||
+            userRecord.uid.toLowerCase().includes(searchInput)) {
+            users.push(userRecord);
+          }
         }
       });
       res.send(users);
