@@ -54,7 +54,7 @@ const UserSearch = ({ selectedUser }) => {
                 <div className="searched_users">
                     <strong>Search:</strong>
                     {searchedUsers.map((searchedUser, index) => {
-                        if (searchedUser.displayName !== user.displayName)
+                        if (searchedUser.uid !== user.uid)
                             return (
                                 <div key={index}>
                                     <button
