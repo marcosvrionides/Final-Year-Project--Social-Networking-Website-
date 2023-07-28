@@ -35,46 +35,49 @@ const Feed = () => {
     const { user } = UserAuth();
 
     useEffect(() => {
-        onChildAdded(postsRef, (data) => {
-            if ((data.val().community === urlparams.community) || (urlparams.community === undefined)) {
-                var newChild = [
-                    data.val().content,
-                    data.val().email,
-                    data.val().community,
-                    data.ref.key,
-                    data.val().likes,
-                    data.val().file,
-                    data.val().timestamp,
-                    data.val().displayName,
-                    data.val().uid
-                ]
-                setPosts((posts) => [newChild, ...posts])
-                setCommentsToggle(false);
-            }
-            if (data.val().file !== 'no file') {
-                fetch("/getFile", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ key: data.key })
-                })
-                    .then(response => {
-                        if (response.ok) {
-                            return response.blob();
-                        }
-                        throw new Error("Failed to fetch file");
+        onChildAdded(postsRef, (user) => {
+            user.forEach(post => {
+                if ((post.val().community === urlparams.community) || (urlparams.community === undefined)) {
+                    var newChild = [
+                        post.val().content,
+                        post.val().email,
+                        post.val().community,
+                        post.ref.key,
+                        post.val().likes,
+                        post.val().file,
+                        post.val().timestamp,
+                        post.val().displayName,
+                        post.val().uid
+                    ]
+                    setPosts((posts) => [newChild, ...posts])
+                    setCommentsToggle(false);
+                }
+                if (post.val().file !== 'no file') {
+                    fetch("/getFile", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ key: post.key })
                     })
-                    .then(blob => {
-                        const url = URL.createObjectURL(blob);
-                        setPostFiles(prevFiles => {
-                            return { ...prevFiles, [data.key]: url }
+                        .then(response => {
+                            if (response.ok) {
+                                return response.blob();
+                            }
+                            throw new Error("Failed to fetch file");
                         })
-                    })
-                    .catch(error => {
-                        console.error("Error fetching file:", error);
-                    })
-            }
+                        .then(blob => {
+                            const url = URL.createObjectURL(blob);
+                            setPostFiles(prevFiles => {
+                                return { ...prevFiles, [post.key]: url }
+                            })
+                        })
+                        .catch(error => {
+                            console.error("Error fetching file:", error);
+                        })
+                }
+            })
+
         })
     }, []);
 
@@ -186,7 +189,7 @@ const Feed = () => {
                                     )
                                 )}
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1em' }}>
-                                    <div className='likes'><LikeButton postID={AllPosts[3]} /></div>
+                                    <div className='likes'><LikeButton postID={AllPosts[3]} userID={AllPosts[8]} /></div>
                                     <button className='comments_button' onClick={() => handleClick(index)}>
                                         <FaRegComment /> Comments
                                     </button>

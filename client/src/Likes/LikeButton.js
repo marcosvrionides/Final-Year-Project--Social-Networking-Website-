@@ -12,7 +12,7 @@ const LikeButton = (props) => {
   const { user } = UserAuth();
 
   const db = getDatabase();
-  const likesRef = ref(db, '/likes/'.concat(props.postID));
+  const likesRef = ref(db, '/likes/' + props.postID);
   const [likes, setLikes] = useState(0);
   const [isClicked, setIsClicked] = useState(false);
   const [likers, setLikers] = useState([])
@@ -21,9 +21,11 @@ const LikeButton = (props) => {
     setLikers([]);
     setIsClicked(false);
     onChildAdded(likesRef, (snapshot) => {
-      setLikers((likers) => [...likers, snapshot.key])
-      if (user && snapshot.key === user.uid) {
-        setIsClicked(snapshot.val());
+      if (snapshot.val().like) {
+        setLikers((likers) => [...likers, snapshot.key])
+      }
+      if (snapshot.key === user.uid) {
+        setIsClicked(snapshot.key);
       }
     })
   }, [props, likes]);
@@ -37,7 +39,7 @@ const LikeButton = (props) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        userID: user.uid,
+        userID: props.userID,
         postID: props.postID,
         like: isClicked ? false : true
       })

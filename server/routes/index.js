@@ -58,7 +58,7 @@ router.post('/newPost', upload.array("uploadedFile"), (req, res) => {
     }
     const data = JSON.parse(req.body.content);
 
-    const newPost = database.ref("/posts").push(
+    const newPost = database.ref("/posts/" + data.uid).push(
       {
         content: data.content,
         likes: 0,
@@ -154,7 +154,7 @@ router.post('/setLike', (req, res) => {
     like: req.body.like
   });
 
-  const postRef = database.ref('/posts/'.concat(req.body.postID).concat("/likes"));
+  const postRef = database.ref('/posts/' + req.body.userID + '/' + req.body.postID + "/likes");
   postRef.transaction((currentLikes) => {
     if (req.body.like) {
       return currentLikes + 1;
@@ -241,7 +241,6 @@ router.post('/searchUsers', (req, res) => {
   admin.auth().listUsers()
     .then((listUsersResult) => {
       const users = [];
-
       listUsersResult.users.forEach((userRecord) => {
         if (userRecord.emailVerified === true) {
           if (userRecord.email.toLowerCase().includes(searchInput) ||
