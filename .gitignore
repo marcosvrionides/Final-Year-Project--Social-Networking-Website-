@@ -1,0 +1,17 @@
+# dependencies
+/client/node_modules
+/server/node_modules
+
+# production
+/client/build
+
+# misc
+/client/.DS_Store
+/client/.env
+/server/firebase.js
+/server/studentsthoughtsfyp-firebase-adminsdk-iholh-12526172dc.json
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+node_modules
