@@ -16,7 +16,7 @@
     "react-icons": "^4.8.0",
     "react-lazy": "^1.1.0",
     "react-router-dom": "^6.10.0",
-    "react-scripts": "^2.1.8",
+    "react-scripts": "^5.0.1",
     "react-sticky": "^6.0.3",
     "react-sticky-box": "^1.0.2",
     "react-transition-group": "^4.4.5",
@@ -47,5 +47,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "webpack-dev-middleware": "^7.4.6"
   }
 }
